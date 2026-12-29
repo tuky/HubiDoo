@@ -1,28 +1,80 @@
-# 👻 HubiDoo
+<p align="center">
+  <img src="dist/icon-192.png" width="104" alt="HubiDoo ghost icon">
+</p>
 
-**Version 0.3.1** · Deutsch · Browser/PWA · Offline-fähig nach erstem Laden
-Eigenständiger Spielbegleiter für ein vorhandenes 4×4-Spukhaus-Brett. Kein offizieller Ravensburger-Client, keine Originaltexte, Bilder, Musik, Stimmen oder Firmware. Originale Spielregeln als Kompatibilitätsreferenz: https://www.ravensburger.de/spieleanleitungen/ecm/Spielanleitungen/229042_22093.pdf
-Die Jagd, Tippgenauigkeit, Zuglimits und Texte sind eigene Varianten, keine exakte Emulation. 2–4 Figuren (mindestens Hase und Maus). Die App verwendet Tierbezeichnungen und farbige Startecken; Koordinaten bleiben eine interne Repräsentation. Physische Orientierung: Grün oben links, Rot oben rechts.
-## Schnellstart
-`python3 -m http.server 8080 --directory dist` und http://localhost:8080 öffnen. Die PWA benötigt HTTPS oder localhost für Offline-Cache. 92 lokal vorproduzierte MP3-Sprachbausteine werden pro Spielereignis mit Web Audio abgespielt. Nur bei nicht abrufbarem Audio oder älteren gespeicherten Ansagen greift die Geräte-Sprachausgabe. Spielstand bleibt im Browser. Die App hat keinen eigenen Datenserver; nur der Fallback hängt von der Systemstimme ab.
-## Architektur
-`dist/engine.mjs`: deterministischer Generator und pure Spielzustandsübergänge; jedes Tier erreicht jeden Raum ohne geschlossene Zaubertüren. Bestand: max. 14 Durchgänge, 2 Mauern, je 4 Tieröffnungen, 3 Türen. `dist/app.mjs`: Darstellung, Sprachansagen, Speicherung. Kein Framework und keine Runtime-Abhängigkeiten. Node.js (Version 18 oder neuer) dient nur den Tests: `node --test test.mjs`. Details zur Audioherkunft: [AUDIO_PROVENANCE.md](AUDIO_PROVENANCE.md).
-HubiDoo ist ein unabhängiges, inoffizielles Fanprojekt ohne Verbindung zu Ravensburger. Der Name des Brettspiels dient ausschließlich der Kompatibilitätsangabe. Das physische Spielmaterial wird vorausgesetzt, es ist nicht Bestandteil dieses Projekts. Das Spiel ist noch ein Prototyp; insbesondere mobile Audio-Wiedergabe und vollständige Regelgleichheit sind nicht abschließend auf allen Geräten verifiziert.
+# HubiDoo — an open-source magic compass for Schnappt Hubi! / Catch Hubi!
 
-## Änderungen v0.2
-- Bereits bekannte, passierbare Wand: dieselbe Figur darf weiterziehen; kein zusätzlicher verbrauchter Zug, auch im Jagdmodus. Neue oder unpassierbare Wand beendet den Zug; geschlossene Zaubertüren brauchen weiterhin je eine Figur auf beiden Seiten.
-- Kompass als Hauptansicht, vier große Figurentasten, Richtungs- und Tipp-Taste; Karte nur auf Wunsch.
-- Kurztipp oder lang halten zum Wiederholen, alternative Wiederholungstaste.
-- Vorproduzierte Sprachbausteine (Piper Thorsten Emotional), siehe dist/audio/ABOUT.txt. Originale Stimmen wurden nicht kopiert.
+**[English](README.md) · [Deutsch](README.de.md)**
 
-## Änderungen v0.3
-- Brettprofil Neuauflage 24999 nach offizieller Aufbauillustration (S. 2–3): https://product-files.ravensburger.cloud/manuals/792201.pdf. Die Zuordnung wurde am Diagramm abgelesen; andere Ausgaben bitte abgleichen. Keine Originalgrafik übernommen.
-- Standortansage: Tier, Farbe und eindeutig nächste Startecke, an der Ecke nur Startfeld. Tippansage: Tier/Farbe, ohne Startecke; mittlere Stufe teils, schwere stets ohne Farbe.
-- Richtungen nach Landschaften des Bretts: Meer (oben), Wald (rechts), Berge (unten), Dorf (links).
-- Bestehende Spiele werden erhalten; die zuletzt gesprochene Koordinatenansage wird bei der Migration durch den aktuellen Spieler ersetzt.
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-0.3.1-informational.svg)](CHANGELOG.md)
+[![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
 
-## Änderungen v0.3.1
-Projektname HubiDoo (vormals Spukkompass). Der lokale Spielstand bleibt kompatibel.
+HubiDoo is an unofficial, free and open-source **talking magic compass replacement** for Ravensburger's physical cooperative board game **Schnappt Hubi! (Catch Hubi!)**. It turns a phone, tablet or computer into a digital game master that generates new haunted-house layouts, tracks players and guides the game with spoken clues.
 
-## Lizenz
-Der eigene Projektcode steht unter der [MIT-Lizenz](LICENSE). Hinweise zur Herkunft der generierten Sprachausgabe und den zugrunde liegenden Modellen stehen in [AUDIO_PROVENANCE.md](AUDIO_PROVENANCE.md).
+**Deutsch:** HubiDoo ist eine inoffizielle Zauberkompass-App und ein alternativer digitaler Spielleiter für das Brettspiel **Schnappt Hubi!**. Als Ersatz für den elektronischen sprechenden Kompass erzeugt die Web-App neue Karten und funktioniert nach dem ersten Laden auch offline. [Zur deutschen Dokumentation →](README.de.md)
+
+The project is an independent fan-made alternative, not an official Ravensburger app or an exact firmware emulator. You need your own physical board game and pieces. The current app interface and narration are in **German**; the documentation is available in English and German.
+
+## Features
+
+- Fresh, solvable 4×4 haunted-house layouts generated for each game, respecting the available wall pieces.
+- 2–4 players (at least one mouse and one hare), selectable characters and starting player.
+- Large compass-style touch controls, spoken directions, hints and repeat; the optional map stays out of the way.
+- Animal-based position descriptions and coloured starting corners instead of artificial A1-style coordinates.
+- Three difficulty levels, magic doors, a ghost chase and bonus moves through previously discovered passable walls.
+- 92 locally pre-generated German voice clips; device speech only as a fallback.
+- Progressive Web App (PWA): Android, iOS and desktop browsers; offline after initial caching, saves progress locally.
+- Self-hostable static files, no account, backend or runtime dependencies.
+
+## Quick start
+
+Requirements: a modern browser and Python 3 (or another static web server).
+
+```sh
+git clone https://github.com/tuky/HubiDoo.git
+cd HubiDoo
+python3 -m http.server 8080 --directory dist
+```
+
+Open [http://localhost:8080](http://localhost:8080) on the same device. Host the contents of `dist/` on any static HTTPS web server to use the app on other devices or install it as a PWA from the browser menu. Service workers need HTTPS or localhost; a plain HTTP LAN address does not provide offline installation.
+
+## How to play
+
+1. Set up the empty physical board and sort its original wall pieces. Orient it with green in the top-left and red in the top-right.
+2. Select your characters, starting player and difficulty.
+3. Use the compass's direction buttons to investigate walls. Follow the spoken instructions and place the corresponding physical pieces.
+4. Tap a character to hear its location. Tap the hint button for a clue; hold it to repeat the latest announcement. The optional board view helps you reconcile physical and digital positions.
+
+Supported board profile: **Schnappt Hubi! edition 24999**, based on the setup diagram on pages 2–3 of the [official instructions](https://product-files.ravensburger.cloud/manuals/792201.pdf). Other editions have not been verified. This is a prototype with independently implemented rule variants, especially chase mechanics, hints and turn limits. Mobile audio and full rules fidelity are not yet exhaustively validated.
+
+## Development
+
+The app is written in plain JavaScript ES modules, HTML and CSS.
+
+| File | Purpose |
+| --- | --- |
+| [dist/engine.mjs](dist/engine.mjs) | Seeded layout generator and game-state transitions |
+| [dist/board.mjs](dist/board.mjs) | Physical board profile, animal labels and location descriptions |
+| [dist/app.mjs](dist/app.mjs) | Touch UI and local save state |
+| [dist/audio.mjs](dist/audio.mjs) | Pre-generated voice clips and device speech fallback |
+| [dist/sw.js](dist/sw.js) | Offline cache |
+| [test.mjs](test.mjs) | Automated game-logic tests |
+
+Node.js 18+ is used only for tests:
+
+```sh
+node --test test.mjs
+```
+
+The generated layout keeps every room accessible to both animal types without traversing locked magic doors. The inventory permits at most 14 passages, 2 solid walls, 4 openings of each animal type and 3 magic doors.
+
+## Contributing
+
+Board-game enthusiasts, testers and developers are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), report reproducible bugs in [GitHub Issues](https://github.com/tuky/HubiDoo/issues) or propose a change. Feedback in German or English is welcome. See the [changelog](CHANGELOG.md) for recent changes and [audio provenance](AUDIO_PROVENANCE.md) for details on the voice assets.
+
+## License and affiliation
+
+Original project code is licensed under the [MIT License](LICENSE). See [audio provenance](AUDIO_PROVENANCE.md) for the generation tools, model and licensing notes.
+
+HubiDoo is not affiliated with or endorsed by Ravensburger. The game titles **Schnappt Hubi!** and **Catch Hubi!** identify the physical game for compatibility purposes only. No original game graphics, recorded voices, music or firmware are included. See the [official game page](https://www.ravensburger.de/de-CH/produkte/spiele/kinderspiele/schnappt-hubi-24999) for the original game.
