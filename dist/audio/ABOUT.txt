@@ -1,0 +1,9 @@
+HubiDoo – eigene deutsche Spielansagen, lokal vorproduziert.
+Sprachmodell: Piper de_DE-thorsten_emotional-medium.
+Trainingsdatensatz Thorsten-Voice (CC0), acht emotionale Stile.
+Modellkarte: https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten_emotional/medium/MODEL_CARD
+Datensatz: https://github.com/thorstenMueller/Thorsten-Voice
+Reproduktion: tools/generate-voices.py mit Piper und dem passenden Modell.
+Keine Aufnahmen aus dem Originalspiel.
+Version 0.3 ergänzt Tier- und Positionsnamen der Brettfelder sowie vollständige Richtungs- und Bewegungsansagen. Alle Texte neu formuliert.
+Mit --missing lassen sich neue Schlüssel ergänzen, ohne bereits erzeugte MP3s zu überschreiben.

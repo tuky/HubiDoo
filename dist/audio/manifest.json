@@ -1,0 +1,462 @@
+{
+  "figure-green": {
+    "file": "figure-green.mp3",
+    "text": "Grüner Hase.",
+    "mood": "neutral"
+  },
+  "figure-red": {
+    "file": "figure-red.mp3",
+    "text": "Rote Maus.",
+    "mood": "neutral"
+  },
+  "figure-yellow": {
+    "file": "figure-yellow.mp3",
+    "text": "Gelbe Maus.",
+    "mood": "neutral"
+  },
+  "figure-blue": {
+    "file": "figure-blue.mp3",
+    "text": "Blauer Hase.",
+    "mood": "neutral"
+  },
+  "dir-N": {
+    "file": "dir-N.mp3",
+    "text": "nach oben",
+    "mood": "neutral"
+  },
+  "dir-S": {
+    "file": "dir-S.mp3",
+    "text": "nach unten",
+    "mood": "neutral"
+  },
+  "dir-W": {
+    "file": "dir-W.mp3",
+    "text": "nach links",
+    "mood": "neutral"
+  },
+  "dir-E": {
+    "file": "dir-E.mp3",
+    "text": "nach rechts",
+    "mood": "neutral"
+  },
+  "begin": {
+    "file": "begin.mp3",
+    "text": "Schleicht herein, ihr mutigen Spukdetektive!",
+    "mood": "amused"
+  },
+  "door-search": {
+    "file": "door-search.mp3",
+    "text": "Findet die geheime Zaubertür!",
+    "mood": "neutral"
+  },
+  "door-search-plural": {
+    "file": "door-search-plural.mp3",
+    "text": "Findet alle geheimen Zaubertüren!",
+    "mood": "neutral"
+  },
+  "starts": {
+    "file": "starts.mp3",
+    "text": "Du darfst anfangen!",
+    "mood": "amused"
+  },
+  "next": {
+    "file": "next.mp3",
+    "text": "Du bist jetzt dran!",
+    "mood": "neutral"
+  },
+  "continue": {
+    "file": "continue.mp3",
+    "text": "Du darfst gleich weiterziehen!",
+    "mood": "amused"
+  },
+  "outer-wall": {
+    "file": "outer-wall.mp3",
+    "text": "Huch! Das ist die Außenwand. Versuch es in einer anderen Richtung!",
+    "mood": "neutral"
+  },
+  "insert": {
+    "file": "insert.mp3",
+    "text": "Steckt dieses Wandteil ein:",
+    "mood": "neutral"
+  },
+  "already": {
+    "file": "already.mp3",
+    "text": "Dort kennt ihr die Wand schon:",
+    "mood": "neutral"
+  },
+  "wall-open": {
+    "file": "wall-open.mp3",
+    "text": "Ein freier Durchgang.",
+    "mood": "neutral"
+  },
+  "wall-wall": {
+    "file": "wall-wall.mp3",
+    "text": "Eine dicke Mauer.",
+    "mood": "neutral"
+  },
+  "wall-mouse": {
+    "file": "wall-mouse.mp3",
+    "text": "Ein Mauseloch.",
+    "mood": "neutral"
+  },
+  "wall-hare": {
+    "file": "wall-hare.mp3",
+    "text": "Ein Hasenfenster.",
+    "mood": "neutral"
+  },
+  "wall-door": {
+    "file": "wall-door.mp3",
+    "text": "Eine Zaubertür!",
+    "mood": "neutral"
+  },
+  "move-to": {
+    "file": "move-to.mp3",
+    "text": "Ziehe in",
+    "mood": "neutral"
+  },
+  "stay": {
+    "file": "stay.mp3",
+    "text": "Du bleibst stehen in",
+    "mood": "neutral"
+  },
+  "need-partner": {
+    "file": "need-partner.mp3",
+    "text": "Eine zweite Figur muss auf die andere Seite der Tür. Zusammen schafft ihr das!",
+    "mood": "neutral"
+  },
+  "door-open": {
+    "file": "door-open.mp3",
+    "text": "Knarr, knarr! Die Tür ist offen. Prima!",
+    "mood": "amused"
+  },
+  "ghost-awake": {
+    "file": "ghost-awake.mp3",
+    "text": "Oha! Jetzt ist das Gespenst erwacht.",
+    "mood": "whisper"
+  },
+  "ghost-here": {
+    "file": "ghost-here.mp3",
+    "text": "Huch, ihr habt das Gespenst entdeckt! Ruft Verstärkung!",
+    "mood": "surprised"
+  },
+  "ghost-moved": {
+    "file": "ghost-moved.mp3",
+    "text": "Huiii! Mich kriegt ihr nicht so leicht!",
+    "mood": "whisper"
+  },
+  "hint-door": {
+    "file": "hint-door.mp3",
+    "text": "Pssst! Die nächste Zaubertür liegt zwischen",
+    "mood": "whisper"
+  },
+  "hint-ghost": {
+    "file": "hint-ghost.mp3",
+    "text": "Ganz leise! Das Gespenst wurde gesehen in",
+    "mood": "whisper"
+  },
+  "hint-used": {
+    "file": "hint-used.mp3",
+    "text": "Hier habt ihr schon gefragt. Versucht es mal in einem anderen Raum!",
+    "mood": "neutral"
+  },
+  "and": {
+    "file": "and.mp3",
+    "text": "und",
+    "mood": "neutral"
+  },
+  "win": {
+    "file": "win.mp3",
+    "text": "Hurra! Ihr habt das Gespenst geschnappt. Gut gemacht, ihr Spukdetektive!",
+    "mood": "amused"
+  },
+  "lost": {
+    "file": "lost.mp3",
+    "text": "Mitternacht! Das Gespenst ist entwischt. Beim nächsten Mal!",
+    "mood": "neutral"
+  },
+  "location": {
+    "file": "location.mp3",
+    "text": "Du stehst in",
+    "mood": "neutral"
+  },
+  "correction": {
+    "file": "correction.mp3",
+    "text": "Gut! Die Figur steht jetzt in",
+    "mood": "neutral"
+  },
+  "egg-1": {
+    "file": "egg-1.mp3",
+    "text": "Pssst! Jemand hat heimlich Käse im Schrank versteckt.",
+    "mood": "whisper"
+  },
+  "egg-2": {
+    "file": "egg-2.mp3",
+    "text": "Schnarch! Selbst ein Gespenst braucht eine Pause.",
+    "mood": "whisper"
+  },
+  "egg-3": {
+    "file": "egg-3.mp3",
+    "text": "Ich wollte einen Witz über Mauern erzählen, aber der kommt nicht durch!",
+    "mood": "whisper"
+  },
+  "room-A1": {
+    "file": "room-A1.mp3",
+    "text": "Raum A eins",
+    "mood": "neutral"
+  },
+  "room-A2": {
+    "file": "room-A2.mp3",
+    "text": "Raum A zwei",
+    "mood": "neutral"
+  },
+  "room-A3": {
+    "file": "room-A3.mp3",
+    "text": "Raum A drei",
+    "mood": "neutral"
+  },
+  "room-A4": {
+    "file": "room-A4.mp3",
+    "text": "Raum A vier",
+    "mood": "neutral"
+  },
+  "room-B1": {
+    "file": "room-B1.mp3",
+    "text": "Raum Be eins",
+    "mood": "neutral"
+  },
+  "room-B2": {
+    "file": "room-B2.mp3",
+    "text": "Raum Be zwei",
+    "mood": "neutral"
+  },
+  "room-B3": {
+    "file": "room-B3.mp3",
+    "text": "Raum Be drei",
+    "mood": "neutral"
+  },
+  "room-B4": {
+    "file": "room-B4.mp3",
+    "text": "Raum Be vier",
+    "mood": "neutral"
+  },
+  "room-C1": {
+    "file": "room-C1.mp3",
+    "text": "Raum Ce eins",
+    "mood": "neutral"
+  },
+  "room-C2": {
+    "file": "room-C2.mp3",
+    "text": "Raum Ce zwei",
+    "mood": "neutral"
+  },
+  "room-C3": {
+    "file": "room-C3.mp3",
+    "text": "Raum Ce drei",
+    "mood": "neutral"
+  },
+  "room-C4": {
+    "file": "room-C4.mp3",
+    "text": "Raum Ce vier",
+    "mood": "neutral"
+  },
+  "room-D1": {
+    "file": "room-D1.mp3",
+    "text": "Raum De eins",
+    "mood": "neutral"
+  },
+  "room-D2": {
+    "file": "room-D2.mp3",
+    "text": "Raum De zwei",
+    "mood": "neutral"
+  },
+  "room-D3": {
+    "file": "room-D3.mp3",
+    "text": "Raum De drei",
+    "mood": "neutral"
+  },
+  "room-D4": {
+    "file": "room-D4.mp3",
+    "text": "Raum De vier",
+    "mood": "neutral"
+  },
+  "animal-owl": {
+    "file": "animal-owl.mp3",
+    "text": "einer Eule",
+    "mood": "neutral"
+  },
+  "animal-white-owl": {
+    "file": "animal-white-owl.mp3",
+    "text": "einer weißen Eule",
+    "mood": "neutral"
+  },
+  "animal-black-owl": {
+    "file": "animal-black-owl.mp3",
+    "text": "einer schwarzen Eule",
+    "mood": "neutral"
+  },
+  "animal-bat": {
+    "file": "animal-bat.mp3",
+    "text": "einer Fledermaus",
+    "mood": "neutral"
+  },
+  "animal-white-bat": {
+    "file": "animal-white-bat.mp3",
+    "text": "einer weißen Fledermaus",
+    "mood": "neutral"
+  },
+  "animal-black-bat": {
+    "file": "animal-black-bat.mp3",
+    "text": "einer schwarzen Fledermaus",
+    "mood": "neutral"
+  },
+  "animal-toad": {
+    "file": "animal-toad.mp3",
+    "text": "einer Kröte",
+    "mood": "neutral"
+  },
+  "animal-white-toad": {
+    "file": "animal-white-toad.mp3",
+    "text": "einer weißen Kröte",
+    "mood": "neutral"
+  },
+  "animal-black-toad": {
+    "file": "animal-black-toad.mp3",
+    "text": "einer schwarzen Kröte",
+    "mood": "neutral"
+  },
+  "animal-millipede": {
+    "file": "animal-millipede.mp3",
+    "text": "einem Tausendfüßler",
+    "mood": "neutral"
+  },
+  "animal-white-millipede": {
+    "file": "animal-white-millipede.mp3",
+    "text": "einem weißen Tausendfüßler",
+    "mood": "neutral"
+  },
+  "animal-black-millipede": {
+    "file": "animal-black-millipede.mp3",
+    "text": "einem schwarzen Tausendfüßler",
+    "mood": "neutral"
+  },
+  "pos-A1": {
+    "file": "pos-A1.mp3",
+    "text": "Du stehst am grünen Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-A2": {
+    "file": "pos-A2.mp3",
+    "text": "Du stehst bei dem schwarzen Tausendfüßler nahe dem grünen Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-A3": {
+    "file": "pos-A3.mp3",
+    "text": "Du stehst bei der weißen Kröte nahe dem roten Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-A4": {
+    "file": "pos-A4.mp3",
+    "text": "Du stehst am roten Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-B1": {
+    "file": "pos-B1.mp3",
+    "text": "Du stehst bei der schwarzen Kröte nahe dem grünen Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-B2": {
+    "file": "pos-B2.mp3",
+    "text": "Du stehst bei der weißen Fledermaus nahe dem grünen Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-B3": {
+    "file": "pos-B3.mp3",
+    "text": "Du stehst bei der schwarzen Fledermaus nahe dem roten Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-B4": {
+    "file": "pos-B4.mp3",
+    "text": "Du stehst bei dem weißen Tausendfüßler nahe dem roten Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-C1": {
+    "file": "pos-C1.mp3",
+    "text": "Du stehst bei dem weißen Tausendfüßler nahe dem blauen Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-C2": {
+    "file": "pos-C2.mp3",
+    "text": "Du stehst bei der schwarzen Fledermaus nahe dem blauen Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-C3": {
+    "file": "pos-C3.mp3",
+    "text": "Du stehst bei der weißen Fledermaus nahe dem gelben Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-C4": {
+    "file": "pos-C4.mp3",
+    "text": "Du stehst bei der schwarzen Kröte nahe dem gelben Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-D1": {
+    "file": "pos-D1.mp3",
+    "text": "Du stehst am blauen Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-D2": {
+    "file": "pos-D2.mp3",
+    "text": "Du stehst bei der weißen Kröte nahe dem blauen Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-D3": {
+    "file": "pos-D3.mp3",
+    "text": "Du stehst bei dem schwarzen Tausendfüßler nahe dem gelben Startfeld.",
+    "mood": "neutral"
+  },
+  "pos-D4": {
+    "file": "pos-D4.mp3",
+    "text": "Du stehst am gelben Startfeld.",
+    "mood": "neutral"
+  },
+  "move-ok": {
+    "file": "move-ok.mp3",
+    "text": "Du kannst durchgehen!",
+    "mood": "neutral"
+  },
+  "stay-put": {
+    "file": "stay-put.mp3",
+    "text": "Du bleibst stehen.",
+    "mood": "neutral"
+  },
+  "hint-ghost-animal": {
+    "file": "hint-ghost-animal.mp3",
+    "text": "Ich habe Hubi ganz in der Nähe gesehen, bei",
+    "mood": "whisper"
+  },
+  "land-N": {
+    "file": "land-N.mp3",
+    "text": "Richtung Meer",
+    "mood": "neutral"
+  },
+  "land-E": {
+    "file": "land-E.mp3",
+    "text": "Richtung Wald",
+    "mood": "neutral"
+  },
+  "land-S": {
+    "file": "land-S.mp3",
+    "text": "Richtung Berge",
+    "mood": "neutral"
+  },
+  "land-W": {
+    "file": "land-W.mp3",
+    "text": "Richtung Dorf",
+    "mood": "neutral"
+  },
+  "ghost-found": {
+    "file": "ghost-found.mp3",
+    "text": "Hubi ist hier! Holt eine zweite Figur herbei.",
+    "mood": "surprised"
+  }
+}
