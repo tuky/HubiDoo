@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
+import {webcrypto,createHash} from 'node:crypto';
 import {APP_RELEASE,getWorkerRelease,registerWorker,waitForRelease} from './dist/updates.mjs';
 const source=await fs.readFile(new URL('./dist/sw.js',import.meta.url),'utf8');
 
-function harness(pathname='/HubiDoo/',{staleEntry=false}={}){
+function harness(pathname='/HubiDoo/',{staleEntry=false,priorMedia={}}={}){
  const handlers={},added=new Map(),deleted=[],opened=[],requests=[];
  const scope='https://example.github.io'+pathname;
  let online=true,activated=false,claimed=false;
@@ -14,10 +15,11 @@ function harness(pathname='/HubiDoo/',{staleEntry=false}={}){
   async match(input){const p=typeof input==='string'?input:input.url;
    const response=added.get(p.replace(scope,'./'));return response?.clone()}
  };
+ const previous={async match(input){const path=String(input).replace(scope,'');const data=priorMedia[path];return data===undefined?undefined:new Response(data)}};
  const context={
-  URL,Set,Object,RegExp,Promise,Response,Error,Array,
+  crypto:webcrypto,Uint8Array,URL,Set,Object,RegExp,Promise,Response,Error,Array,
   self:{registration:{scope},clients:{claim:async()=>{claimed=true}},skipWaiting:async()=>{activated=true},addEventListener:(name,fn)=>handlers[name]=fn},
-  caches:{open:async k=>{opened.push(k);return cache},keys:async()=>['unrelated-cache','hubidoo:/Other/:v0.1','hubidoo:'+pathname+':v0.4.0','spuk-v3-5',opened.at(-1)],delete:async k=>{deleted.push(k);return true}},
+  caches:{open:async k=>{opened.push(k);return k==='hubidoo:'+pathname+':'+APP_RELEASE?cache:previous},keys:async()=>['unrelated-cache','hubidoo:/Other/:v0.1','hubidoo:'+pathname+':v0.4.0','spuk-v3-5','hubidoo:'+pathname+':'+APP_RELEASE],delete:async k=>{deleted.push(k);return true}},
   fetch:async (input,opts)=>{
    const url=new URL(typeof input==='string'?input:input.url);requests.push({url:url.href,opts});
    if(!online)throw Error('offline');
@@ -63,11 +65,26 @@ test('worker answers version messages, page can identify installed release',asyn
 });
 test('both apps always request worker updates without HTTP cache',async()=>{
  const sw={register:async(path,opts)=>({path,opts})};
- const r=await registerWorker(sw);assert.equal(r.path,'./sw.js');assert.equal(r.opts.updateViaCache,'none');assert.equal(r.opts.scope,'./');
+ const r=await registerWorker(sw);assert.equal(r.path,'./sw.js?hubidoo-release='+APP_RELEASE);assert.equal(r.opts.updateViaCache,'none');assert.equal(r.opts.scope,'./');
  const html=await fs.readFile(new URL('./dist/index.html',import.meta.url),'utf8');
  const update=await fs.readFile(new URL('./dist/update.html',import.meta.url),'utf8');
  assert.ok(html.includes('name="hubidoo-version" content="'+APP_RELEASE+'"'));
  assert.ok(html.includes('app.mjs?hubidoo-release='+APP_RELEASE));
  assert.ok(update.includes('updates.mjs?hubidoo-release='+APP_RELEASE));
  assert.doesNotMatch(update,/localStorage\.(clear|removeItem)|caches\.delete|\.unregister\(/);
+});
+
+test('old offline media reused only if its bytes match the new release SHA-256 manifest',async()=>{
+ const manifest=JSON.parse(await fs.readFile(new URL('./dist/media-integrity.json',import.meta.url)));
+ const [matching,corrupt]=Object.keys(manifest).slice(0,2);
+ const bytes=await fs.readFile(new URL('./dist/'+matching,import.meta.url));
+ const h=harness('/HubiDoo/',{priorMedia:{[matching]:bytes,[corrupt]:'corrupt'}});
+ await h.dispatch('install');assert.ok(h.activated);
+ assert.ok(h.added.has('./'+matching));
+ assert.ok(!h.requests.some(r=>new URL(r.url).pathname.endsWith('/'+matching)));
+ assert.ok(h.requests.some(r=>new URL(r.url).pathname.endsWith('/'+corrupt)));
+ for(const [file,sha] of Object.entries(manifest)){
+  const content=await fs.readFile(new URL('./dist/'+file,import.meta.url));
+  assert.equal(createHash('sha256').update(content).digest('hex'),sha,file);
+ }
 });

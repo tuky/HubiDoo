@@ -1,5 +1,5 @@
 // Updating code must never clear localStorage or reload a game automatically.
-export const APP_RELEASE='v0.4.2';
+export const APP_RELEASE='v0.4.3';
 export function getWorkerRelease(worker,timeout=1400){
  if(!worker||typeof MessageChannel==='undefined')return Promise.resolve(null);
  return new Promise(resolve=>{
@@ -12,9 +12,12 @@ export function getWorkerRelease(worker,timeout=1400){
 }
 export async function registerWorker(sw=navigator.serviceWorker){
  if(!sw)return null;
- return sw.register('./sw.js',{scope:'./',updateViaCache:'none'});
+ const current=await getWorkerRelease(sw.controller);
+ if(current===APP_RELEASE&&sw.getRegistration){const existing=await sw.getRegistration('./');if(existing)return existing}
+ if(current&&current.localeCompare(APP_RELEASE,undefined,{numeric:true})>0&&sw.getRegistration){const existing=await sw.getRegistration('./');if(existing)return existing}
+ return sw.register('./sw.js?hubidoo-release='+APP_RELEASE,{scope:'./',updateViaCache:'none'});
 }
-export async function waitForRelease(sw,target=APP_RELEASE,{timeout=45000,onProgress=()=>{}}={}){
+export async function waitForRelease(sw,target=APP_RELEASE,{timeout=120000,onProgress=()=>{}}={}){
  const expires=Date.now()+timeout;
  while(Date.now()<expires){
   const found=await getWorkerRelease(sw.controller,Math.min(1400,Math.max(1,expires-Date.now())));

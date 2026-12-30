@@ -1,10 +1,10 @@
 // One complete, release-scoped offline snapshot. Never cache stale HTTP-cache
 // copies under a newer release name or delete another site's shared-origin data.
-const RELEASE='v0.4.2';
+const RELEASE='v0.4.3';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='hubidoo:'+ROOT.pathname+':';
 const CACHE=PREFIX+RELEASE;
-const ASSETS=['./','./index.html','./style.css','./cinematics.css','./cinematics.mjs','./app.mjs','./engine.mjs','./board.mjs','./audio.mjs','./history.mjs','./i18n.mjs','./voice-roles.mjs','./updates.mjs','./update.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./audio/manifest.json','./audio-locales/manifest.json'];
+const ASSETS=['./','./index.html','./style.css','./cinematics.css','./cinematics.mjs','./app.mjs','./engine.mjs','./board.mjs','./audio.mjs','./history.mjs','./i18n.mjs','./voice-roles.mjs','./updates.mjs','./update.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./media-integrity.json','./audio/manifest.json','./audio-locales/manifest.json'];
 const audioFiles=(manifest,dir)=>[...new Set(Object.values(manifest).filter(x=>x?.file).map(x=>'./'+dir+'/'+x.file))];
 const canonical=path=>new URL(path,ROOT).href;
 async function fresh(path){
@@ -33,7 +33,25 @@ async function install(){
  const de=await (await c.match(canonical('./audio/manifest.json'))).json();
  const locales=await (await c.match(canonical('./audio-locales/manifest.json'))).json();
  const files=[...new Set([...audioFiles(de,'audio'),...Object.values(locales).flatMap(m=>audioFiles(m,'audio-locales'))])];
- for(let i=0;i<files.length;i+=12)await cacheBatch(files.slice(i,i+12));
+ const integrity=await (await c.match(canonical('./media-integrity.json'))).json();
+ const oldNames=(await caches.keys()).filter(k=>k!==CACHE&&(k.startsWith(PREFIX)||ROOT.pathname==='/'&&/^spuk-v\d+-\d+$/.test(k)));
+ const previous=await Promise.all(oldNames.map(k=>caches.open(k)));
+ async function verified(response,path){
+  const expected=integrity[path.replace(/^\.\//,'')];
+  if(!expected||!response)return false;
+  const bytes=await response.clone().arrayBuffer();
+  const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  return actual===expected;
+ }
+ async function media(path){
+  for(const old of previous){
+   const cached=await old.match(canonical(path));
+   if(await verified(cached,path)){await c.put(canonical(path),cached);return}
+  }
+  const r=await fresh(path);if(!await verified(r,path))throw Error('Media integrity mismatch: '+path);
+  await c.put(canonical(path),r);
+ }
+ for(let i=0;i<files.length;i+=12)await Promise.all(files.slice(i,i+12).map(media));
  await self.skipWaiting();
 }
 self.addEventListener('install',e=>e.waitUntil(install()));
@@ -54,7 +72,7 @@ self.addEventListener('fetch',e=>{
  if(requested===RELEASE&&Array.from(url.searchParams).length===1)url.search='';
  if(!recovery){const cached=await c.match(url.href);if(cached)return cached}
  try{
- const response=await fetch(e.request);
+ const response=await fetch(e.request,recovery?{cache:'reload'}:undefined);
  if(response.ok&&url.pathname.endsWith('.mp3')&&!requested)await c.put(url.href,response.clone());
  return response;
  }catch{

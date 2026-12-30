@@ -2,6 +2,10 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.4.3
+- EN: Versioned worker URL; reuse existing offline audio only when SHA-256 matches the new release, avoiding a full download on most upgrades. Recovery waits up to two minutes.
+- DE: Versionierte Worker-URL; vorhandene Offline-Audio-Dateien nur bei passender SHA-256-Prüfsumme übernehmen, damit Updates deutlich weniger herunterladen. Update-Hilfe wartet bis zu zwei Minuten.
+
 ## 0.4.2
 - EN: Coherent, release-versioned offline cache; HTTP cache bypass and explicit release validation before activation. Added an in-app update check and recovery page that preserves saves and does not reload during play.
 - DE: Konsistenter, versionierter Offline-Cache, ohne alte HTTP-Cache-Kopien; Release-Prüfung vor Aktivierung. Update-Prüfung und Update-Hilfeseite erhalten Spielstände und laden nicht mitten im Spiel automatisch neu.
