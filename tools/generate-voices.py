@@ -28,13 +28,13 @@ clips = {
  'ghost-awake':'Oha! Jetzt ist das Gespenst erwacht.',
  'ghost-here':'Huch, ihr habt das Gespenst entdeckt! Ruft Verstärkung!',
  'ghost-moved':'Huiii! Mich kriegt ihr nicht so leicht!',
- 'hint-door':'Pssst! Die nächste Zaubertür liegt zwischen',
+ 'hint-door':'Ganz leise! Die nächste Zaubertür liegt zwischen',
  'hint-ghost':'Ganz leise! Das Gespenst wurde gesehen in',
  'hint-used':'Hier habt ihr schon gefragt. Versucht es mal in einem anderen Raum!',
  'and':'und', 'win':'Hurra! Ihr habt das Gespenst geschnappt. Gut gemacht, ihr Spukdetektive!',
  'lost':'Mitternacht! Das Gespenst ist entwischt. Beim nächsten Mal!',
  'location':'Du stehst in', 'correction':'Gut! Die Figur steht jetzt in',
- 'egg-1':'Pssst! Jemand hat heimlich Käse im Schrank versteckt.',
+ 'egg-1':'Ganz leise! Jemand hat heimlich Käse im Schrank versteckt.',
  'egg-2':'Schnarch! Selbst ein Gespenst braucht eine Pause.',
  'egg-3':'Ich wollte einen Witz über Mauern erzählen, aber der kommt nicht durch!'
 }
@@ -68,10 +68,11 @@ clips.update({
  'land-N':'Richtung Meer', 'land-E':'Richtung Wald',
  'land-S':'Richtung Berge', 'land-W':'Richtung Dorf',
  'ghost-found':'Hubi ist hier! Holt eine zweite Figur herbei.',
+ 'guard-hubi':'Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt.',
 })
 def choose(key):
     if key in ['ghost-moved','ghost-awake','egg-1','egg-2','egg-3','hint-door','hint-ghost','hint-ghost-animal']: return 'whisper'
-    if key in ['win','door-open','begin','continue','starts']: return 'amused'
+    if key in ['win','door-open','begin','continue','starts','guard-hubi']: return 'amused'
     if key in ['ghost-here','ghost-found']: return 'surprised'
     if key=='lost': return 'neutral'
     return 'neutral'
@@ -79,9 +80,12 @@ def id_for(mood):
     for name,i in speakers.items():
         if mood in name.lower(): return i
     return next(iter(speakers.values()),0) if speakers else None
-manifest=json.loads((OUT/'manifest.json').read_text()) if '--missing' in sys.argv and (OUT/'manifest.json').exists() else {}
+only=set(sys.argv[sys.argv.index('--only')+1:]) if '--only' in sys.argv else set()
+if only-set(clips): raise ValueError(f'Unbekannte Clips: {only-set(clips)}')
+manifest=json.loads((OUT/'manifest.json').read_text()) if ('--missing' in sys.argv or only) and (OUT/'manifest.json').exists() else {}
 with tempfile.TemporaryDirectory() as temp:
     for key,text in clips.items():
+        if only and key not in only: continue
         if '--missing' in sys.argv and key in manifest and (OUT/f'{key}.mp3').is_file(): continue
         mood=choose(key); sid=id_for(mood)
         wav=pathlib.Path(temp)/f'{key}.wav'

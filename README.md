@@ -7,7 +7,7 @@
 **[English](README.md) · [Deutsch](README.de.md)**
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.3.1-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.3-informational.svg)](CHANGELOG.md)
 [![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
 
 HubiDoo is an unofficial, free and open-source **talking magic compass replacement** for Ravensburger's physical cooperative board game **Schnappt Hubi! (Catch Hubi!)**. It turns a phone, tablet or computer into a digital game master that generates new haunted-house layouts, tracks players and guides the game with spoken clues.
@@ -20,10 +20,10 @@ The project is an independent fan-made alternative, not an official Ravensburger
 
 - Fresh, solvable 4×4 haunted-house layouts generated for each game, respecting the available wall pieces.
 - 2–4 players (at least one mouse and one hare), selectable characters and starting player.
-- Large compass-style touch controls, spoken directions, hints and repeat; the optional map stays out of the way.
+- Large compass-style touch controls, spoken directions, hints, repeat and skip; action buttons lock during announcements; the optional map stays out of the way.
 - Animal-based position descriptions and coloured starting corners instead of artificial A1-style coordinates.
-- Three difficulty levels, magic doors, a ghost chase and bonus moves through previously discovered passable walls.
-- 92 locally pre-generated German voice clips; device speech only as a fallback.
+- Three difficulty levels, magic doors, a ghost chase and at most one bonus step per turn through previously discovered passable walls.
+- 93 locally pre-generated German voice clips; device speech only as a fallback.
 - Progressive Web App (PWA): Android, iOS and desktop browsers; offline after initial caching, saves progress locally.
 - Self-hostable static files, no account, backend or runtime dependencies.
 
@@ -44,9 +44,9 @@ Open [http://localhost:8080](http://localhost:8080) on the same device. Host the
 1. Set up the empty physical board and sort its original wall pieces. Orient it with green in the top-left and red in the top-right.
 2. Select your characters, starting player and difficulty.
 3. Use the compass's direction buttons to investigate walls. Follow the spoken instructions and place the corresponding physical pieces.
-4. Tap a character to hear its location. Tap the hint button for a clue; hold it to repeat the latest announcement. The optional board view helps you reconcile physical and digital positions.
+4. Tap a character to hear its location. Tap the help button for a clue (or to stay put while guarding Hubi); hold it to repeat the latest announcement. Skip an announcement with the separate skip button. The optional board view helps you reconcile physical and digital positions.
 
-Supported board profile: **Schnappt Hubi! edition 24999**, based on the setup diagram on pages 2–3 of the [official instructions](https://product-files.ravensburger.cloud/manuals/792201.pdf). Other editions have not been verified. This is a prototype with independently implemented rule variants, especially chase mechanics, hints and turn limits. Mobile audio and full rules fidelity are not yet exhaustively validated.
+Supported board profile: **Schnappt Hubi! edition 24999**, based on the setup diagram on pages 2–3 of the [official instructions](https://product-files.ravensburger.cloud/manuals/792201.pdf). Other editions have not been verified. This is a prototype with independently implemented rule variants, especially chase mechanics, hints and turn limits. Family playtests have informed these refinements, but mobile audio and full rules fidelity are not yet exhaustively validated.
 
 ## Development
 

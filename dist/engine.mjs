@@ -35,10 +35,15 @@ export function newGame({seed,level,ids,first}){
  const players=FIGURES.filter(p=>ids.includes(p.id)).map(p=>({...p}));
  if(players.length<2||new Set(players.map(p=>p.kind)).size<2||!players.some(p=>p.id===first))throw Error('Wählt mindestens eine Maus und einen Hasen.');
  const walls=generate(seed,level),p=players.find(p=>p.id===first);
- return {v:1,boardEdition:BOARD_EDITION,seed,level,players,turn:players.findIndex(p=>p.id===first),walls,known:[],opened:[],asked:[],phase:'search',ghost:null,seenGhost:false,ghostMoves:0,pinned:0,turns:0,chaseTurns:0,notice:'Auf ins Spukhaus! Findet die Zaubertür'+(level>1?'en':'')+'. '+p.name+' beginnt.',audio:['begin',level===1?'door-search':'door-search-plural',f(p),'starts']};
+ return {v:1,boardEdition:BOARD_EDITION,seed,level,players,turn:players.findIndex(p=>p.id===first),walls,known:[],opened:[],asked:[],phase:'search',ghost:null,seenGhost:false,ghostMoves:0,pinned:0,turns:0,chaseTurns:0,extraMoveUsed:false,notice:'Auf ins Spukhaus! Findet die Zaubertür'+(level>1?'en':'')+'. '+p.name+' beginnt.',audio:['begin',level===1?'door-search':'door-search-plural',f(p),'starts']};
 }
 export function act(prev,action){
- const s=structuredClone(prev);if(['win','lost'].includes(s.phase))return s;const p=s.players[s.turn];let msg='';const clips=[];const startPhase=s.phase;let repeat=false;
+ const s=structuredClone(prev);
+ // Older saves did not track the extra step; their last ordinary bonus announcement does.
+ s.extraMoveUsed??=s.audio?.[0]==='move-ok'&&s.audio.at(-1)==='continue';
+ if(['win','lost'].includes(s.phase))return s;const p=s.players[s.turn];let msg='';const clips=[];const startPhase=s.phase;let repeat=false,manualGhostHint=false,blocked=false,newlyFound=false;
+ // A clue describes the current room, never its unique coordinate.
+ const ghostHint=()=>{const colored=useColor(s.level,s.turns);msg+='Ganz leise! Hubi wurde gerade bei '+hintAnimal(s.ghost,colored)+' gesehen. ';clips.push('hint-ghost-animal',hintKey(s.ghost,colored))};
  const choose=a=>a[Math.floor(rng((s.seed^Math.imul(s.turns+1,0x9E3779B9)^s.ghostMoves)>>>0)()*a.length)];
  if(action.type==='move'){
  const d=action.dir, x=p.pos%4,y=Math.floor(p.pos/4),dx={N:0,S:0,W:-1,E:1}[d],dy={N:-1,S:1,W:0,E:0}[d];
@@ -48,20 +53,21 @@ export function act(prev,action){
  clips.push(f(p),'land-'+d,fresh?'insert':'already','wall-'+type);
  if(type==='door'&&!s.opened.includes(k)){
    if(s.players.some(q=>q.id!==p.id&&q.pos===dest)){s.opened.push(k);p.pos=dest;msg+='Ihr öffnet die Tür gemeinsam! Du kannst durchgehen. ';clips.push('door-open','move-ok');
-     if(s.opened.length===s.level){s.phase='chase';s.ghost=choose(Array.from({length:16},(_,i)=>i).filter(i=>!s.players.some(q=>q.pos===i)));msg+='Das Gespenst ist erwacht! ';clips.push('ghost-awake')}
-   }else{msg+='Eine zweite Figur muss auf die andere Seite. Du bleibst stehen. ';clips.push('need-partner','stay-put')}
+     if(s.opened.length===s.level){s.phase='chase';s.ghost=choose(Array.from({length:16},(_,i)=>i).filter(i=>!s.players.some(q=>q.pos===i)));msg+='Das Gespenst ist erwacht! ';clips.push('ghost-awake');ghostHint()}
+   }else{blocked=true;msg+='Eine zweite Figur muss auf die andere Seite. Du bleibst stehen. ';clips.push('need-partner','stay-put')}
  }else if(type==='open'||type===p.kind||type==='door'){
  p.pos=dest;msg+='Du kannst durchgehen. ';clips.push('move-ok');
- // An already discovered traversable edge is free movement in the same turn.
- repeat=!fresh;
- }else {msg+='Diese Figur passt hier nicht durch. Du bleibst stehen. ';clips.push('stay-put')}
+ // A known traversable wall grants at most ONE extra step per turn.
+ repeat=!fresh&&!s.extraMoveUsed;
+ }else {blocked=true;msg+='Diese Figur passt hier nicht durch. Du bleibst stehen. ';clips.push('stay-put')}
  }else if(action.type==='hint'){
- if(s.asked.includes(p.pos)){msg='Hier wurde schon nachgefragt. Versucht es in einem anderen Raum. ';clips.push('hint-used')}
+ if(s.phase==='chase'&&p.pos===s.ghost){msg='Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt. ';clips.push('guard-hubi')}
+ else if(s.asked.includes(p.pos)){msg='Hier wurde schon nachgefragt. Versucht es in einem anderen Raum. ';clips.push('hint-used')}
  else {s.asked.push(p.pos);
  if(s.phase==='search'){
  const k=Object.keys(s.walls).find(k=>s.walls[k]==='door'&&!s.opened.includes(k));
  const [a,b]=k.split('-').map(Number),colored=useColor(s.level,s.turns);msg='Ein Flüstern: Die nächste Zaubertür liegt zwischen '+hintAnimal(a,colored)+' und '+hintAnimal(b,colored)+'. ';clips.push('hint-door',hintKey(a,colored),'and',hintKey(b,colored));
- }else{const colored=useColor(s.level,s.turns);msg='Pssst! Hubi wurde gerade bei '+hintAnimal(s.ghost,colored)+' gesehen. ';clips.push('hint-ghost-animal',hintKey(s.ghost,colored))}
+ }else{manualGhostHint=true}
  }
  }else return s;
  // Check for a catch on every movement, but only advance timers and the ghost when the turn ends.
@@ -69,21 +75,28 @@ export function act(prev,action){
  const count=s.players.filter(q=>q.pos===s.ghost).length;
  if(count>=2){s.phase='win';s.seenGhost=true;s.notice=msg+'Hurra! Zwei Figuren haben das Gespenst erwischt. Ihr habt gewonnen!';s.audio=[...clips,'win'];return s}
  if(count===1){
- if(!s.seenGhost){s.seenGhost=true;s.pinned=0;msg+='Huch! Hubi ist hier! Holt eine zweite Figur herbei. ';clips.push('ghost-found')}
+ if(!s.seenGhost){s.seenGhost=true;s.pinned=0;newlyFound=true;repeat=false;msg+='Huch! Hubi ist hier! Holt eine zweite Figur herbei. ';clips.push('ghost-found')}
  else if(!repeat)s.pinned++;
  }else {s.seenGhost=false;s.pinned=0}
  if(!repeat){
  s.chaseTurns++;
  const limit=s.level===1?Infinity:s.level===2?64:48;
  if(s.chaseTurns>=limit){s.phase='lost';s.notice=msg+'Mitternacht! Das Gespenst ist entwischt. Beim nächsten Mal!';s.audio=[...clips,'lost'];return s}
- const escape=s.seenGhost&&s.pinned>=(s.level===1?10:6);
- const roam=!s.seenGhost&&s.chaseTurns%(s.level===1?5:3)===0;
+ // The first encounter always ends the figure's turn without an immediate escape.
+ // These probabilities are our own adjustable pacing, not reverse-engineered firmware.
+ const roll=rng((s.seed^Math.imul(s.turns+1,0x85EBCA6B)^s.ghostMoves)>>>0)();
+ const escape=s.seenGhost&&!newlyFound&&(s.pinned>=[10,6,4][s.level-1]||
+   (blocked?roll<[.35,.70,1][s.level-1]:s.pinned>=[2,1,1][s.level-1]&&roll<[.08,.22,.38][s.level-1]));
+ const roam=!s.seenGhost&&s.chaseTurns%[4,3,2][s.level-1]===0;
  if(escape||roam){
- const free=neighbors(s.ghost,s.level>1).filter(i=>!s.players.some(q=>q.pos===i));if(free.length){s.ghost=choose(free);s.ghostMoves++;s.seenGhost=false;s.pinned=0;msg+='Ein leises Huuh! Das Gespenst ist weitergezogen. ';clips.push('ghost-moved')}
+ const free=neighbors(s.ghost,true).filter(i=>!s.players.some(q=>q.pos===i));if(free.length){s.ghost=choose(free);s.ghostMoves++;s.seenGhost=false;s.pinned=0;msg+='Ein leises Huuh! Das Gespenst ist weitergezogen. ';clips.push('ghost-moved');
+ // Easy: every move is followed by a clue. Medium: every other move. Hard: manual requests.
+ if(s.level===1||s.level===2&&s.ghostMoves%2===1){ghostHint();manualGhostHint=false}}
  }
  }
  }
- if(repeat){s.notice=msg+p.name+' darf noch einmal weiterziehen.';s.audio=clips.includes('ghost-found')?['move-ok','ghost-found','continue']:['move-ok','continue'];return s}
- s.turns++;s.turn=(s.turn+1)%s.players.length;s.notice=msg+s.players[s.turn].name+' ist dran.';s.audio=[...clips,f(s.players[s.turn]),'next'];return s;
+ if(manualGhostHint)ghostHint();
+ if(repeat){s.extraMoveUsed=true;s.notice=msg+p.name+' darf noch einmal weiterziehen.';s.audio=clips.includes('ghost-found')?['move-ok','ghost-found','continue']:['move-ok','continue'];return s}
+ s.extraMoveUsed=false;s.turns++;s.turn=(s.turn+1)%s.players.length;s.notice=msg+s.players[s.turn].name+' ist dran.';s.audio=[...clips,f(s.players[s.turn]),'next'];return s;
 }
 export function correction(prev,id,pos){const s=structuredClone(prev);const p=s.players.find(p=>p.id===id);if(!p||!Number.isInteger(pos)||pos<0||pos>15)return prev;p.pos=pos;if(s.phase==='chase'){s.seenGhost=s.players.some(q=>q.pos===s.ghost)&&s.seenGhost;if(!s.seenGhost)s.pinned=0;}s.notice=p.name+' steht jetzt '+location(pos)+'. '+s.players[s.turn].name+' ist dran.';s.audio=[f(p),locationKey(pos),f(s.players[s.turn]),'next'];return s}

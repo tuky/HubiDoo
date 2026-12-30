@@ -14,10 +14,10 @@ Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine ex
 
 - Zufällig erzeugte, lösbare 4×4-Spukhäuser, angepasst an den vorhandenen Wandteilebestand.
 - 2–4 Figuren (mindestens ein Hase und eine Maus), freie Figuren- und Startspielerauswahl.
-- Große Kompass-, Richtungs- und Hilfetasten, Ansagen und Wiederholung; Spielplan optional im Hintergrund.
+- Große Kompass-, Richtungs- und Hilfetasten, Ansagen, Wiederholung und Überspringen; Eingabesperre während der Ansagen; Spielplan optional im Hintergrund.
 - Tierbilder und farbige Startecken statt künstlicher A1-Koordinaten.
-- Drei Schwierigkeitsstufen, Zaubertüren, Geisterjagd und Bonuszüge durch bereits bekannte passierbare Wände.
-- 92 lokal vorproduzierte deutsche Sprachbausteine; Gerätestimme nur als Fallback.
+- Drei Schwierigkeitsstufen, Zaubertüren, Geisterjagd und höchstens ein Zusatzschritt pro Zug durch bereits bekannte passierbare Wände.
+- 93 lokal vorproduzierte deutsche Sprachbausteine; Gerätestimme nur als Fallback.
 - Progressive Web-App (PWA) für Android-, iOS- und Desktop-Browser, offline nach erstmaligem Caching, lokale Spielstandsicherung.
 - Selbst hostbar, ohne Konto, Backend oder Laufzeitabhängigkeiten.
 
@@ -38,7 +38,7 @@ Auf demselben Gerät [http://localhost:8080](http://localhost:8080) öffnen. Fü
 1. Leeres physisches Brett aufbauen und die Originalwandteile sortieren. Grün oben links, Rot oben rechts.
 2. Figuren, Startspieler und Schwierigkeit auswählen.
 3. Über die Kompasstasten Wände entdecken, auf die Ansagen hören und passende Wandteile auf dem Brett einsetzen.
-4. Figurentaste antippen, um den Standort zu hören. Hilfetaste kurz antippen für einen Tipp, länger halten für die Wiederholung der letzten Ansage. Den Spielplan optional zum Abgleich öffnen.
+4. Figurentaste antippen, um den Standort zu hören. Hilfetaste kurz antippen für einen Tipp (beim Bewachen von Hubi: stehen bleiben), länger halten für die Wiederholung der letzten Ansage. Mit der separaten Taste lässt sich die Ansage überspringen. Den Spielplan optional zum Abgleich öffnen.
 
 Unterstütztes Brettprofil: **Schnappt Hubi! Neuauflage 24999**, anhand der Aufbauabbildung auf S. 2–3 der [offiziellen Anleitung](https://product-files.ravensburger.cloud/manuals/792201.pdf). Andere Ausgaben wurden noch nicht geprüft. Die Jagd, Tippgenauigkeit und Zuglimits sind eigenständige Varianten. Insbesondere mobile Audiowiedergabe und vollständige Regelgleichheit sind noch nicht auf allen Geräten abschließend verifiziert.
 

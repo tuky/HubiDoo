@@ -146,7 +146,7 @@
   },
   "hint-door": {
     "file": "hint-door.mp3",
-    "text": "Pssst! Die nächste Zaubertür liegt zwischen",
+    "text": "Ganz leise! Die nächste Zaubertür liegt zwischen",
     "mood": "whisper"
   },
   "hint-ghost": {
@@ -186,7 +186,7 @@
   },
   "egg-1": {
     "file": "egg-1.mp3",
-    "text": "Pssst! Jemand hat heimlich Käse im Schrank versteckt.",
+    "text": "Ganz leise! Jemand hat heimlich Käse im Schrank versteckt.",
     "mood": "whisper"
   },
   "egg-2": {
@@ -458,5 +458,10 @@
     "file": "ghost-found.mp3",
     "text": "Hubi ist hier! Holt eine zweite Figur herbei.",
     "mood": "surprised"
+  },
+  "guard-hubi": {
+    "file": "guard-hubi.mp3",
+    "text": "Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt.",
+    "mood": "amused"
   }
 }

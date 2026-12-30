@@ -2,6 +2,20 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.3.3
+- EN: Guarding Hubi: the help button becomes “Wachen” (guard). Stay in the room, end the turn, and receive a dedicated voice confirmation rather than a location clue.
+- DE: Beim Bewachen von Hubi wird die Hilfetaste zu „Wachen“. Die Figur bleibt stehen, der Zug endet mit eigener Bestätigungsansage statt Ortstipp.
+- EN: Only one extra step per turn via a known passable wall; persist the flag across reloads. 27 logic tests.
+- DE: Maximal ein Zusatzschritt pro Zug durch bekannte passierbare Wände; beim Neuladen bleibt der Status erhalten. 27 Logiktests.
+
+## 0.3.2
+- EN: Prevent accidental double taps by locking game controls during announcements, followed by a brief cooldown; separate skip button.
+- DE: Eingabesperre während der Sprachausgabe mit kurzer Nachlaufzeit gegen Doppeltipps; separate Überspringen-Taste.
+- EN: First clue when Hubi is released; automatic movement clues on easy, alternating on medium, on request on hard. Hubi can move diagonally in all difficulties and escape a guardian; harder modes increase the chance of escape, especially after blocked moves. First encounter ends the turn without immediate escape. Timing/probabilities are independent approximations.
+- DE: Erster Hinweis beim Befreien; Bewegungshinweise automatisch auf leicht, abwechselnd auf mittel, auf Nachfrage auf schwer. Hubi darf in allen Stufen diagonal fliehen; Fluchtchance steigt auf höheren Stufen und bei blockierten Zügen. Beim ersten Entdecken endet der Zug ohne sofortige Flucht. Rhythmus und Wahrscheinlichkeiten sind eigene Annäherungen.
+- EN: Two whisper clips re-recorded to avoid spelling out a hiss.
+- DE: Zwei Flüsterclips neu erzeugt, damit der Zischlaut nicht buchstabiert wird.
+
 ## 0.3.1
 - EN: Project renamed from Spukkompass to HubiDoo; existing local saves remain compatible.
 - DE: Projekt von Spukkompass in HubiDoo umbenannt; lokale Spielstände bleiben kompatibel.
