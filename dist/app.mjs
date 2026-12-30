@@ -1,14 +1,15 @@
 import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit} from './engine.mjs';
 import {play,stop} from './audio.mjs';
 import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs';
-import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs';
+import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.4.2';
+import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.4.2';
 import {SCENES,sceneFor,createCinematics} from './cinematics.mjs';
 import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs';
 
 const store='spukkompass-v1',historyStore='hubidoo-history-v1';
 const screen=document.querySelector('#screen');
-const version=document.querySelector('footer').textContent.match(/v[\d.]+/)?.[0]??'dev';
-let state=null,history=null,selected=new Set(['green','red']),level=1,first='green',options=normalizeOptions({}),
+const version=APP_RELEASE;
+let updateControl=null,state=null,history=null,selected=new Set(['green','red']),level=1,first='green',options=normalizeOptions({}),
  seedInput='',sound=true,effects=true,motion='full',previewScene='awake',lang='de',audioMode='ready',egg=0,mapOpen=false,fixOpen=false,familyOpen=false,historyOpen=false,busy=false,playing=false,gate=0;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=(s,vars={})=>translate(s,lang).replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m);
@@ -86,6 +87,7 @@ function header(){
  const sel=document.querySelector('#language');sel.innerHTML=LANGUAGES.map(x=>`<option value="${esc(x.id)}" ${lang===x.id?'selected':''}>${esc(x.label)}</option>`).join('');
  sel.setAttribute('aria-label',tr('Sprache'));sel.title=tr('Sprache');sel.disabled=busy;
  document.querySelector('footer').textContent=tr('Unabhängiger Spielbegleiter · eigene Mechanik & Ansagen')+' · '+version;
+ const help=document.querySelector('#update-help');if(help)help.textContent=tr('Update-Hilfe');updateControl?.refreshLabels();
  voiceButton()
 }
 document.querySelector('#language').onchange=e=>{if(busy)return;cinema.clear();lang=LANGUAGES.some(x=>x.id===e.target.value)?e.target.value:'de';audioMode='ready';preference('hubidoo-lang',lang);render()};
@@ -252,4 +254,4 @@ function render(){
  lockControls()
 }
 render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+updateControl=attachUpdateControl({button:document.querySelector('#check-update'),status:document.querySelector('#update-status'),translate:tr,canReload:()=>!busy});

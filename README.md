@@ -9,7 +9,7 @@
 **[▶ Play HubiDoo now](https://tuky.github.io/HubiDoo/)** — free, no account or installation required.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.1-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.2-informational.svg)](CHANGELOG.md)
 [![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
 
 HubiDoo is an unofficial, free and open-source **talking magic compass replacement** for Ravensburger's physical cooperative board game **Schnappt Hubi! (Catch Hubi!)**. It turns a phone, tablet or computer into a digital game master that generates new haunted-house layouts, tracks players and guides the game with spoken clues.
@@ -44,6 +44,8 @@ python3 -m http.server 8080 --directory dist
 ```
 
 Open [http://localhost:8080](http://localhost:8080) on the same device. Host the contents of `dist/` on any static HTTPS web server to use the app on other devices or install it as a PWA from the browser menu. Service workers need HTTPS or localhost; a plain HTTP LAN address does not provide offline installation.
+
+If you see an outdated version, open [Update HubiDoo](https://tuky.github.io/HubiDoo/update.html) in the same browser and choose **Install update**. It downloads the current release without deleting saved games. The in-app update check also notifies you when a newer release is ready.
 
 ## How to play
 

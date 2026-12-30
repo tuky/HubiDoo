@@ -2,39 +2,72 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
+import {APP_RELEASE,getWorkerRelease,registerWorker,waitForRelease} from './dist/updates.mjs';
 const source=await fs.readFile(new URL('./dist/sw.js',import.meta.url),'utf8');
 
-function harness(pathname='/HubiDoo/'){
- const eventHandlers={},added=new Set(),deleted=[],opened=[];
+function harness(pathname='/HubiDoo/',{staleEntry=false}={}){
+ const handlers={},added=new Map(),deleted=[],opened=[],requests=[];
  const scope='https://example.github.io'+pathname;
+ let online=true,activated=false,claimed=false;
  const cache={
-  async addAll(paths){for(const p of paths){await fs.access(new URL('./dist/'+p.replace(/^\.\//,''),import.meta.url));added.add(p)}},
-  async match(input){const p=typeof input==='string'?input:input.url.replace(scope,'./');
-   if(!added.has(p))return undefined;
-   if(p.endsWith('.json'))return {json:async()=>JSON.parse(await fs.readFile(new URL('./dist/'+p.replace(/^\.\//,''),import.meta.url),'utf8'))};
-   return {cached:p}
-  }
+  async put(input,response){added.set(String(input).replace(scope,'./'),response.clone())},
+  async match(input){const p=typeof input==='string'?input:input.url;
+   const response=added.get(p.replace(scope,'./'));return response?.clone()}
  };
  const context={
-  URL,Set,Object,RegExp,Promise,Response,
-  self:{registration:{scope},clients:{claim:async()=>{}},skipWaiting:async()=>{},addEventListener:(name,fn)=>eventHandlers[name]=fn},
-  caches:{open:async k=>{opened.push(k);return cache},keys:async()=>['unrelated-cache','hubidoo:/Other/:v0.1','hubidoo:'+pathname+':v0.3.4','spuk-v3-5',opened.at(-1)],delete:async k=>{deleted.push(k);return true}},
-  fetch:async()=>{throw Error('offline')}
+  URL,Set,Object,RegExp,Promise,Response,Error,Array,
+  self:{registration:{scope},clients:{claim:async()=>{claimed=true}},skipWaiting:async()=>{activated=true},addEventListener:(name,fn)=>handlers[name]=fn},
+  caches:{open:async k=>{opened.push(k);return cache},keys:async()=>['unrelated-cache','hubidoo:/Other/:v0.1','hubidoo:'+pathname+':v0.4.0','spuk-v3-5',opened.at(-1)],delete:async k=>{deleted.push(k);return true}},
+  fetch:async (input,opts)=>{
+   const url=new URL(typeof input==='string'?input:input.url);requests.push({url:url.href,opts});
+   if(!online)throw Error('offline');
+   const path=url.pathname.slice(pathname.length)||'index.html';
+   if((path==='index.html'||path==='app.mjs')&&(staleEntry||url.searchParams.get('hubidoo-release')!==APP_RELEASE))return new Response('v0.4.0 stale content');
+   const bytes=await fs.readFile(new URL('./dist/'+path,import.meta.url));return new Response(bytes);
+  }
  };
  vm.runInNewContext(source,context);
- const dispatch=(name,request)=>{let promise;eventHandlers[name]({request,waitUntil:p=>promise=p,respondWith:p=>promise=p});return promise};
- return {dispatch,added,deleted,opened,scope}
+ const dispatch=(name,request)=>{let promise;handlers[name]({request,waitUntil:p=>promise=p,respondWith:p=>promise=p});return promise};
+ return {dispatch,handlers,added,deleted,opened,scope,requests,goOffline(){online=false},get activated(){return activated},get claimed(){return claimed}}
 }
-test('offline install precaches all German role and localized sprite files under project scope',async()=>{
- const h=harness();await h.dispatch('install');
- assert.ok(h.added.has('./app.mjs'));assert.ok(h.added.has('./history.mjs'));assert.ok(h.added.has('./i18n.mjs'));assert.ok(h.added.has('./voice-roles.mjs'));assert.ok(h.added.has('./cinematics.mjs'));assert.ok(h.added.has('./cinematics.css'));
+test('offline install precaches a single fresh version of shell, German roles and localized sprites under project scope',async()=>{
+ const h=harness();await h.dispatch('install');assert.ok(h.activated);
+ for(const p of ['./app.mjs','./history.mjs','./i18n.mjs','./voice-roles.mjs','./cinematics.mjs','./cinematics.css','./updates.mjs','./update.html'])assert.ok(h.added.has(p),p);
+ assert.ok(h.requests.length>100);
+ for(const {url,opts} of h.requests){assert.equal(new URL(url).searchParams.get('hubidoo-release'),APP_RELEASE);assert.equal(opts.cache,'reload')}
  for(const [dir,lang] of [['audio',null],['audio-locales','en'],['audio-locales','es']]){
  const m=JSON.parse(await fs.readFile(new URL('./dist/'+dir+'/manifest.json',import.meta.url)));
  for(const entry of Object.values(lang?m[lang]:m))assert.ok(h.added.has('./'+dir+'/'+entry.file),entry.file);
  }
- const response=await h.dispatch('fetch',{method:'GET',url:h.scope+'app.mjs',mode:'cors'});assert.equal(response.cached,'./app.mjs');
+ h.goOffline();
+ const get=path=>h.dispatch('fetch',{method:'GET',url:h.scope+path,mode:'navigate'});
+ const home=await (await get('')).text();assert.ok(home.includes(APP_RELEASE));assert.ok(!home.includes('v0.4.0'));
+ const app=await (await get('app.mjs?hubidoo-release='+APP_RELEASE)).text();assert.ok(app.includes('attachUpdateControl'));
+ assert.ok((await (await get('update.html?hubidoo-release='+APP_RELEASE)).text()).includes('Update installieren'));
+});
+test('stale release on CDN fails installation without activating or deleting prior caches',async()=>{
+ const h=harness('/HubiDoo/',{staleEntry:true});await assert.rejects(h.dispatch('install'),/Release mismatch/);
+ assert.equal(h.activated,false);assert.deepEqual(h.deleted,[]);
 });
 test('activation never deletes unrelated caches on GitHub Pages shared origin',async()=>{
  const h=harness();await h.dispatch('install');await h.dispatch('activate');
- assert.deepEqual(h.deleted,['hubidoo:/HubiDoo/:v0.3.4']);
+ assert.deepEqual(h.deleted,['hubidoo:/HubiDoo/:v0.4.0']);assert.ok(h.claimed);
+});
+test('worker answers version messages, page can identify installed release',async()=>{
+ const h=harness();let reply;
+ h.handlers.message({data:{type:'HUBIDOO_VERSION'},ports:[{postMessage:m=>reply=m}]});assert.equal(reply.release,APP_RELEASE);
+ const mock={postMessage:(m,ports)=>h.handlers.message({data:m,ports})};
+ assert.equal(await getWorkerRelease(mock,50),APP_RELEASE);
+ assert.equal(await waitForRelease({controller:mock},APP_RELEASE,{timeout:100}),APP_RELEASE);
+ assert.equal(await getWorkerRelease({postMessage(){}},10),null);
+});
+test('both apps always request worker updates without HTTP cache',async()=>{
+ const sw={register:async(path,opts)=>({path,opts})};
+ const r=await registerWorker(sw);assert.equal(r.path,'./sw.js');assert.equal(r.opts.updateViaCache,'none');assert.equal(r.opts.scope,'./');
+ const html=await fs.readFile(new URL('./dist/index.html',import.meta.url),'utf8');
+ const update=await fs.readFile(new URL('./dist/update.html',import.meta.url),'utf8');
+ assert.ok(html.includes('name="hubidoo-version" content="'+APP_RELEASE+'"'));
+ assert.ok(html.includes('app.mjs?hubidoo-release='+APP_RELEASE));
+ assert.ok(update.includes('updates.mjs?hubidoo-release='+APP_RELEASE));
+ assert.doesNotMatch(update,/localStorage\.(clear|removeItem)|caches\.delete|\.unregister\(/);
 });

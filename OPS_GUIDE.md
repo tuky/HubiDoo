@@ -55,3 +55,7 @@ gh api repos/tuky/HubiDoo/pages --jq '{html_url,build_type,status,https_enforced
 ```
 
 Creating or changing that Pages site over the API requires repository admin/maintainer/Pages-setting authority, and fine-grained credentials need Pages:write and Administration:write (a classic token needs `repo`). If credentials do not allow settings changes, use the authorized owner UI. Publishing is public; do not put saves, diagnostic exports, credentials or private assets in `dist/`.
+
+## Offline release updates / Offline-Aktualisierung
+
+When bumping a release, update the version marker and query in `dist/index.html`, `dist/app.mjs`, `dist/sw.js`, `dist/updates.mjs` and `dist/update.html`. The install fetches fresh versioned assets and rejects a mismatching shell instead of poisoning the new cache. The recovery page reloads app files only; never advise users to clear all site data because that removes local saves. Test `update.html` from an existing cached installation before announcing a new release.

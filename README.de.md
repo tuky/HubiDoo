@@ -39,6 +39,8 @@ python3 -m http.server 8080 --directory dist
 
 Auf demselben Gerät [http://localhost:8080](http://localhost:8080) öffnen. Für andere Geräte und die PWA-Installation den Inhalt von `dist/` über einen statischen HTTPS-Webserver bereitstellen und die App über das Browsermenü installieren. Service Worker brauchen HTTPS oder localhost; eine normale HTTP-Adresse im Heimnetz bietet keinen Offline-Installationsmodus.
 
+Wenn eine alte Version angezeigt wird, öffne [HubiDoo aktualisieren](https://tuky.github.io/HubiDoo/update.html) im selben Browser und wähle **Update installieren**. Spielstand und Einstellungen bleiben erhalten.
+
 ## So spielt ihr
 
 1. Leeres physisches Brett aufbauen und die Originalwandteile sortieren. Grün oben links, Rot oben rechts.

@@ -2,6 +2,10 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.4.2
+- EN: Coherent, release-versioned offline cache; HTTP cache bypass and explicit release validation before activation. Added an in-app update check and recovery page that preserves saves and does not reload during play.
+- DE: Konsistenter, versionierter Offline-Cache, ohne alte HTTP-Cache-Kopien; Release-Prüfung vor Aktivierung. Update-Prüfung und Update-Hilfeseite erhalten Spielstände und laden nicht mitten im Spiel automatisch neu.
+
 ## 0.4.1
 - EN: Twelve illustrated, dismissible cinematic overlays for major events, with a scene preview, Full/Gentle/Off settings and automatic reduced-motion support. Three languages and offline caching; no new dependencies or change to game state.
 - DE: Zwölf illustrierte, überspringbare Spukszenen für zentrale Ereignisse, mit Vorschau, Kino/Ruhig/Aus und automatischer Berücksichtigung reduzierter Bewegung. Drei Sprachen und Offline-Cache; keine neuen Abhängigkeiten oder Spielstandsänderungen.
