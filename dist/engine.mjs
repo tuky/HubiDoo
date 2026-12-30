@@ -9,6 +9,20 @@ export const TYPES={open:'Freier Durchgang',wall:'Mauer',mouse:'Mauseloch',hare:
 export const key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 export const room=p=>'ABCD'[Math.floor(p/4)]+(p%4+1);
 const f=p=>'figure-'+p.id;
+// Clock advances by completed chase turns, not wall-clock seconds.
+// Timings are adjustable original approximations of the three difficulty levels.
+export const CHASE_LIMIT={1:Infinity,2:64,3:48};
+export const NIGHT_WARNINGS={
+ 1:{48:'night-sunset',80:'night-stars',120:'night-midnight-easy'},
+ 2:{16:'night-sunset',32:'night-stars',52:'night-soon'},
+ 3:{12:'night-sunset',24:'night-stars',39:'night-soon'}
+};
+const NIGHT_TEXT={
+ 'night-sunset':'Draußen versinkt die Sonne. Im Spukhaus wird es langsam dunkel.',
+ 'night-stars':'Schaut, die ersten Sterne funkeln am Himmel!',
+ 'night-soon':'Bald schlägt es Mitternacht. Jetzt müsst ihr euch beeilen!',
+ 'night-midnight-easy':'Schon Mitternacht! Aber keine Sorge, ihr habt noch Zeit. Haltet zusammen!'
+};
 export function neighbors(p,diag=false){
  let a=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
  if(!dx&&!dy||!diag&&dx&&dy)continue;
@@ -80,8 +94,9 @@ export function act(prev,action){
  }else {s.seenGhost=false;s.pinned=0}
  if(!repeat){
  s.chaseTurns++;
- const limit=s.level===1?Infinity:s.level===2?64:48;
+ const limit=CHASE_LIMIT[s.level];
  if(s.chaseTurns>=limit){s.phase='lost';s.notice=msg+'Mitternacht! Das Gespenst ist entwischt. Beim nächsten Mal!';s.audio=[...clips,'lost'];return s}
+ const night=NIGHT_WARNINGS[s.level][s.chaseTurns];if(night){msg+=NIGHT_TEXT[night]+' ';clips.push(night)}
  // The first encounter always ends the figure's turn without an immediate escape.
  // These probabilities are our own adjustable pacing, not reverse-engineered firmware.
  const roll=rng((s.seed^Math.imul(s.turns+1,0x85EBCA6B)^s.ghostMoves)>>>0)();

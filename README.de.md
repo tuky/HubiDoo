@@ -17,7 +17,7 @@ Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine ex
 - Große Kompass-, Richtungs- und Hilfetasten, Ansagen, Wiederholung und Überspringen; Eingabesperre während der Ansagen; Spielplan optional im Hintergrund.
 - Tierbilder und farbige Startecken statt künstlicher A1-Koordinaten.
 - Drei Schwierigkeitsstufen, Zaubertüren, Geisterjagd und höchstens ein Zusatzschritt pro Zug durch bereits bekannte passierbare Wände.
-- 93 lokal vorproduzierte deutsche Sprachbausteine; Gerätestimme nur als Fallback.
+- 97 lokal vorproduzierte deutsche Sprachbausteine; Gerätestimme nur als Fallback.
 - Progressive Web-App (PWA) für Android-, iOS- und Desktop-Browser, offline nach erstmaligem Caching, lokale Spielstandsicherung.
 - Selbst hostbar, ohne Konto, Backend oder Laufzeitabhängigkeiten.
 
@@ -41,6 +41,10 @@ Auf demselben Gerät [http://localhost:8080](http://localhost:8080) öffnen. Fü
 4. Figurentaste antippen, um den Standort zu hören. Hilfetaste kurz antippen für einen Tipp (beim Bewachen von Hubi: stehen bleiben), länger halten für die Wiederholung der letzten Ansage. Mit der separaten Taste lässt sich die Ansage überspringen. Den Spielplan optional zum Abgleich öffnen.
 
 Unterstütztes Brettprofil: **Schnappt Hubi! Neuauflage 24999**, anhand der Aufbauabbildung auf S. 2–3 der [offiziellen Anleitung](https://product-files.ravensburger.cloud/manuals/792201.pdf). Andere Ausgaben wurden noch nicht geprüft. Die Jagd, Tippgenauigkeit und Zuglimits sind eigenständige Varianten. Insbesondere mobile Audiowiedergabe und vollständige Regelgleichheit sind noch nicht auf allen Geräten abschließend verifiziert.
+
+### Nachtuhr
+
+Die Uhr zählt abgeschlossene Jagdzüge, keine Echtzeit. Leicht hat kein Zeitlimit: stimmungsvolle Ansagen nach 48, 80 und 120 Zügen. Mittel warnt nach 16, 32 und 52 Zügen und endet bei 64; Schwer warnt nach 12, 24 und 39 Zügen und endet bei 48. Ein erfolgreicher Fang am letzten Zug gewinnt. Die genauen Abstände sind eigene Annäherungen, nicht aus der Original-Firmware übernommen.
 
 ## Entwicklung
 

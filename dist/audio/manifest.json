@@ -463,5 +463,25 @@
     "file": "guard-hubi.mp3",
     "text": "Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt.",
     "mood": "amused"
+  },
+  "night-sunset": {
+    "file": "night-sunset.mp3",
+    "text": "Draußen versinkt die Sonne. Im Spukhaus wird es langsam dunkel.",
+    "mood": "whisper"
+  },
+  "night-stars": {
+    "file": "night-stars.mp3",
+    "text": "Schaut, die ersten Sterne funkeln am Himmel!",
+    "mood": "whisper"
+  },
+  "night-soon": {
+    "file": "night-soon.mp3",
+    "text": "Bald schlägt es Mitternacht. Jetzt müsst ihr euch beeilen!",
+    "mood": "surprised"
+  },
+  "night-midnight-easy": {
+    "file": "night-midnight-easy.mp3",
+    "text": "Schon Mitternacht! Aber keine Sorge, ihr habt noch Zeit. Haltet zusammen!",
+    "mood": "amused"
   }
 }

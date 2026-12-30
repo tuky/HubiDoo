@@ -6,7 +6,7 @@ Datensatz: https://github.com/thorstenMueller/Thorsten-Voice
 Reproduktion: tools/generate-voices.py mit Piper und dem passenden Modell.
 Keine Aufnahmen aus dem Originalspiel.
 Version 0.3 ergänzt Tier- und Positionsnamen der Brettfelder sowie vollständige Richtungs- und Bewegungsansagen. Alle Texte neu formuliert.
-Mit --missing lassen sich neue Schlüssel ergänzen, ohne bereits erzeugte MP3s zu überschreiben. --only erlaubt gezielte Neuerzeugung. 0.3.3 enthält 93 Clips.
+Mit --missing lassen sich neue Schlüssel ergänzen, ohne bereits erzeugte MP3s zu überschreiben. --only erlaubt gezielte Neuerzeugung. 0.3.4 enthält 97 Clips.
 
 English:
 HubiDoo's own German game announcements, pre-generated locally.
@@ -16,4 +16,4 @@ See ../../AUDIO_PROVENANCE.md for the model revision, provenance and licensing n
 Regeneration: tools/generate-voices.py with Piper and the matching model.
 No original game recordings. All phrases were newly written.
 Version 0.3 adds animal and position labels, directions and movement narration.
-Use --missing to add new clips without overwriting existing MP3s; --only regenerates selected clips. Version 0.3.3 includes 93 clips.
+Use --missing to add new clips without overwriting existing MP3s; --only regenerates selected clips. Version 0.3.4 includes 97 clips.

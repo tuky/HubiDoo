@@ -69,11 +69,15 @@ clips.update({
  'land-S':'Richtung Berge', 'land-W':'Richtung Dorf',
  'ghost-found':'Hubi ist hier! Holt eine zweite Figur herbei.',
  'guard-hubi':'Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt.',
+ 'night-sunset':'Draußen versinkt die Sonne. Im Spukhaus wird es langsam dunkel.',
+ 'night-stars':'Schaut, die ersten Sterne funkeln am Himmel!',
+ 'night-soon':'Bald schlägt es Mitternacht. Jetzt müsst ihr euch beeilen!',
+ 'night-midnight-easy':'Schon Mitternacht! Aber keine Sorge, ihr habt noch Zeit. Haltet zusammen!',
 })
 def choose(key):
-    if key in ['ghost-moved','ghost-awake','egg-1','egg-2','egg-3','hint-door','hint-ghost','hint-ghost-animal']: return 'whisper'
-    if key in ['win','door-open','begin','continue','starts','guard-hubi']: return 'amused'
-    if key in ['ghost-here','ghost-found']: return 'surprised'
+    if key in ['night-sunset','night-stars','ghost-moved','ghost-awake','egg-1','egg-2','egg-3','hint-door','hint-ghost','hint-ghost-animal']: return 'whisper'
+    if key in ['win','door-open','begin','continue','starts','guard-hubi','night-midnight-easy']: return 'amused'
+    if key in ['ghost-here','ghost-found','night-soon']: return 'surprised'
     if key=='lost': return 'neutral'
     return 'neutral'
 def id_for(mood):

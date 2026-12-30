@@ -7,7 +7,7 @@
 **[English](README.md) · [Deutsch](README.de.md)**
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.3.3-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.4-informational.svg)](CHANGELOG.md)
 [![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
 
 HubiDoo is an unofficial, free and open-source **talking magic compass replacement** for Ravensburger's physical cooperative board game **Schnappt Hubi! (Catch Hubi!)**. It turns a phone, tablet or computer into a digital game master that generates new haunted-house layouts, tracks players and guides the game with spoken clues.
@@ -23,7 +23,7 @@ The project is an independent fan-made alternative, not an official Ravensburger
 - Large compass-style touch controls, spoken directions, hints, repeat and skip; action buttons lock during announcements; the optional map stays out of the way.
 - Animal-based position descriptions and coloured starting corners instead of artificial A1-style coordinates.
 - Three difficulty levels, magic doors, a ghost chase and at most one bonus step per turn through previously discovered passable walls.
-- 93 locally pre-generated German voice clips; device speech only as a fallback.
+- 97 locally pre-generated German voice clips; device speech only as a fallback.
 - Progressive Web App (PWA): Android, iOS and desktop browsers; offline after initial caching, saves progress locally.
 - Self-hostable static files, no account, backend or runtime dependencies.
 
@@ -47,6 +47,10 @@ Open [http://localhost:8080](http://localhost:8080) on the same device. Host the
 4. Tap a character to hear its location. Tap the help button for a clue (or to stay put while guarding Hubi); hold it to repeat the latest announcement. Skip an announcement with the separate skip button. The optional board view helps you reconcile physical and digital positions.
 
 Supported board profile: **Schnappt Hubi! edition 24999**, based on the setup diagram on pages 2–3 of the [official instructions](https://product-files.ravensburger.cloud/manuals/792201.pdf). Other editions have not been verified. This is a prototype with independently implemented rule variants, especially chase mechanics, hints and turn limits. Family playtests have informed these refinements, but mobile audio and full rules fidelity are not yet exhaustively validated.
+
+### Night clock
+
+The clock advances with completed chase turns, not real elapsed time. Easy has no losing deadline: occasional atmosphere cues after 48, 80 and 120 turns. Medium warns at 16, 32 and 52 turns and ends at 64; hard warns at 12, 24 and 39 and ends at 48. A successful catch on the last turn wins. The exact timings are independently tuned, not copied from the original compass.
 
 ## Development
 

@@ -2,6 +2,10 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.3.4
+- EN: Four pre-generated German night announcements: sunset, stars, approaching midnight and a nonfatal midnight on easy. The night clock tracks completed chase turns rather than elapsed seconds; medium and hard still end at their 64/48-turn limits. Exact timing is an independent approximation. 31 logic tests.
+- DE: Vier vorproduzierte Nacht-Ansagen: Sonnenuntergang, Sterne, nahende Mitternacht und Mitternacht ohne Spielverlust auf Leicht. Die Nachtuhr zählt abgeschlossene Jagdzüge statt Echtzeit; Mittel und Schwer enden weiterhin nach 64/48 Zügen. Zeitabstände sind eigene Annäherungen. 31 Logiktests.
+
 ## 0.3.3
 - EN: Guarding Hubi: the help button becomes “Wachen” (guard). Stay in the room, end the turn, and receive a dedicated voice confirmation rather than a location clue.
 - DE: Beim Bewachen von Hubi wird die Hilfetaste zu „Wachen“. Die Figur bleibt stehen, der Zug endet mit eigener Bestätigungsansage statt Ortstipp.

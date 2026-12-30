@@ -32,7 +32,7 @@ test('opened door gives extra movement, closed door does not',()=>{let s=base();
 test('known movement ends when Hubi is discovered, and a second figure wins immediately',()=>{let s=base();s.phase='chase';s.ghost=2;s.chaseTurns=4;s.walls[key(3,2)]='open';s.known.push(key(3,2));let n=act(s,{type:'move',dir:'W'});assert.equal(n.chaseTurns,5);assert.equal(n.turn,0);assert.equal(n.seenGhost,true);assert.ok(n.audio.includes('ghost-found'));assert.ok(!n.audio.includes('continue'));assert.ok(!n.audio.includes('ghost-moved'));s.players[0].pos=2;n=act(s,{type:'move',dir:'W'});assert.equal(n.phase,'win');assert.ok(n.audio.includes('win'))});
 test('audio does not tell player to move through a blocked wall',()=>{let s=base();s.walls[key(3,2)]='wall';const n=act(s,{type:'move',dir:'W'});assert.ok(n.audio.includes('wall-wall'));assert.ok(n.audio.includes('stay-put'));assert.ok(!n.audio.includes('move-ok'));assert.equal(n.audio[1],'land-W')});
 test('all audio event IDs reference generated MP3 files',async()=>{
- const fs=await import('node:fs');const m=JSON.parse(fs.readFileSync(new URL('./dist/audio/manifest.json',import.meta.url)));assert.ok(Object.keys(m).length===93);
+ const fs=await import('node:fs');const m=JSON.parse(fs.readFileSync(new URL('./dist/audio/manifest.json',import.meta.url)));assert.ok(Object.keys(m).length===97);
  const used=new Set();for(let i=0;i<30;i++){let s=newGame({seed:i,level:1+i%3,ids:['green','red','yellow','blue'],first:'green'});s.audio.forEach(x=>used.add(x));for(let j=0;j<100;j++){s=act(s,j%7===0?{type:'hint'}:{type:'move',dir:['N','S','E','W'][(i+j)%4]});s.audio?.forEach(x=>used.add(x))}}
  for(const k of used){assert.ok(m[k],k);assert.ok(fs.statSync(new URL('./dist/audio/'+m[k].file,import.meta.url)).size>500,k)}
  for(const k of Object.keys(m))assert.ok(fs.statSync(new URL('./dist/audio/'+m[k].file,import.meta.url)).size>500,k)
@@ -125,4 +125,32 @@ test('guarding via help stays put, praises the player and ends their turn withou
 test('guarding keeps the escape mechanic, a real escape may produce an automatic clue',()=>{
  const s=base();s.phase='chase';s.ghost=3;s.seenGhost=true;s.pinned=9;
  const n=act(s,{type:'hint'});assert.equal(n.ghostMoves,1);assert.ok(n.audio.includes('guard-hubi'));assert.ok(n.audio.includes('ghost-moved'));assert.ok(n.audio.includes('hint-ghost-animal'));assert.deepEqual(n.asked,s.asked);assert.equal(n.players[1].pos,3);assert.notEqual(n.ghost,3)
+});
+
+import {CHASE_LIMIT,NIGHT_WARNINGS} from './dist/engine.mjs';
+test('each difficulty fires each night warning exactly once on the corresponding completed chase turn',()=>{
+ for(let level=1;level<=3;level++){
+ const s=base();s.level=level;s.phase='chase';s.ghost=5;
+ for(const [turn,clip] of Object.entries(NIGHT_WARNINGS[level])){
+ s.chaseTurns=Number(turn)-1;
+ let n=act(s,{type:'hint'});assert.equal(n.chaseTurns,Number(turn));assert.equal(n.audio.filter(k=>k===clip).length,1);assert.ok(n.audio.indexOf(clip)<n.audio.indexOf('next'));assert.equal(n.phase,'chase');
+ n=act(JSON.parse(JSON.stringify(n)),{type:'hint'});assert.ok(!n.audio.includes(clip));
+ }
+ }
+});
+test('bonus steps, invalid moves and position corrections do not advance the night clock',()=>{
+ const s=base();s.phase='chase';s.ghost=5;s.level=2;s.chaseTurns=15;s.walls[key(3,2)]='open';s.known.push(key(3,2));
+ let n=act(s,{type:'move',dir:'W'});assert.equal(n.chaseTurns,15);assert.ok(!n.audio.includes('night-sunset'));
+ n=act(n,{type:'move',dir:'N'});assert.equal(n.chaseTurns,15);n=correction(n,'red',2);assert.equal(n.chaseTurns,15);
+ n=act(n,{type:'hint'});assert.equal(n.chaseTurns,16);assert.ok(n.audio.includes('night-sunset'));
+});
+test('midnight is nonfatal on easy; timed modes lose at the limit unless they catch Hubi on the last turn',()=>{
+ let s=base();s.phase='chase';s.ghost=5;s.chaseTurns=119;let n=act(s,{type:'hint'});assert.equal(n.phase,'chase');assert.ok(n.audio.includes('night-midnight-easy'));n=act(n,{type:'hint'});assert.equal(n.phase,'chase');
+ for(let level=2;level<=3;level++){
+ s=base();s.phase='chase';s.level=level;s.ghost=5;s.chaseTurns=CHASE_LIMIT[level]-1;n=act(s,{type:'hint'});assert.equal(n.phase,'lost');assert.ok(n.audio.includes('lost'));
+ s.ghost=2;s.players[0].pos=2;s.walls[key(3,2)]='open';n=act(s,{type:'move',dir:'W'});assert.equal(n.phase,'win');assert.ok(n.audio.includes('win'));assert.ok(!n.audio.includes('lost'))
+ }
+});
+test('night warning clips are present in offline manifest',async()=>{
+ const fs=await import('node:fs');const m=JSON.parse(fs.readFileSync(new URL('./dist/audio/manifest.json',import.meta.url)));for(const k of Object.values(NIGHT_WARNINGS).flatMap(Object.values)){assert.ok(m[k]);assert.ok(fs.statSync(new URL('./dist/audio/'+m[k].file,import.meta.url)).size>500)}
 });
