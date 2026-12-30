@@ -1,51 +1,238 @@
-import {CHASE_LIMIT,FIGURES,TYPES,key,room,newGame,act,correction} from './engine.mjs';
+import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit} from './engine.mjs';
 import {play,stop} from './audio.mjs';
-import {BOARD,BOARD_EDITION,LAND,location,locationKey,positionLabel,animalName} from './board.mjs';
-const store='spukkompass-v1';const screen=document.querySelector('#screen');let audioMode='ready';window.addEventListener('spuk-audio',e=>{audioMode=e.detail;voiceButton()});let state=null,selected=new Set(['green','red']),level=1,first='green',sound=true,egg=0,mapOpen=false,fixOpen=false,busy=false,playing=false,gate=0;
-const turnControls='[data-dir],#hint,[data-loc],#repeat,#fix';
-function lockControls(){if(!state)return;const ended=['win','lost'].includes(state.phase);screen.querySelectorAll(turnControls).forEach(b=>{b.disabled=busy||(ended&&(b.matches('[data-dir],#hint,#fix')))||(b.dataset.loc&&!state.players.some(p=>p.id===b.dataset.loc))});const skip=screen.querySelector('#skip');if(skip)skip.disabled=!playing;const hint=screen.querySelector('.action-hint');if(hint)hint.textContent=busy?'Kurz warten …':state.phase==='chase'&&state.players[state.turn].pos===state.ghost?'Kurzer Druck: Bewachen · lang halten: Ansage wiederholen':'Kurzer Druck: Tipp · lang halten: Ansage wiederholen'}
-function clearGate(){gate++;busy=false;playing=false;stop();lockControls()}
-try{const saved=JSON.parse(localStorage.getItem(store)||'null');if(saved?.v===1&&saved.players?.length>=2&&saved.walls)state=saved;sound=localStorage.getItem('spuk-sound')!=='off'}catch{}
-function save(){try{if(state)localStorage.setItem(store,JSON.stringify(state));else localStorage.removeItem(store)}catch{}}
-if(state&&state.boardEdition!==BOARD_EDITION){state.boardEdition=BOARD_EDITION;const p=state.players[state.turn];state.notice=['win','lost'].includes(state.phase)?(state.phase==='win'?'Gemeinsam gewonnen!':'Mitternacht!'):'Weiter geht’s. '+p.name+' ist dran.';state.audio=['win','lost'].includes(state.phase)?[state.phase]:['figure-'+p.id,'next'];save()}
-function speak(t,keys=[],force=false,pause=350){
- if(!state){if(sound||force)play(keys,t);return}
- const token=++gate;busy=true;playing=sound||force;lockControls();
- Promise.resolve(playing?play(keys,t):undefined).finally(()=>{if(token!==gate)return;playing=false;lockControls();setTimeout(()=>{if(token===gate){busy=false;lockControls()}},pause)})
+import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs';
+import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs';
+import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs';
+
+const store='spukkompass-v1',historyStore='hubidoo-history-v1';
+const screen=document.querySelector('#screen');
+const version=document.querySelector('footer').textContent.match(/v[\d.]+/)?.[0]??'dev';
+let state=null,history=null,selected=new Set(['green','red']),level=1,first='green',options=normalizeOptions({}),
+ seedInput='',sound=true,effects=true,lang='de',audioMode='ready',egg=0,mapOpen=false,fixOpen=false,familyOpen=false,historyOpen=false,busy=false,playing=false,gate=0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr=(s,vars={})=>translate(s,lang).replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m);
+const T=(s,vars)=>esc(tr(s,vars));
+const name=p=>playerName(p,lang);
+const position=p=>posLabel(p,lang);
+const land=d=>landLabel(d,lang);
+const ended=()=>state&&['win','lost'].includes(state.phase);
+const guarding=()=>state?.phase==='chase'&&state.players[state.turn].pos===state.ghost;
+const frame=(text,keys=[],role='host')=>({text,keys,role});
+const localized=f=>lang==='de'?f.text:(speechText(f.keys,lang)||tr(f.text));
+const notice=()=>localized(frame(state.notice,state.audio));
+const speakerFor=s=>BOARD[s.players[s.turn].pos]?.type??'host';
+const turnControls='[data-dir],#hint,[data-loc],#repeat,#fix,#undo';
+
+window.addEventListener('spuk-audio',e=>{audioMode=e.detail;voiceButton()});
+function lockControls(){
+ const language=document.querySelector('#language');if(language)language.disabled=busy;
+ if(!state)return;
+ screen.querySelectorAll(turnControls).forEach(b=>{b.disabled=busy||(ended()&&b.matches('[data-dir],#hint,#fix'))||(b.dataset.loc&&!state.players.some(p=>p.id===b.dataset.loc))||(b.id==='undo'&&!history?.entries.length)});
+ const skip=screen.querySelector('#skip');if(skip)skip.disabled=!playing;
+ const hint=screen.querySelector('.action-hint');if(hint)hint.textContent=tr(busy?'Kurz warten …':guarding()?'Kurzer Druck: Bewachen · lang halten: Ansage wiederholen':'Kurzer Druck: Tipp · lang halten: Ansage wiederholen');
 }
-function voiceButton(){const b=document.querySelector('#voice');b.textContent=sound?(audioMode==='fallback'?'🔊 Gerät':audioMode==='clips'?'🔊 Clips':'🔊 Ton'):'🔇 Stumm';b.setAttribute('aria-pressed',String(sound));b.title=sound?(audioMode==='fallback'?'Gerätestimme als Ausweichlösung':audioMode==='clips'?'Vorproduzierte Sprachclips':'Ton aktiv'):'Ton aus'}
-document.querySelector('#voice').onclick=()=>{sound=!sound;try{localStorage.setItem('spuk-sound',sound?'on':'off')}catch{};voiceButton();if(sound&&state&&!busy)speak(state.notice,state.audio);else if(!sound)stop()};
-document.querySelector('#egg').onclick=()=>{if(!busy&&++egg%5===0){const jokes=['Ganz leise! jemand hat heimlich Käse im Schrank versteckt.','Schnarch! Selbst ein Gespenst braucht eine Pause.','Ich wollte einen Witz über Mauern erzählen, aber der kommt nicht durch.'];const n=(egg/5-1)%jokes.length,t=jokes[n];document.querySelector('#toast').textContent=t;speak(t,['egg-'+(n+1)])}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function cancelSpeech(){playing=false;stop();lockControls()}
+function clearGate(){gate++;busy=false;playing=false;stop();lockControls()}
+try{
+ const saved=JSON.parse(localStorage.getItem(store)||'null');
+ if(saved?.v===1&&saved.players?.length>=2&&saved.walls)state=saved;
+ sound=localStorage.getItem('spuk-sound')!=='off';
+ effects=localStorage.getItem('hubidoo-effects')!=='off';
+ const pref=localStorage.getItem('hubidoo-lang');if(LANGUAGES.some(x=>x.id===pref))lang=pref;
+ if(state)history=restoreHistory(localStorage.getItem(historyStore),state);
+}catch{if(state)history=freshHistory(state)}
+function save(){
+ try{
+  if(state){history=restoreHistory(history,state);localStorage.setItem(store,JSON.stringify(state));localStorage.setItem(historyStore,JSON.stringify(history))}
+  else{localStorage.removeItem(store);localStorage.removeItem(historyStore)}
+ }catch{}
+}
+function preference(key,value){try{localStorage.setItem(key,value)}catch{}}
+if(state&&state.boardEdition!==BOARD_EDITION){
+ state.boardEdition=BOARD_EDITION;const p=state.players[state.turn];
+ state.notice=ended()?(state.phase==='win'?'Gemeinsam gewonnen!':'Mitternacht!'):'Weiter geht’s. '+p.name+' ist dran.';
+ state.audio=ended()?[state.phase]:['figure-'+p.id,'next'];history=freshHistory(state);save()
+}
+function replay(){if(state&&!busy)speakFrames(replayFrames(history,state),true)}
+function speakFrames(frames,force=false,pause=350){
+ if(!state){
+  if(sound||force){const f=frames[0];if(f)Promise.resolve(play(f.keys,localized(f),{lang,role:f.role,effects})).catch(()=>{})}
+  return
+ }
+ const token=++gate;busy=true;playing=sound||force;lockControls();
+ (async()=>{
+  try{
+   for(const f of frames){if(token!==gate||!playing)break;await play(f.keys,localized(f),{lang,role:f.role,effects})}
+  }catch(e){console.warn('HubiDoo audio',e)}
+  finally{
+   if(token===gate){playing=false;lockControls();setTimeout(()=>{if(token===gate){busy=false;lockControls()}},pause)}
+  }
+ })()
+}
+function speak(t,keys=[],force=false,pause=350,role='host'){speakFrames([frame(t,keys,role)],force,pause)}
+function voiceButton(){
+ const b=document.querySelector('#voice');if(!b)return;
+ b.textContent=tr(sound?(audioMode==='fallback'?'🔊 Gerät':audioMode==='clips'?'🔊 Clips':'🔊 Ton'):'🔇 Stumm');
+ b.setAttribute('aria-pressed',String(sound));b.title=tr(sound?(audioMode==='fallback'?'Gerätestimme als Ausweichlösung':audioMode==='clips'?'Vorproduzierte Sprachclips':'Ton aktiv'):'Ton aus')
+}
+function header(){
+ document.documentElement.lang=lang;
+ document.querySelector('#egg small').textContent=tr('DEIN GEHEIMER SPIELLEITER');
+ const sel=document.querySelector('#language');sel.innerHTML=LANGUAGES.map(x=>`<option value="${esc(x.id)}" ${lang===x.id?'selected':''}>${esc(x.label)}</option>`).join('');
+ sel.setAttribute('aria-label',tr('Sprache'));sel.title=tr('Sprache');sel.disabled=busy;
+ document.querySelector('footer').textContent=tr('Unabhängiger Spielbegleiter · eigene Mechanik & Ansagen')+' · '+version;
+ voiceButton()
+}
+document.querySelector('#language').onchange=e=>{if(busy)return;lang=LANGUAGES.some(x=>x.id===e.target.value)?e.target.value:'de';audioMode='ready';preference('hubidoo-lang',lang);render()};
+document.querySelector('#voice').onclick=()=>{
+ sound=!sound;preference('spuk-sound',sound?'on':'off');voiceButton();
+ if(sound&&state&&!busy)speak(state.notice,state.audio);else if(!sound)cancelSpeech()
+};
+document.querySelector('#egg').onclick=()=>{
+ if(!busy&&++egg%5===0){
+  const jokes=['Ganz leise! jemand hat heimlich Käse im Schrank versteckt.','Schnarch! Selbst ein Gespenst braucht eine Pause.','Ich wollte einen Witz über Mauern erzählen, aber der kommt nicht durch.'];
+  const n=(egg/5-1)%jokes.length,f=frame(jokes[n],['egg-'+(n+1)]);
+  toast(localized(f));speakFrames([f])
+ }
+};
+function toast(text){const b=document.querySelector('#toast');if(b)b.textContent=text}
+function configSelect(field,label,values){
+ return `<label class="setting-row"><span>${T(label)}</span><select data-option="${field}">${values.map(([k,v])=>`<option value="${k}" ${options[field]===k?'selected':''}>${T(v)}</option>`).join('')}</select></label>`
+}
+function effectSetting(){
+ return `<label class="effect-check"><input id="effects" type="checkbox" ${effects?'checked':''}> ${T('Geräusche und Tierbegrüßungen')}</label>`
+}
+function bindEffects(){const e=document.querySelector('#effects');if(e)e.onchange=()=>{effects=e.checked;preference('hubidoo-effects',effects?'on':'off')}}
+function levelNote(){
+ const limit=chaseLimit({level,options});const n=Number.isFinite(limit)?limit:null;
+ if(level===1)return tr('Eine Tür · kein Zeitlimit');
+ if(level===2)return n===null?tr('Zwei Türen · kein Zeitlimit'):tr('Zwei Türen · {n} Jagdzüge',{n});
+ return n===null?tr('Drei Türen · kein Zeitlimit'):tr('Drei Türen · {n} Jagdzüge',{n});
+}
+function startSetup(){
+ clearGate();state=null;history=null;mapOpen=false;fixOpen=false;historyOpen=false;seedInput='';save();render()
+}
 function setup(){
- clearGate();state=null;mapOpen=false;fixOpen=false;save();screen.innerHTML='<section class="card"><span class="eyebrow">Ein neues Abenteuer</span><h1>Wer traut sich hinein?</h1><p>Legt das leere Brett vor euch: Grün oben links, Rot oben rechts. Sortiert die Wandteile. Die App hält die Karte geheim und sagt euch, welches Teil ihr steckt.</p><h2>1. Figuren auswählen</h2><div class="figs">'+FIGURES.map(p=>'<button class="figure" data-id="'+p.id+'" style="--color:'+p.color+'" aria-pressed="'+selected.has(p.id)+'"><span>'+p.icon+'</span><span>'+p.name+'<small>Start: '+positionLabel(p.pos)+'</small></span></button>').join('')+'</div><h2>2. Wer beginnt?</h2><select id="first" style="width:100%">'+FIGURES.filter(p=>selected.has(p.id)).map(p=>'<option value="'+p.id+'" '+(first===p.id?'selected':'')+'>'+p.name+'</option>').join('')+'</select><h2>3. Schwierigkeit</h2><div class="row">'+[1,2,3].map(n=>'<button data-level="'+n+'" aria-pressed="'+(level===n)+'" '+(level===n?'style="border-color:var(--gold)"':'')+'>'+['Gemütlich','Mutig','Gruselig'][n-1]+'</button>').join('')+'</div><p class="note">'+['Eine Tür · kein Zeitlimit','Zwei Türen · 64 Jagdzüge','Drei Türen · 48 Jagdzüge'][level-1]+'</p><button id="start" class="primary">Spukhaus öffnen</button><div id="toast" role="status"></div><details class="details"><summary>So passt es zum Brett</summary>Brettprofil: Neuauflage 24999, geprüft anhand der Aufbauabbildung der offiziellen Anleitung. Grün oben links, Rot oben rechts. Meer oben, Wald rechts, Berge unten und Dorf links. Der Kompass nutzt Tierbilder und Startfelder. Die Spielregeln und Ansagen sind eine eigenständige Variante, keine exakte Firmware-Kopie. Die App verwendet keine Originalaufnahmen.</details></section>';
- screen.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected.has(b.dataset.id)?selected.delete(b.dataset.id):selected.add(b.dataset.id);if(!selected.has(first))first=[...selected][0];setup()});
+ screen.innerHTML=`<section class="card"><span class="eyebrow">${T('Ein neues Abenteuer')}</span><h1>${T('Wer traut sich hinein?')}</h1>
+ <p>${T('Legt das leere Brett vor euch: Grün oben links, Rot oben rechts. Sortiert die Wandteile. Die App hält die Karte geheim und sagt euch, welches Teil ihr steckt.')}</p>
+ <h2>${T('1. Figuren auswählen')}</h2><div class="figs">${FIGURES.map(p=>`<button class="figure" data-id="${p.id}" style="--color:${p.color}" aria-pressed="${selected.has(p.id)}"><span>${p.icon}</span><span>${esc(name(p))}<small>${T('Start:')} ${esc(position(p.pos))}</small></span></button>`).join('')}</div>
+ <h2>${T('2. Wer beginnt?')}</h2><select id="first" style="width:100%">${FIGURES.filter(p=>selected.has(p.id)).map(p=>`<option value="${p.id}" ${first===p.id?'selected':''}>${esc(name(p))}</option>`).join('')}</select>
+ <h2>${T('3. Schwierigkeit')}</h2><div class="row">${[1,2,3].map(n=>`<button data-level="${n}" aria-pressed="${level===n}" ${level===n?'style="border-color:var(--gold)"':''}>${T(['Gemütlich','Mutig','Gruselig'][n-1])}</button>`).join('')}</div><p class="note" id="level-note">${esc(levelNote())}</p>
+ <details id="family-settings" class="details parent-details" ${familyOpen?'open':''}><summary>${T('Familien-Einstellungen')}</summary><p class="note">${T('Die drei Standardstufen bleiben unverändert, wenn ihr nichts anpasst.')}</p>
+ ${configSelect('hintHelp','Tipps',[['default','Standard'],['more','Mehr Hilfe'],['less','Weniger Hilfe']])}
+ ${configSelect('ghostSpeed','Hubis Tempo',[['default','Standard'],['slow','Langsamer'],['fast','Schneller']])}
+ ${configSelect('timeMode','Zeitdruck',[['default','Standard'],['relaxed','Entspannt'],['none','Ohne Zeitlimit']])}
+ ${effectSetting()}<label for="seed-input" class="seed-label">${T('Karten-ID (optional)')}</label><input id="seed-input" class="seed-input" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="a1b2c3d4" aria-describedby="seed-note" value="${esc(seedInput)}"><p id="seed-note" class="note">${T('Leer lassen für eine zufällige Karte. Acht Hex-Zeichen aus einem Fehlerbericht starten dieselbe Karte.')}</p></details>
+ <button id="start" class="primary">${T('Spukhaus öffnen')}</button><div id="toast" role="status"></div>
+ <details class="details"><summary>${T('So passt es zum Brett')}</summary>${T('Brettprofil: Neuauflage 24999, geprüft anhand der Aufbauabbildung der offiziellen Anleitung. Grün oben links, Rot oben rechts. Meer oben, Wald rechts, Berge unten und Dorf links. Der Kompass nutzt Tierbilder und Startfelder. Die Spielregeln und Ansagen sind eine eigenständige Variante, keine exakte Firmware-Kopie. Die App verwendet keine Originalaufnahmen.')}</details></section>`;
+ screen.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected.has(b.dataset.id)?selected.delete(b.dataset.id):selected.add(b.dataset.id);if(!selected.has(first))first=[...selected][0]??'';setup()});
  document.querySelector('#first').onchange=e=>first=e.target.value;
  screen.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=Number(b.dataset.level);setup()});
- document.querySelector('#start').onclick=()=>{try{const seed=crypto.getRandomValues(new Uint32Array(1))[0];state=newGame({seed,level,ids:[...selected],first});save();render();speak(state.notice,state.audio)}catch(e){document.querySelector('#toast').textContent=e.message;speak(e.message)}};
+ document.querySelector('#family-settings').ontoggle=e=>familyOpen=e.target.open;
+ screen.querySelectorAll('[data-option]').forEach(b=>b.onchange=()=>{options=normalizeOptions({...options,[b.dataset.option]:b.value});document.querySelector('#level-note').textContent=levelNote()});
+ bindEffects();
+ document.querySelector('#seed-input').oninput=e=>seedInput=e.target.value.trim();
+ document.querySelector('#start').onclick=()=>{
+  try{
+   if(seedInput&&!/^[0-9a-f]{8}$/i.test(seedInput)){familyOpen=true;document.querySelector('#family-settings').open=true;document.querySelector('#seed-input').focus();toast(tr('Karten-ID muss aus genau acht Hex-Zeichen bestehen.'));return}
+   const seed=seedInput?parseInt(seedInput,16):crypto.getRandomValues(new Uint32Array(1))[0];state=newGame({seed,level,ids:[...selected],first,options});history=freshHistory(state);save();render();speak(state.notice,state.audio)
+  }catch(e){toast(tr(e.message));speak(e.message)}
+ }
 }
 function grid(){
  let out='';for(let y=0;y<7;y++)for(let x=0;x<7;x++){
  if(x%2&&y%2){out+='<span></span>';continue}
- if(x%2===0&&y%2===0){const pos=y/2*4+x/2,corner=FIGURES.find(p=>p.pos===pos),animal=BOARD[pos];out+='<div class="room animal-room" '+(corner?'style="border:1px solid '+corner.color+'"':'')+' aria-label="'+positionLabel(pos)+'" title="'+positionLabel(pos)+'"><span class="animal '+animal.shade+'">'+animal.icon+'</span><span class="animal-label">'+animal.colorName+'</span>'+'<div class="tokens">'+state.players.filter(p=>p.pos===pos).map(p=>'<span class="token" style="background:'+p.color+'" title="'+p.name+'"></span>').join('')+(state.seenGhost&&state.ghost===pos?'👻':'')+'</div></div>'}
- else {let a,b;if(x%2){a=y/2*4+(x-1)/2;b=a+1}else{a=(y-1)/2*4+x/2;b=a+4}const k=key(a,b),t=state.known.includes(k)?state.walls[k]:'unknown';const sym={open:'·',wall:'▰',mouse:'◉',hare:'⌒',door:state.opened.includes(k)?'🔓':'🔒',unknown:'?'}[t];out+='<div class="edge '+t+'" title="'+positionLabel(a)+' / '+positionLabel(b)+': '+(TYPES[t]||'Unbekannt')+'">'+sym+'</div>'}
+ if(x%2===0&&y%2===0){
+  const p=y/2*4+x/2,corner=FIGURES.find(q=>q.pos===p),animal=BOARD[p];
+  out+=`<div class="room animal-room" ${corner?'style="border:1px solid '+corner.color+'"':''} aria-label="${esc(position(p))}" title="${esc(position(p))}"><span class="animal ${animal.shade}">${animal.icon}</span><span class="animal-label">${T(animal.colorName)}</span><div class="tokens">${state.players.filter(q=>q.pos===p).map(q=>`<span class="token" style="background:${esc(q.color)}" title="${esc(name(q))}"></span>`).join('')}${state.seenGhost&&state.ghost===p?'👻':''}</div></div>`
+ }else{
+  let a,b;if(x%2){a=y/2*4+(x-1)/2;b=a+1}else{a=(y-1)/2*4+x/2;b=a+4}
+  const k=key(a,b),t=state.known.includes(k)?state.walls[k]:'unknown';
+  const sym={open:'·',wall:'▰',mouse:'◉',hare:'⌒',door:state.opened.includes(k)?'🔓':'🔒',unknown:'?'}[t];
+  out+=`<div class="edge ${t}" title="${esc(position(a))} / ${esc(position(b))}: ${T(TYPES[t]||'Unbekannt')}">${sym}</div>`
+ }
  }return out
 }
-function render(){
- if(!state)return setup();const p=state.players[state.turn],ended=['win','lost'].includes(state.phase);const guarding=state.phase==='chase'&&p.pos===state.ghost;const phase=state.phase==='search'?'Schlüssel suchen':state.phase==='chase'?'Geisterjagd':state.phase==='win'?'Geschafft!':'Mitternacht';
- screen.innerHTML='<section class="play-card" style="--color:'+p.color+'"><div class="play-top"><span class="eyebrow">'+phase+'</span><span class="badge">🔑 '+state.opened.length+' / '+state.level+'</span>'+(state.level>1&&state.phase==='chase'?'<span class="badge">Noch '+(CHASE_LIMIT[state.level]-state.chaseTurns)+' Züge</span>':'')+'</div><div class="active-player">'+(ended?(state.phase==='win'?'🎉 Gemeinsam gewonnen!':'👻 Bis zum nächsten Mal!'):'<span class="active-icon">'+p.icon+'</span><strong>'+p.name+'</strong><span>ist dran</span>')+'</div><div class="team compass-team" role="group" aria-label="Position der Figuren abfragen">'+FIGURES.map(q=>{const on=state.players.find(v=>v.id===q.id);return '<button data-loc="'+q.id+'" style="--color:'+q.color+'" '+(!on?'disabled':'')+' class="team-key '+(q.id===p.id&&!ended?'selected':'')+'" aria-label="'+q.name+(on?', Position ansagen':' spielt nicht mit')+'"><span>'+q.icon+'</span><small>'+q.name+'</small></button>'}).join('')+'</div><div class="compass-shell"><div class="compass" aria-label="Richtung wählen">'+[['N','north','↑'],['W','west','←'],['E','east','→'],['S','south','↓']].map(([d,c,a])=>'<button class="dir '+c+'" data-dir="'+d+'" aria-label="Richtung '+LAND[d].name+'" '+(ended?'disabled':'')+'><span class="land-icon">'+LAND[d].icon+'</span><small>'+a+' '+LAND[d].name+'</small></button>').join('')+'<button class="center" id="hint" aria-label="'+(guarding?'Hubi bewachen und stehen bleiben':'Tier um Tipp bitten')+'; länger halten zum Wiederholen" '+(ended?'disabled':'')+'>?<small>'+(guarding?'Wachen':'Tipp')+'</small></button></div></div><div class="action-hint">Kurzer Druck: Tipp · lang halten: Ansage wiederholen</div><p class="notice play-notice" role="status" aria-live="polite">'+esc(state.notice)+'</p><div id="toast" role="status"></div><div class="utility"><button id="repeat" class="quiet">🔊 Wiederholen</button><button id="skip" class="quiet" disabled>⏭ Ansage überspringen</button><button id="map-toggle" class="quiet" aria-expanded="'+mapOpen+'">🗺️ '+(mapOpen?'Plan ausblenden':'Spielplan')+'</button><button id="new" class="quiet">Neues Spiel</button></div></section><section id="map-panel" class="card" '+(mapOpen?'':'hidden')+'><h2>Entdeckte Räume</h2><p class="note">Grün oben links · Neuauflage 24999. Unbekannte Wände bleiben verborgen.</p><div class="map" aria-label="Brettübersicht">'+grid()+'</div><div class="map-legend">? Unbekannt · · Durchgang · ▰ Mauer · ◉ Mauseloch · ⌒ Hasenfenster · 🔒/🔓 Zaubertür</div><div class="team">'+state.players.map(q=>'<div class="badge" style="border-left:4px solid '+q.color+'">'+q.icon+' '+q.name+' · '+positionLabel(q.pos)+'</div>').join('')+'</div><details id="fix-panel" class="details" '+(fixOpen?'open':'')+'><summary>Spielstand korrigieren</summary><p>Wenn die physische Figur versehentlich falsch steht, kannst du hier die gespeicherte Position ändern.</p><select id="fix-id">'+state.players.map(q=>'<option value="'+q.id+'">'+q.name+'</option>').join('')+'</select> <select id="fix-pos">'+Array.from({length:16},(_,i)=>'<option value="'+i+'">'+positionLabel(i)+'</option>').join('')+'</select><button id="fix">Übernehmen</button></details><p class="note">Karten-ID: '+state.seed.toString(16).padStart(8,'0')+'</p></section>';
- const apply=a=>{if(busy)return;const turn=state.turn;state=act(state,a);busy=true;save();render();speak(state.notice,state.audio,false,state.turn===turn?350:650)};
- screen.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>apply({type:'move',dir:b.dataset.dir}));
- const hint=document.querySelector('#hint');let timer,held=false;hint.onpointerdown=()=>{if(busy)return;held=false;timer=setTimeout(()=>{held=true;speak(state.notice,state.audio,true)},650)};hint.onpointerup=hint.onpointercancel=hint.onpointerleave=()=>clearTimeout(timer);hint.onclick=()=>{if(!busy&&!held)apply({type:'hint'});held=false};
- document.querySelector('#skip').onclick=()=>{if(playing)stop()};
- document.querySelector('#repeat').onclick=()=>{if(!busy)speak(state.notice,state.audio,true)};
- document.querySelector('#map-toggle').onclick=()=>{mapOpen=!mapOpen;document.querySelector('#map-panel').hidden=!mapOpen;const b=document.querySelector('#map-toggle');b.setAttribute('aria-expanded',String(mapOpen));b.textContent=mapOpen?'🗺️ Plan ausblenden':'🗺️ Spielplan'};
- document.querySelector('#new').onclick=()=>{if(ended||confirm('Dieses Spiel wirklich beenden und neu beginnen?')){selected=new Set(state.players.map(q=>q.id));first=state.players[0].id;level=state.level;stop();setup()}};
- screen.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{const q=state.players.find(q=>q.id===b.dataset.loc);if(!q||busy)return;const t=q.name+' steht '+location(q.pos)+'.';document.querySelector('#toast').textContent=t;speak(t,['figure-'+q.id,locationKey(q.pos)])});
- document.querySelector('#fix-panel').ontoggle=e=>fixOpen=e.target.open;
- document.querySelector('#fix-id').onchange=e=>document.querySelector('#fix-pos').value=state.players.find(q=>q.id===e.target.value).pos;document.querySelector('#fix-pos').value=state.players[0].pos;
- document.querySelector('#fix').onclick=()=>{if(ended||busy)return;state=correction(state,document.querySelector('#fix-id').value,Number(document.querySelector('#fix-pos').value));save();render();speak(state.notice,state.audio)};
- lockControls();
+function actionLabel(entry){
+ const a=entry.action;
+ if(a.type==='move')return tr('Bewegung Richtung {land}',{land:land(a.dir)});
+ if(a.type==='hint')return tr('Tipp / Wachen');
+ if(a.type==='correction')return tr('Position korrigiert');
+ return tr('Aktion')
 }
-voiceButton();render();
+function timeline(){
+ const entries=history?.entries??[];
+ return entries.length?`<p class="note">${T('Letzte {n} Aktionen',{n:entries.length})}</p><ol reversed class="history-list">${entries.slice().reverse().map(e=>`<li><strong>${esc(name(e.player))} · ${esc(actionLabel(e))}</strong><div>${esc(localized(e.frame))}</div></li>`).join('')}</ol>`:`<p class="note">${T('Noch keine Zug-Historie.')}</p>`
+}
+function exportHistory(){
+ if(!state||!confirm(tr('Fehlerbericht herunterladen? Enthält die geheime Karte und den Spielstand.')))return;
+ const data=errorReport(history,state,version),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');
+ a.href=url;a.download='hubidoo-'+state.seed.toString(16).padStart(8,'0')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(tr('Fehlerbericht gespeichert.'))
+}
+function render(){
+ header();if(!state){setup();return}
+ history=restoreHistory(history,state);const p=state.players[state.turn],done=ended(),guard=guarding(),limit=chaseLimit(state);
+ screen.innerHTML=`<section class="play-card" style="--color:${esc(p.color)}">
+ <div class="play-top"><span class="eyebrow">${esc(phaseLabel(state.phase,lang))}</span><span class="badge">🔑 ${state.opened.length} / ${state.level}</span>${Number.isFinite(limit)&&state.phase==='chase'?'<span class="badge">'+T('Noch {n} Züge',{n:Math.max(0,limit-state.chaseTurns)})+'</span>':''}</div>
+ <div class="active-player">${done?(state.phase==='win'?T('🎉 Gemeinsam gewonnen!'):T('👻 Bis zum nächsten Mal!')):`<span class="active-icon">${p.icon}</span><strong>${esc(name(p))}</strong><span>${T('ist dran')}</span>`}</div>
+ <div class="team compass-team" role="group" aria-label="${T('Position der Figuren abfragen')}">${FIGURES.map(q=>{const on=state.players.find(v=>v.id===q.id);return `<button data-loc="${q.id}" style="--color:${q.color}" ${on?'':'disabled'} class="team-key ${q.id===p.id&&!done?'selected':''}" aria-label="${T(on?'{player}, Position ansagen':'{player} spielt nicht mit',{player:name(q)})}"><span>${q.icon}</span><small>${esc(name(q))}</small></button>`}).join('')}</div>
+ <div class="compass-shell"><div class="compass" aria-label="${T('Richtung wählen')}">${[['N','north','↑'],['W','west','←'],['E','east','→'],['S','south','↓']].map(([d,c,a])=>`<button class="dir ${c}" data-dir="${d}" aria-label="${T('Richtung {land}',{land:land(d)})}" ${done?'disabled':''}><span class="land-icon">${LAND[d].icon}</span><small>${a} ${esc(land(d))}</small></button>`).join('')}
+ <button class="center" id="hint" aria-label="${T(guard?'Hubi bewachen und stehen bleiben; länger halten zum Wiederholen':'Tier um Tipp bitten; länger halten zum Wiederholen')}" ${done?'disabled':''}>?<small>${T(guard?'Wachen':'Tipp')}</small></button></div></div>
+ <div class="action-hint"></div><p class="notice play-notice" role="status" aria-live="polite">${esc(notice())}</p><div id="toast" role="status"></div>
+ <div class="utility"><button id="repeat" class="quiet">${T('🔊 Wiederholen')}</button><button id="skip" class="quiet" disabled>${T('⏭ Ansage überspringen')}</button><button id="undo" class="quiet" ${history.entries.length?'':'disabled'}>↶ ${T('Rückgängig')}</button><button id="map-toggle" class="quiet" aria-expanded="${mapOpen}">🗺️ ${T(mapOpen?'Plan ausblenden':'Spielplan')}</button><button id="new" class="quiet">${T('Neues Spiel')}</button></div></section>
+ <section id="map-panel" class="card" ${mapOpen?'':'hidden'}><h2>${T('Entdeckte Räume')}</h2><p class="note">${T('Grün oben links · Neuauflage 24999. Unbekannte Wände bleiben verborgen.')}</p><div class="map" aria-label="${T('Brettübersicht')}">${grid()}</div>
+ <div class="map-legend">${T('? Unbekannt · · Durchgang · ▰ Mauer · ◉ Mauseloch · ⌒ Hasenfenster · 🔒/🔓 Zaubertür')}</div>
+ <div class="team">${state.players.map(q=>`<div class="badge" style="border-left:4px solid ${esc(q.color)}">${q.icon} ${esc(name(q))} · ${esc(position(q.pos))}</div>`).join('')}</div>
+ <details id="fix-panel" class="details" ${fixOpen?'open':''}><summary>${T('Spielstand korrigieren')}</summary><p>${T('Wenn die physische Figur versehentlich falsch steht, kannst du hier die gespeicherte Position ändern.')}</p>
+ <select id="fix-id">${state.players.map(q=>`<option value="${q.id}">${esc(name(q))}</option>`).join('')}</select> <select id="fix-pos">${Array.from({length:16},(_,i)=>`<option value="${i}">${esc(position(i))}</option>`).join('')}</select><button id="fix">${T('Übernehmen')}</button></details>
+ <p class="note">${T('Karten-ID: {seed}',{seed:state.seed.toString(16).padStart(8,'0')})}</p></section>
+ <details id="history-panel" class="card parent-panel" ${historyOpen?'open':''}><summary>${T('Für Eltern: Spielverlauf')}</summary><div>${timeline()}
+ ${effectSetting()}<p class="note">${T('Karten-ID: {seed}',{seed:state.seed.toString(16).padStart(8,'0')})}</p><p class="note">${T('Enthält geheime Wände und Hubis Position – nur für Erwachsene.')}</p><button id="export" class="quiet">${T('Fehlerbericht speichern')}</button></div></details>`;
+
+ const apply=a=>{
+  if(busy||done)return;
+  const before=state,role=speakerFor(before),turn=before.turn;
+  const after=act(before,a),f=frame(after.notice,after.audio,role);
+  history=recordAction(history,before,after,a,f);state=after;busy=true;save();render();
+  speakFrames([f],false,state.turn===turn?350:650)
+ };
+ screen.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>apply({type:'move',dir:b.dataset.dir}));
+ const hint=document.querySelector('#hint');let timer,held=false;
+ hint.onpointerdown=()=>{if(busy)return;held=false;timer=setTimeout(()=>{held=true;replay()},650)};
+ hint.onpointerup=hint.onpointercancel=hint.onpointerleave=()=>clearTimeout(timer);
+ hint.onclick=()=>{if(!busy&&!held)apply({type:'hint'});held=false};
+ document.querySelector('#skip').onclick=()=>{if(playing)cancelSpeech()};
+ document.querySelector('#repeat').onclick=replay;
+ document.querySelector('#undo').onclick=()=>{
+  if(busy||!history.entries.length||!confirm(tr('Letzte Aktion wirklich rückgängig machen? Stellt auch die Figuren und Wandteile auf dem Brett zurück.')))return;
+  const result=undoAction(history,state);if(!result)return;clearGate();state=result.state;history=result.history;save();render();toast(tr('Letzte Aktion rückgängig gemacht.'))
+ };
+ document.querySelector('#map-toggle').onclick=()=>{
+  mapOpen=!mapOpen;document.querySelector('#map-panel').hidden=!mapOpen;
+  const b=document.querySelector('#map-toggle');b.setAttribute('aria-expanded',String(mapOpen));b.textContent='🗺️ '+tr(mapOpen?'Plan ausblenden':'Spielplan')
+ };
+ document.querySelector('#new').onclick=()=>{
+  if(done||confirm(tr('Dieses Spiel wirklich beenden und neu beginnen?'))){
+   selected=new Set(state.players.map(q=>q.id));first=state.players[0].id;level=state.level;options=normalizeOptions(state.options??{});startSetup()
+  }
+ };
+ screen.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{
+  const q=state.players.find(q=>q.id===b.dataset.loc);if(!q||busy)return;
+  const f=frame(q.name+' steht '+location(q.pos)+'.',['figure-'+q.id,locationKey(q.pos)]);toast(localized(f));speakFrames([f])
+ });
+ document.querySelector('#fix-panel').ontoggle=e=>fixOpen=e.target.open;
+ document.querySelector('#fix-id').onchange=e=>document.querySelector('#fix-pos').value=state.players.find(q=>q.id===e.target.value).pos;
+ document.querySelector('#fix-pos').value=state.players[0].pos;
+ document.querySelector('#fix').onclick=()=>{
+  if(done||busy)return;
+  const id=document.querySelector('#fix-id').value,pos=Number(document.querySelector('#fix-pos').value),before=state;
+  const after=correction(before,id,pos),f=frame(after.notice,after.audio);
+  history=recordAction(history,before,after,{type:'correction',id,pos},f,{includeReplay:false});state=after;busy=true;save();render();speakFrames([f])
+ };
+ document.querySelector('#history-panel').ontoggle=e=>historyOpen=e.target.open;
+ document.querySelector('#export').onclick=exportHistory;
+ bindEffects();
+ lockControls()
+}
+render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});

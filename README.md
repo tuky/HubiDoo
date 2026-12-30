@@ -7,14 +7,14 @@
 **[English](README.md) · [Deutsch](README.de.md)**
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.3.4-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-informational.svg)](CHANGELOG.md)
 [![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
 
 HubiDoo is an unofficial, free and open-source **talking magic compass replacement** for Ravensburger's physical cooperative board game **Schnappt Hubi! (Catch Hubi!)**. It turns a phone, tablet or computer into a digital game master that generates new haunted-house layouts, tracks players and guides the game with spoken clues.
 
 **Deutsch:** HubiDoo ist eine inoffizielle Zauberkompass-App und ein alternativer digitaler Spielleiter für das Brettspiel **Schnappt Hubi!**. Als Ersatz für den elektronischen sprechenden Kompass erzeugt die Web-App neue Karten und funktioniert nach dem ersten Laden auch offline. [Zur deutschen Dokumentation →](README.de.md)
 
-The project is an independent fan-made alternative, not an official Ravensburger app or an exact firmware emulator. You need your own physical board game and pieces. The current app interface and narration are in **German**; the documentation is available in English and German.
+The project is an independent fan-made alternative, not an official Ravensburger app or an exact firmware emulator. You need your own physical board game and pieces. The app interface and pre-generated voice packs are available in **German, English and Spanish**. The project documentation is available in English and German.
 
 ## Features
 
@@ -23,9 +23,11 @@ The project is an independent fan-made alternative, not an official Ravensburger
 - Large compass-style touch controls, spoken directions, hints, repeat and skip; action buttons lock during announcements; the optional map stays out of the way.
 - Animal-based position descriptions and coloured starting corners instead of artificial A1-style coordinates.
 - Three difficulty levels, magic doors, a ghost chase and at most one bonus step per turn through previously discovered passable walls.
-- 97 locally pre-generated German voice clips; device speech only as a fallback.
+- Pre-generated German, English and Spanish voice packs; differentiated German animal roles and original optional sound effects. Device speech is only a fallback.
 - Progressive Web App (PWA): Android, iOS and desktop browsers; offline after initial caching, saves progress locally.
 - Self-hostable static files, no account, backend or runtime dependencies.
+- Full previous-turn announcement replay, undo the last action with all game state, and an optional spoiler-aware diagnostic history.
+- Family settings: adjustable clue detail/frequency, ghost speed and time pressure; default three difficulty levels remain available.
 
 ## Quick start
 
@@ -50,7 +52,7 @@ Supported board profile: **Schnappt Hubi! edition 24999**, based on the setup di
 
 ### Night clock
 
-The clock advances with completed chase turns, not real elapsed time. Easy has no losing deadline: occasional atmosphere cues after 48, 80 and 120 turns. Medium warns at 16, 32 and 52 turns and ends at 64; hard warns at 12, 24 and 39 and ends at 48. A successful catch on the last turn wins. The exact timings are independently tuned, not copied from the original compass.
+The clock advances with completed chase turns, not real elapsed time. Easy has no losing deadline: occasional atmosphere cues after 48, 80 and 120 turns. Medium warns at 16, 32 and 52 turns and ends at 64; hard warns at 12, 24 and 39 and ends at 48. A successful catch on the last turn wins. The exact default timings are independently tuned, not copied from the original compass. Advanced family settings can extend the deadline or disable it; ghost roaming uses seeded variable intervals. Clues target the next undiscovered door and refresh when the objective changes.
 
 ## Development
 
@@ -65,17 +67,17 @@ The app is written in plain JavaScript ES modules, HTML and CSS.
 | [dist/sw.js](dist/sw.js) | Offline cache |
 | [test.mjs](test.mjs) | Automated game-logic tests |
 
-Node.js 18+ is used only for tests:
+Node.js 22 or 24 is used only for tests (the app has no Node runtime):
 
 ```sh
-node --test test.mjs
+bash tools/check.sh
 ```
 
 The generated layout keeps every room accessible to both animal types without traversing locked magic doors. The inventory permits at most 14 passages, 2 solid walls, 4 openings of each animal type and 3 magic doors.
 
 ## Contributing
 
-Board-game enthusiasts, testers and developers are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), report reproducible bugs in [GitHub Issues](https://github.com/tuky/HubiDoo/issues) or propose a change. Feedback in German or English is welcome. See the [changelog](CHANGELOG.md) for recent changes and [audio provenance](AUDIO_PROVENANCE.md) for details on the voice assets.
+Board-game enthusiasts, testers and developers are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), report reproducible bugs in [GitHub Issues](https://github.com/tuky/HubiDoo/issues) using the version, card ID and exact steps; the optional parent export contains spoilers and must be reviewed before sharing or propose a change. Feedback in German or English is welcome. See the [changelog](CHANGELOG.md) for recent changes and [audio provenance](AUDIO_PROVENANCE.md) for details on the voice assets. See [Operations and contributions](OPS_GUIDE.md) for CI, GitHub Pages and report guidance.
 
 ## License and affiliation
 

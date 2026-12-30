@@ -1,0 +1,976 @@
+{
+  "en": {
+    "figure-green": {
+      "file": "en-01.mp3",
+      "start": 0.0,
+      "duration": 1.124313
+    },
+    "figure-red": {
+      "file": "en-01.mp3",
+      "start": 1.124313,
+      "duration": 1.205625
+    },
+    "figure-yellow": {
+      "file": "en-01.mp3",
+      "start": 2.329938,
+      "duration": 1.263688
+    },
+    "figure-blue": {
+      "file": "en-01.mp3",
+      "start": 3.593625,
+      "duration": 1.054688
+    },
+    "dir-N": {
+      "file": "en-01.mp3",
+      "start": 4.648313,
+      "duration": 0.6135
+    },
+    "dir-S": {
+      "file": "en-01.mp3",
+      "start": 5.261812,
+      "duration": 0.810875
+    },
+    "dir-W": {
+      "file": "en-01.mp3",
+      "start": 6.072687,
+      "duration": 0.810875
+    },
+    "dir-E": {
+      "file": "en-01.mp3",
+      "start": 6.883563,
+      "duration": 0.787625
+    },
+    "begin": {
+      "file": "en-01.mp3",
+      "start": 7.671188,
+      "duration": 3.109625
+    },
+    "door-search": {
+      "file": "en-01.mp3",
+      "start": 10.780812,
+      "duration": 1.995062
+    },
+    "door-search-plural": {
+      "file": "en-01.mp3",
+      "start": 12.775875,
+      "duration": 2.575563
+    },
+    "starts": {
+      "file": "en-02.mp3",
+      "start": 0.0,
+      "duration": 1.2985
+    },
+    "next": {
+      "file": "en-02.mp3",
+      "start": 1.2985,
+      "duration": 1.472562
+    },
+    "continue": {
+      "file": "en-02.mp3",
+      "start": 2.771063,
+      "duration": 1.995062
+    },
+    "outer-wall": {
+      "file": "en-02.mp3",
+      "start": 4.766125,
+      "duration": 4.001062
+    },
+    "insert": {
+      "file": "en-02.mp3",
+      "start": 8.767188,
+      "duration": 1.844188
+    },
+    "already": {
+      "file": "en-02.mp3",
+      "start": 10.611375,
+      "duration": 1.809313
+    },
+    "wall-open": {
+      "file": "en-02.mp3",
+      "start": 12.420687,
+      "duration": 1.716438
+    },
+    "wall-wall": {
+      "file": "en-02.mp3",
+      "start": 14.137125,
+      "duration": 1.124313
+    },
+    "wall-mouse": {
+      "file": "en-03.mp3",
+      "start": 0.0,
+      "duration": 1.228813
+    },
+    "wall-hare": {
+      "file": "en-03.mp3",
+      "start": 1.228813,
+      "duration": 1.228813
+    },
+    "wall-door": {
+      "file": "en-03.mp3",
+      "start": 2.457625,
+      "duration": 1.391375
+    },
+    "move-to": {
+      "file": "en-03.mp3",
+      "start": 3.849,
+      "duration": 1.019875
+    },
+    "stay": {
+      "file": "en-03.mp3",
+      "start": 4.868875,
+      "duration": 1.194
+    },
+    "need-partner": {
+      "file": "en-03.mp3",
+      "start": 6.062875,
+      "duration": 4.757
+    },
+    "door-open": {
+      "file": "en-03.mp3",
+      "start": 10.819875,
+      "duration": 3.3045
+    },
+    "ghost-awake": {
+      "file": "en-04.mp3",
+      "start": 0.0,
+      "duration": 2.435
+    },
+    "ghost-here": {
+      "file": "en-04.mp3",
+      "start": 2.435,
+      "duration": 2.956187
+    },
+    "ghost-moved": {
+      "file": "en-04.mp3",
+      "start": 5.391188,
+      "duration": 2.702
+    },
+    "hint-door": {
+      "file": "en-04.mp3",
+      "start": 8.093188,
+      "duration": 3.433438
+    },
+    "hint-ghost": {
+      "file": "en-04.mp3",
+      "start": 11.526625,
+      "duration": 2.702
+    },
+    "hint-used": {
+      "file": "en-05.mp3",
+      "start": 0.0,
+      "duration": 2.969063
+    },
+    "and": {
+      "file": "en-05.mp3",
+      "start": 2.969063,
+      "duration": 0.659937
+    },
+    "win": {
+      "file": "en-05.mp3",
+      "start": 3.629,
+      "duration": 4.059125
+    },
+    "lost": {
+      "file": "en-05.mp3",
+      "start": 7.688125,
+      "duration": 3.734062
+    },
+    "location": {
+      "file": "en-05.mp3",
+      "start": 11.422187,
+      "duration": 0.985
+    },
+    "correction": {
+      "file": "en-05.mp3",
+      "start": 12.407187,
+      "duration": 2.318875
+    },
+    "egg-1": {
+      "file": "en-06.mp3",
+      "start": 0.0,
+      "duration": 3.561187
+    },
+    "egg-2": {
+      "file": "en-06.mp3",
+      "start": 3.561187,
+      "duration": 3.05025
+    },
+    "egg-3": {
+      "file": "en-06.mp3",
+      "start": 6.611438,
+      "duration": 4.235812
+    },
+    "move-ok": {
+      "file": "en-06.mp3",
+      "start": 10.84725,
+      "duration": 1.37975
+    },
+    "stay-put": {
+      "file": "en-06.mp3",
+      "start": 12.227,
+      "duration": 1.449437
+    },
+    "hint-ghost-animal": {
+      "file": "en-07.mp3",
+      "start": 0.0,
+      "duration": 3.098063
+    },
+    "land-N": {
+      "file": "en-07.mp3",
+      "start": 3.098063,
+      "duration": 1.391375
+    },
+    "land-E": {
+      "file": "en-07.mp3",
+      "start": 4.489438,
+      "duration": 1.519062
+    },
+    "land-S": {
+      "file": "en-07.mp3",
+      "start": 6.0085,
+      "duration": 1.658375
+    },
+    "land-W": {
+      "file": "en-07.mp3",
+      "start": 7.666875,
+      "duration": 1.58875
+    },
+    "ghost-found": {
+      "file": "en-07.mp3",
+      "start": 9.255625,
+      "duration": 3.073562
+    },
+    "guard-hubi": {
+      "file": "en-08.mp3",
+      "start": 0.0,
+      "duration": 4.75575
+    },
+    "night-sunset": {
+      "file": "en-08.mp3",
+      "start": 4.75575,
+      "duration": 4.327438
+    },
+    "night-stars": {
+      "file": "en-08.mp3",
+      "start": 9.083187,
+      "duration": 3.457937
+    },
+    "night-soon": {
+      "file": "en-08.mp3",
+      "start": 12.541125,
+      "duration": 2.8065
+    },
+    "night-midnight-easy": {
+      "file": "en-09.mp3",
+      "start": 0.0,
+      "duration": 4.918188
+    },
+    "animal-owl": {
+      "file": "en-09.mp3",
+      "start": 4.918188,
+      "duration": 0.985
+    },
+    "animal-white-owl": {
+      "file": "en-09.mp3",
+      "start": 5.903187,
+      "duration": 1.17075
+    },
+    "animal-black-owl": {
+      "file": "en-09.mp3",
+      "start": 7.073938,
+      "duration": 1.263688
+    },
+    "animal-toad": {
+      "file": "en-09.mp3",
+      "start": 8.337625,
+      "duration": 1.019875
+    },
+    "animal-white-toad": {
+      "file": "en-09.mp3",
+      "start": 9.3575,
+      "duration": 1.194
+    },
+    "animal-black-toad": {
+      "file": "en-09.mp3",
+      "start": 10.5515,
+      "duration": 1.333312
+    },
+    "animal-bat": {
+      "file": "en-09.mp3",
+      "start": 11.884813,
+      "duration": 0.857313
+    },
+    "animal-white-bat": {
+      "file": "en-09.mp3",
+      "start": 12.742125,
+      "duration": 1.124313
+    },
+    "animal-black-bat": {
+      "file": "en-09.mp3",
+      "start": 13.866437,
+      "duration": 1.252063
+    },
+    "animal-millipede": {
+      "file": "en-10.mp3",
+      "start": 0.0,
+      "duration": 1.252063
+    },
+    "animal-white-millipede": {
+      "file": "en-10.mp3",
+      "start": 1.252063,
+      "duration": 1.5075
+    },
+    "animal-black-millipede": {
+      "file": "en-10.mp3",
+      "start": 2.759562,
+      "duration": 1.553937
+    },
+    "pos-A1": {
+      "file": "en-10.mp3",
+      "start": 4.3135,
+      "duration": 2.076375
+    },
+    "pos-A2": {
+      "file": "en-10.mp3",
+      "start": 6.389875,
+      "duration": 3.318625
+    },
+    "pos-A3": {
+      "file": "en-10.mp3",
+      "start": 9.7085,
+      "duration": 2.889063
+    },
+    "pos-A4": {
+      "file": "en-10.mp3",
+      "start": 12.597563,
+      "duration": 1.971875
+    },
+    "pos-B1": {
+      "file": "en-11.mp3",
+      "start": 0.0,
+      "duration": 3.04
+    },
+    "pos-B2": {
+      "file": "en-11.mp3",
+      "start": 3.04,
+      "duration": 2.958687
+    },
+    "pos-B3": {
+      "file": "en-11.mp3",
+      "start": 5.998687,
+      "duration": 2.981937
+    },
+    "pos-B4": {
+      "file": "en-11.mp3",
+      "start": 8.980625,
+      "duration": 3.22575
+    },
+    "pos-C1": {
+      "file": "en-11.mp3",
+      "start": 12.206375,
+      "duration": 3.190937
+    },
+    "pos-C2": {
+      "file": "en-12.mp3",
+      "start": 0.0,
+      "duration": 2.981937
+    },
+    "pos-C3": {
+      "file": "en-12.mp3",
+      "start": 2.981937,
+      "duration": 2.889063
+    },
+    "pos-C4": {
+      "file": "en-12.mp3",
+      "start": 5.871,
+      "duration": 2.97025
+    },
+    "pos-D1": {
+      "file": "en-12.mp3",
+      "start": 8.84125,
+      "duration": 2.111188
+    },
+    "pos-D2": {
+      "file": "en-12.mp3",
+      "start": 10.952438,
+      "duration": 2.900688
+    },
+    "pos-D3": {
+      "file": "en-13.mp3",
+      "start": 0.0,
+      "duration": 3.481187
+    },
+    "pos-D4": {
+      "file": "en-13.mp3",
+      "start": 3.481187,
+      "duration": 2.146
+    },
+    "room-A1": {
+      "file": "en-10.mp3",
+      "start": 4.3135,
+      "duration": 2.076375
+    },
+    "room-A2": {
+      "file": "en-10.mp3",
+      "start": 6.389875,
+      "duration": 3.318625
+    },
+    "room-A3": {
+      "file": "en-10.mp3",
+      "start": 9.7085,
+      "duration": 2.889063
+    },
+    "room-A4": {
+      "file": "en-10.mp3",
+      "start": 12.597563,
+      "duration": 1.971875
+    },
+    "room-B1": {
+      "file": "en-11.mp3",
+      "start": 0.0,
+      "duration": 3.04
+    },
+    "room-B2": {
+      "file": "en-11.mp3",
+      "start": 3.04,
+      "duration": 2.958687
+    },
+    "room-B3": {
+      "file": "en-11.mp3",
+      "start": 5.998687,
+      "duration": 2.981937
+    },
+    "room-B4": {
+      "file": "en-11.mp3",
+      "start": 8.980625,
+      "duration": 3.22575
+    },
+    "room-C1": {
+      "file": "en-11.mp3",
+      "start": 12.206375,
+      "duration": 3.190937
+    },
+    "room-C2": {
+      "file": "en-12.mp3",
+      "start": 0.0,
+      "duration": 2.981937
+    },
+    "room-C3": {
+      "file": "en-12.mp3",
+      "start": 2.981937,
+      "duration": 2.889063
+    },
+    "room-C4": {
+      "file": "en-12.mp3",
+      "start": 5.871,
+      "duration": 2.97025
+    },
+    "room-D1": {
+      "file": "en-12.mp3",
+      "start": 8.84125,
+      "duration": 2.111188
+    },
+    "room-D2": {
+      "file": "en-12.mp3",
+      "start": 10.952438,
+      "duration": 2.900688
+    },
+    "room-D3": {
+      "file": "en-13.mp3",
+      "start": 0.0,
+      "duration": 3.481187
+    },
+    "room-D4": {
+      "file": "en-13.mp3",
+      "start": 3.481187,
+      "duration": 2.146
+    }
+  },
+  "es": {
+    "figure-green": {
+      "file": "es-01.mp3",
+      "start": 0.0,
+      "duration": 1.577125
+    },
+    "figure-red": {
+      "file": "es-01.mp3",
+      "start": 1.577125,
+      "duration": 1.553937
+    },
+    "figure-yellow": {
+      "file": "es-01.mp3",
+      "start": 3.131063,
+      "duration": 1.5655
+    },
+    "figure-blue": {
+      "file": "es-01.mp3",
+      "start": 4.696562,
+      "duration": 1.519062
+    },
+    "dir-N": {
+      "file": "es-01.mp3",
+      "start": 6.215625,
+      "duration": 1.135875
+    },
+    "dir-S": {
+      "file": "es-01.mp3",
+      "start": 7.3515,
+      "duration": 1.194
+    },
+    "dir-W": {
+      "file": "es-01.mp3",
+      "start": 8.5455,
+      "duration": 1.48425
+    },
+    "dir-E": {
+      "file": "es-01.mp3",
+      "start": 10.02975,
+      "duration": 1.37975
+    },
+    "begin": {
+      "file": "es-01.mp3",
+      "start": 11.4095,
+      "duration": 4.084875
+    },
+    "door-search": {
+      "file": "es-02.mp3",
+      "start": 0.0,
+      "duration": 2.85425
+    },
+    "door-search-plural": {
+      "file": "es-02.mp3",
+      "start": 2.85425,
+      "duration": 3.295375
+    },
+    "starts": {
+      "file": "es-02.mp3",
+      "start": 6.149625,
+      "duration": 1.646813
+    },
+    "next": {
+      "file": "es-02.mp3",
+      "start": 7.796437,
+      "duration": 1.69325
+    },
+    "continue": {
+      "file": "es-02.mp3",
+      "start": 9.489688,
+      "duration": 2.656875
+    },
+    "outer-wall": {
+      "file": "es-03.mp3",
+      "start": 0.0,
+      "duration": 4.639625
+    },
+    "insert": {
+      "file": "es-03.mp3",
+      "start": 4.639625,
+      "duration": 2.320187
+    },
+    "already": {
+      "file": "es-03.mp3",
+      "start": 6.959812,
+      "duration": 1.925437
+    },
+    "wall-open": {
+      "file": "es-03.mp3",
+      "start": 8.88525,
+      "duration": 1.623563
+    },
+    "wall-wall": {
+      "file": "es-03.mp3",
+      "start": 10.508812,
+      "duration": 1.58875
+    },
+    "wall-mouse": {
+      "file": "es-03.mp3",
+      "start": 12.097563,
+      "duration": 1.9835
+    },
+    "wall-hare": {
+      "file": "es-04.mp3",
+      "start": 0.0,
+      "duration": 1.925437
+    },
+    "wall-door": {
+      "file": "es-04.mp3",
+      "start": 1.925437,
+      "duration": 1.971875
+    },
+    "move-to": {
+      "file": "es-04.mp3",
+      "start": 3.897312,
+      "duration": 1.461
+    },
+    "stay": {
+      "file": "es-04.mp3",
+      "start": 5.358313,
+      "duration": 1.461
+    },
+    "need-partner": {
+      "file": "es-04.mp3",
+      "start": 6.819312,
+      "duration": 5.25625
+    },
+    "door-open": {
+      "file": "es-05.mp3",
+      "start": 0.0,
+      "duration": 4.23325
+    },
+    "ghost-awake": {
+      "file": "es-05.mp3",
+      "start": 4.23325,
+      "duration": 3.456688
+    },
+    "ghost-here": {
+      "file": "es-05.mp3",
+      "start": 7.689938,
+      "duration": 4.4655
+    },
+    "ghost-moved": {
+      "file": "es-05.mp3",
+      "start": 12.155437,
+      "duration": 3.2825
+    },
+    "hint-door": {
+      "file": "es-06.mp3",
+      "start": 0.0,
+      "duration": 3.88625
+    },
+    "hint-ghost": {
+      "file": "es-06.mp3",
+      "start": 3.88625,
+      "duration": 3.468313
+    },
+    "hint-used": {
+      "file": "es-06.mp3",
+      "start": 7.354563,
+      "duration": 3.874625
+    },
+    "and": {
+      "file": "es-06.mp3",
+      "start": 11.229188,
+      "duration": 0.706375
+    },
+    "win": {
+      "file": "es-07.mp3",
+      "start": 0.0,
+      "duration": 5.243313
+    },
+    "lost": {
+      "file": "es-07.mp3",
+      "start": 5.243313,
+      "duration": 5.196875
+    },
+    "location": {
+      "file": "es-07.mp3",
+      "start": 10.440188,
+      "duration": 1.623563
+    },
+    "correction": {
+      "file": "es-07.mp3",
+      "start": 12.06375,
+      "duration": 2.969063
+    },
+    "egg-1": {
+      "file": "es-08.mp3",
+      "start": 0.0,
+      "duration": 4.09525
+    },
+    "egg-2": {
+      "file": "es-08.mp3",
+      "start": 4.09525,
+      "duration": 4.350625
+    },
+    "egg-3": {
+      "file": "es-08.mp3",
+      "start": 8.445875,
+      "duration": 3.399875
+    },
+    "move-ok": {
+      "file": "es-08.mp3",
+      "start": 11.84575,
+      "duration": 1.58875
+    },
+    "stay-put": {
+      "file": "es-08.mp3",
+      "start": 13.4345,
+      "duration": 1.7745
+    },
+    "hint-ghost-animal": {
+      "file": "es-09.mp3",
+      "start": 0.0,
+      "duration": 2.91225
+    },
+    "land-N": {
+      "file": "es-09.mp3",
+      "start": 2.91225,
+      "duration": 1.426187
+    },
+    "land-E": {
+      "file": "es-09.mp3",
+      "start": 4.338438,
+      "duration": 1.530687
+    },
+    "land-S": {
+      "file": "es-09.mp3",
+      "start": 5.869125,
+      "duration": 1.635188
+    },
+    "land-W": {
+      "file": "es-09.mp3",
+      "start": 7.504313,
+      "duration": 1.5075
+    },
+    "ghost-found": {
+      "file": "es-09.mp3",
+      "start": 9.011812,
+      "duration": 3.085125
+    },
+    "guard-hubi": {
+      "file": "es-10.mp3",
+      "start": 0.0,
+      "duration": 5.556813
+    },
+    "night-sunset": {
+      "file": "es-10.mp3",
+      "start": 5.556813,
+      "duration": 4.67575
+    },
+    "night-stars": {
+      "file": "es-10.mp3",
+      "start": 10.232563,
+      "duration": 3.944313
+    },
+    "night-soon": {
+      "file": "es-11.mp3",
+      "start": 0.0,
+      "duration": 3.979125
+    },
+    "night-midnight-easy": {
+      "file": "es-11.mp3",
+      "start": 3.979125,
+      "duration": 6.009625
+    },
+    "animal-owl": {
+      "file": "es-11.mp3",
+      "start": 9.98875,
+      "duration": 1.48425
+    },
+    "animal-white-owl": {
+      "file": "es-11.mp3",
+      "start": 11.473,
+      "duration": 1.890625
+    },
+    "animal-black-owl": {
+      "file": "es-11.mp3",
+      "start": 13.363625,
+      "duration": 1.832563
+    },
+    "animal-toad": {
+      "file": "es-12.mp3",
+      "start": 0.0,
+      "duration": 1.27525
+    },
+    "animal-white-toad": {
+      "file": "es-12.mp3",
+      "start": 1.27525,
+      "duration": 1.658375
+    },
+    "animal-black-toad": {
+      "file": "es-12.mp3",
+      "start": 2.933625,
+      "duration": 1.623563
+    },
+    "animal-bat": {
+      "file": "es-12.mp3",
+      "start": 4.557188,
+      "duration": 1.5655
+    },
+    "animal-white-bat": {
+      "file": "es-12.mp3",
+      "start": 6.122687,
+      "duration": 1.867375
+    },
+    "animal-black-bat": {
+      "file": "es-12.mp3",
+      "start": 7.990062,
+      "duration": 1.867375
+    },
+    "animal-millipede": {
+      "file": "es-12.mp3",
+      "start": 9.857437,
+      "duration": 1.368125
+    },
+    "animal-white-millipede": {
+      "file": "es-12.mp3",
+      "start": 11.225563,
+      "duration": 1.75125
+    },
+    "animal-black-millipede": {
+      "file": "es-12.mp3",
+      "start": 12.976812,
+      "duration": 1.728063
+    },
+    "pos-A1": {
+      "file": "es-13.mp3",
+      "start": 0.0,
+      "duration": 2.471125
+    },
+    "pos-A2": {
+      "file": "es-13.mp3",
+      "start": 2.471125,
+      "duration": 3.922375
+    },
+    "pos-A3": {
+      "file": "es-13.mp3",
+      "start": 6.3935,
+      "duration": 3.771438
+    },
+    "pos-A4": {
+      "file": "es-13.mp3",
+      "start": 10.164938,
+      "duration": 2.529125
+    },
+    "pos-B1": {
+      "file": "es-14.mp3",
+      "start": 0.0,
+      "duration": 3.655312
+    },
+    "pos-B2": {
+      "file": "es-14.mp3",
+      "start": 3.655312,
+      "duration": 4.07325
+    },
+    "pos-B3": {
+      "file": "es-14.mp3",
+      "start": 7.728562,
+      "duration": 3.8875
+    },
+    "pos-B4": {
+      "file": "es-14.mp3",
+      "start": 11.616062,
+      "duration": 4.0965
+    },
+    "pos-C1": {
+      "file": "es-15.mp3",
+      "start": 0.0,
+      "duration": 3.899125
+    },
+    "pos-C2": {
+      "file": "es-15.mp3",
+      "start": 3.899125,
+      "duration": 3.957187
+    },
+    "pos-C3": {
+      "file": "es-15.mp3",
+      "start": 7.856312,
+      "duration": 4.177688
+    },
+    "pos-C4": {
+      "file": "es-15.mp3",
+      "start": 12.034,
+      "duration": 3.875875
+    },
+    "pos-D1": {
+      "file": "es-16.mp3",
+      "start": 0.0,
+      "duration": 2.447875
+    },
+    "pos-D2": {
+      "file": "es-16.mp3",
+      "start": 2.447875,
+      "duration": 3.736562
+    },
+    "pos-D3": {
+      "file": "es-16.mp3",
+      "start": 6.184437,
+      "duration": 4.108125
+    },
+    "pos-D4": {
+      "file": "es-16.mp3",
+      "start": 10.292563,
+      "duration": 2.598813
+    },
+    "room-A1": {
+      "file": "es-13.mp3",
+      "start": 0.0,
+      "duration": 2.471125
+    },
+    "room-A2": {
+      "file": "es-13.mp3",
+      "start": 2.471125,
+      "duration": 3.922375
+    },
+    "room-A3": {
+      "file": "es-13.mp3",
+      "start": 6.3935,
+      "duration": 3.771438
+    },
+    "room-A4": {
+      "file": "es-13.mp3",
+      "start": 10.164938,
+      "duration": 2.529125
+    },
+    "room-B1": {
+      "file": "es-14.mp3",
+      "start": 0.0,
+      "duration": 3.655312
+    },
+    "room-B2": {
+      "file": "es-14.mp3",
+      "start": 3.655312,
+      "duration": 4.07325
+    },
+    "room-B3": {
+      "file": "es-14.mp3",
+      "start": 7.728562,
+      "duration": 3.8875
+    },
+    "room-B4": {
+      "file": "es-14.mp3",
+      "start": 11.616062,
+      "duration": 4.0965
+    },
+    "room-C1": {
+      "file": "es-15.mp3",
+      "start": 0.0,
+      "duration": 3.899125
+    },
+    "room-C2": {
+      "file": "es-15.mp3",
+      "start": 3.899125,
+      "duration": 3.957187
+    },
+    "room-C3": {
+      "file": "es-15.mp3",
+      "start": 7.856312,
+      "duration": 4.177688
+    },
+    "room-C4": {
+      "file": "es-15.mp3",
+      "start": 12.034,
+      "duration": 3.875875
+    },
+    "room-D1": {
+      "file": "es-16.mp3",
+      "start": 0.0,
+      "duration": 2.447875
+    },
+    "room-D2": {
+      "file": "es-16.mp3",
+      "start": 2.447875,
+      "duration": 3.736562
+    },
+    "room-D3": {
+      "file": "es-16.mp3",
+      "start": 6.184437,
+      "duration": 4.108125
+    },
+    "room-D4": {
+      "file": "es-16.mp3",
+      "start": 10.292563,
+      "duration": 2.598813
+    }
+  }
+}

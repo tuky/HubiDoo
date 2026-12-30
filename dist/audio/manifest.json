@@ -483,5 +483,1048 @@
     "file": "night-midnight-easy.mp3",
     "text": "Schon Mitternacht! Aber keine Sorge, ihr habt noch Zeit. Haltet zusammen!",
     "mood": "amused"
+  },
+  "role-owl-greet": {
+    "file": "roles-01.mp3",
+    "text": "Guten Abend! Die Eule weiß etwas.",
+    "role": "owl",
+    "mood": "amused",
+    "start": 0.0,
+    "duration": 2.2218333333333335
+  },
+  "role-toad-greet": {
+    "file": "roles-01.mp3",
+    "text": "Hallo, ihr Lieben! Die Kröte hat aufgepasst.",
+    "role": "toad",
+    "mood": "amused",
+    "start": 2.341833333333333,
+    "duration": 2.9145416666666666
+  },
+  "role-bat-greet": {
+    "file": "roles-01.mp3",
+    "text": "Huhu! Die Fledermaus hat etwas entdeckt.",
+    "role": "bat",
+    "mood": "amused",
+    "start": 5.376375,
+    "duration": 1.9189166666666666
+  },
+  "role-millipede-greet": {
+    "file": "roles-02.mp3",
+    "text": "Na sowas! Ich, der Tausendfüßler, habe etwas gehört.",
+    "role": "millipede",
+    "mood": "amused",
+    "start": 0.0,
+    "duration": 2.657
+  },
+  "role-hubi-enter": {
+    "file": "roles-02.mp3",
+    "text": "Huhu! Ich bin Hubi. Lust auf Verstecken?",
+    "role": "hubi",
+    "mood": "amused",
+    "start": 2.777,
+    "duration": 2.0419583333333335
+  },
+  "fx-creak": {
+    "file": "roles-02.mp3",
+    "text": "Geräusch: creak",
+    "kind": "effect",
+    "start": 4.938958333333333,
+    "duration": 0.82
+  },
+  "fx-ghost": {
+    "file": "roles-02.mp3",
+    "text": "Geräusch: whoosh",
+    "kind": "effect",
+    "start": 5.878958333333333,
+    "duration": 0.62
+  },
+  "fx-discovery": {
+    "file": "roles-02.mp3",
+    "text": "Geräusch: discovery",
+    "kind": "effect",
+    "start": 6.6189583333333335,
+    "duration": 0.43
+  },
+  "fx-repeat": {
+    "file": "roles-02.mp3",
+    "text": "Geräusch: repeat",
+    "kind": "effect",
+    "start": 7.168958333333333,
+    "duration": 0.35
+  },
+  "fx-win": {
+    "file": "roles-02.mp3",
+    "text": "Geräusch: win",
+    "kind": "effect",
+    "start": 7.638958333333333,
+    "duration": 0.8
+  },
+  "role-owl-insert": {
+    "file": "roles-03.mp3",
+    "text": "Steckt dieses Wandteil ein:",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 0.0,
+    "duration": 1.4450833333333333
+  },
+  "role-owl-already": {
+    "file": "roles-03.mp3",
+    "text": "Dort kennt ihr die Wand schon:",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 1.5650833333333334,
+    "duration": 1.55625
+  },
+  "role-owl-wall-open": {
+    "file": "roles-03.mp3",
+    "text": "Ein freier Durchgang.",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 3.2413333333333334,
+    "duration": 1.1362916666666667
+  },
+  "role-owl-wall-wall": {
+    "file": "roles-03.mp3",
+    "text": "Eine dicke Mauer.",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 4.497625,
+    "duration": 0.7904583333333334
+  },
+  "role-owl-wall-mouse": {
+    "file": "roles-03.mp3",
+    "text": "Ein Mauseloch.",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 5.408083333333333,
+    "duration": 0.7169583333333334
+  },
+  "role-owl-wall-hare": {
+    "file": "roles-03.mp3",
+    "text": "Ein Hasenfenster.",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 6.245041666666666,
+    "duration": 0.9263333333333333
+  },
+  "role-owl-wall-door": {
+    "file": "roles-03.mp3",
+    "text": "Eine Zaubertür!",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 7.291375,
+    "duration": 0.9387083333333334
+  },
+  "role-owl-move-ok": {
+    "file": "roles-04.mp3",
+    "text": "Du kannst durchgehen!",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 0.0,
+    "duration": 1.0375
+  },
+  "role-owl-stay-put": {
+    "file": "roles-04.mp3",
+    "text": "Du bleibst stehen.",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 1.1575,
+    "duration": 1.0004583333333332
+  },
+  "role-owl-need-partner": {
+    "file": "roles-04.mp3",
+    "text": "Eine zweite Figur muss auf die andere Seite der Tür. Zusammen schafft ihr das!",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 2.2779583333333333,
+    "duration": 4.370916666666667
+  },
+  "role-owl-door-open": {
+    "file": "roles-05.mp3",
+    "text": "Knarr, knarr! Die Tür ist offen. Prima!",
+    "mood": "amused",
+    "role": "owl",
+    "start": 0.0,
+    "duration": 2.344
+  },
+  "role-owl-outer-wall": {
+    "file": "roles-05.mp3",
+    "text": "Huch! Das ist die Außenwand. Versuch es in einer anderen Richtung!",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 2.464,
+    "duration": 3.8137916666666665
+  },
+  "role-owl-continue": {
+    "file": "roles-05.mp3",
+    "text": "Du darfst gleich weiterziehen!",
+    "mood": "amused",
+    "role": "owl",
+    "start": 6.3977916666666665,
+    "duration": 1.630375
+  },
+  "role-owl-hint-door": {
+    "file": "roles-06.mp3",
+    "text": "Ganz leise! Die nächste Zaubertür liegt zwischen",
+    "mood": "whisper",
+    "role": "owl",
+    "start": 0.0,
+    "duration": 3.9386666666666668
+  },
+  "role-owl-hint-ghost-animal": {
+    "file": "roles-06.mp3",
+    "text": "Ich habe Hubi ganz in der Nähe gesehen, bei",
+    "mood": "whisper",
+    "role": "owl",
+    "start": 4.058666666666666,
+    "duration": 3.1865833333333335
+  },
+  "role-owl-hint-used": {
+    "file": "roles-07.mp3",
+    "text": "Hier habt ihr schon gefragt. Versucht es mal in einem anderen Raum!",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 0.0,
+    "duration": 3.8398333333333334
+  },
+  "role-owl-guard-hubi": {
+    "file": "roles-07.mp3",
+    "text": "Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt.",
+    "mood": "amused",
+    "role": "owl",
+    "start": 3.9598333333333335,
+    "duration": 3.517375
+  },
+  "role-owl-and": {
+    "file": "roles-07.mp3",
+    "text": "und",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 7.597208333333334,
+    "duration": 0.20995833333333333
+  },
+  "role-owl-animal-owl": {
+    "file": "roles-07.mp3",
+    "text": "einer Eule",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 7.9271666666666665,
+    "duration": 0.7534583333333333
+  },
+  "role-owl-animal-white-owl": {
+    "file": "roles-08.mp3",
+    "text": "einer weißen Eule",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 0.0,
+    "duration": 1.0999583333333334
+  },
+  "role-owl-animal-black-owl": {
+    "file": "roles-08.mp3",
+    "text": "einer schwarzen Eule",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 1.2199583333333333,
+    "duration": 1.1980833333333334
+  },
+  "role-owl-animal-bat": {
+    "file": "roles-08.mp3",
+    "text": "einer Fledermaus",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 2.5380416666666665,
+    "duration": 1.1255
+  },
+  "role-owl-animal-white-bat": {
+    "file": "roles-08.mp3",
+    "text": "einer weißen Fledermaus",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 3.783541666666667,
+    "duration": 1.5192083333333333
+  },
+  "role-owl-animal-black-bat": {
+    "file": "roles-08.mp3",
+    "text": "einer schwarzen Fledermaus",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 5.42275,
+    "duration": 1.618
+  },
+  "role-owl-animal-toad": {
+    "file": "roles-08.mp3",
+    "text": "einer Kröte",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 7.16075,
+    "duration": 0.6299166666666667
+  },
+  "role-owl-animal-white-toad": {
+    "file": "roles-09.mp3",
+    "text": "einer weißen Kröte",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 0.0,
+    "duration": 1.0622083333333334
+  },
+  "role-owl-animal-black-toad": {
+    "file": "roles-09.mp3",
+    "text": "einer schwarzen Kröte",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 1.1822083333333333,
+    "duration": 1.1486666666666667
+  },
+  "role-owl-animal-millipede": {
+    "file": "roles-09.mp3",
+    "text": "einem Tausendfüßler",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 2.450875,
+    "duration": 1.1486666666666667
+  },
+  "role-owl-animal-white-millipede": {
+    "file": "roles-09.mp3",
+    "text": "einem weißen Tausendfüßler",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 3.7195416666666667,
+    "duration": 1.5315416666666666
+  },
+  "role-owl-animal-black-millipede": {
+    "file": "roles-09.mp3",
+    "text": "einem schwarzen Tausendfüßler",
+    "mood": "neutral",
+    "role": "owl",
+    "start": 5.371083333333333,
+    "duration": 1.67975
+  },
+  "role-toad-insert": {
+    "file": "roles-09.mp3",
+    "text": "Steckt dieses Wandteil ein:",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 7.170833333333333,
+    "duration": 1.5795
+  },
+  "role-toad-already": {
+    "file": "roles-10.mp3",
+    "text": "Dort kennt ihr die Wand schon:",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 0.0,
+    "duration": 1.701
+  },
+  "role-toad-wall-open": {
+    "file": "roles-10.mp3",
+    "text": "Ein freier Durchgang.",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 1.821,
+    "duration": 1.242
+  },
+  "role-toad-wall-wall": {
+    "file": "roles-10.mp3",
+    "text": "Eine dicke Mauer.",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 3.183,
+    "duration": 0.864
+  },
+  "role-toad-wall-mouse": {
+    "file": "roles-10.mp3",
+    "text": "Ein Mauseloch.",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 4.167,
+    "duration": 0.7836666666666666
+  },
+  "role-toad-wall-hare": {
+    "file": "roles-10.mp3",
+    "text": "Ein Hasenfenster.",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 5.070666666666667,
+    "duration": 1.0125
+  },
+  "role-toad-wall-door": {
+    "file": "roles-10.mp3",
+    "text": "Eine Zaubertür!",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 6.203166666666666,
+    "duration": 1.026
+  },
+  "role-toad-move-ok": {
+    "file": "roles-10.mp3",
+    "text": "Du kannst durchgehen!",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 7.349166666666667,
+    "duration": 1.134
+  },
+  "role-toad-stay-put": {
+    "file": "roles-11.mp3",
+    "text": "Du bleibst stehen.",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 0.0,
+    "duration": 1.0935
+  },
+  "role-toad-need-partner": {
+    "file": "roles-11.mp3",
+    "text": "Eine zweite Figur muss auf die andere Seite der Tür. Zusammen schafft ihr das!",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 1.2135,
+    "duration": 4.777958333333333
+  },
+  "role-toad-door-open": {
+    "file": "roles-11.mp3",
+    "text": "Knarr, knarr! Die Tür ist offen. Prima!",
+    "mood": "amused",
+    "role": "toad",
+    "start": 6.111458333333333,
+    "duration": 2.5620833333333333
+  },
+  "role-toad-outer-wall": {
+    "file": "roles-12.mp3",
+    "text": "Huch! Das ist die Außenwand. Versuch es in einer anderen Richtung!",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 0.0,
+    "duration": 4.168541666666667
+  },
+  "role-toad-continue": {
+    "file": "roles-12.mp3",
+    "text": "Du darfst gleich weiterziehen!",
+    "mood": "amused",
+    "role": "toad",
+    "start": 4.288541666666666,
+    "duration": 1.7820416666666667
+  },
+  "role-toad-hint-door": {
+    "file": "roles-13.mp3",
+    "text": "Ganz leise! Die nächste Zaubertür liegt zwischen",
+    "mood": "whisper",
+    "role": "toad",
+    "start": 0.0,
+    "duration": 4.305041666666667
+  },
+  "role-toad-hint-ghost-animal": {
+    "file": "roles-13.mp3",
+    "text": "Ich habe Hubi ganz in der Nähe gesehen, bei",
+    "mood": "whisper",
+    "role": "toad",
+    "start": 4.425041666666667,
+    "duration": 3.483
+  },
+  "role-toad-hint-used": {
+    "file": "roles-14.mp3",
+    "text": "Hier habt ihr schon gefragt. Versucht es mal in einem anderen Raum!",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 0.0,
+    "duration": 4.197041666666666
+  },
+  "role-toad-guard-hubi": {
+    "file": "roles-14.mp3",
+    "text": "Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt.",
+    "mood": "amused",
+    "role": "toad",
+    "start": 4.317041666666666,
+    "duration": 3.8445833333333335
+  },
+  "role-toad-and": {
+    "file": "roles-14.mp3",
+    "text": "und",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 8.281625,
+    "duration": 0.2295
+  },
+  "role-toad-animal-owl": {
+    "file": "roles-15.mp3",
+    "text": "einer Eule",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 0.0,
+    "duration": 0.8235416666666666
+  },
+  "role-toad-animal-white-owl": {
+    "file": "roles-15.mp3",
+    "text": "einer weißen Eule",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 0.9435416666666666,
+    "duration": 1.2022916666666668
+  },
+  "role-toad-animal-black-owl": {
+    "file": "roles-15.mp3",
+    "text": "einer schwarzen Eule",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 2.265833333333333,
+    "duration": 1.3095416666666666
+  },
+  "role-toad-animal-bat": {
+    "file": "roles-15.mp3",
+    "text": "einer Fledermaus",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 3.695375,
+    "duration": 1.2301666666666666
+  },
+  "role-toad-animal-white-bat": {
+    "file": "roles-15.mp3",
+    "text": "einer weißen Fledermaus",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 5.045541666666667,
+    "duration": 1.6605
+  },
+  "role-toad-animal-black-bat": {
+    "file": "roles-15.mp3",
+    "text": "einer schwarzen Fledermaus",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 6.826041666666667,
+    "duration": 1.7685
+  },
+  "role-toad-animal-toad": {
+    "file": "roles-16.mp3",
+    "text": "einer Kröte",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 0.0,
+    "duration": 0.6885
+  },
+  "role-toad-animal-white-toad": {
+    "file": "roles-16.mp3",
+    "text": "einer weißen Kröte",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 0.8085,
+    "duration": 1.161
+  },
+  "role-toad-animal-black-toad": {
+    "file": "roles-16.mp3",
+    "text": "einer schwarzen Kröte",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 2.0895,
+    "duration": 1.2555416666666666
+  },
+  "role-toad-animal-millipede": {
+    "file": "roles-16.mp3",
+    "text": "einem Tausendfüßler",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 3.4650416666666666,
+    "duration": 1.2555416666666666
+  },
+  "role-toad-animal-white-millipede": {
+    "file": "roles-16.mp3",
+    "text": "einem weißen Tausendfüßler",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 4.840583333333333,
+    "duration": 1.6740416666666667
+  },
+  "role-toad-animal-black-millipede": {
+    "file": "roles-16.mp3",
+    "text": "einem schwarzen Tausendfüßler",
+    "mood": "neutral",
+    "role": "toad",
+    "start": 6.634625,
+    "duration": 1.836
+  },
+  "role-bat-insert": {
+    "file": "roles-17.mp3",
+    "text": "Steckt dieses Wandteil ein:",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 0.0,
+    "duration": 1.306125
+  },
+  "role-bat-already": {
+    "file": "roles-17.mp3",
+    "text": "Dort kennt ihr die Wand schon:",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 1.426125,
+    "duration": 1.406625
+  },
+  "role-bat-wall-open": {
+    "file": "roles-17.mp3",
+    "text": "Ein freier Durchgang.",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 2.95275,
+    "duration": 1.0270416666666666
+  },
+  "role-bat-wall-wall": {
+    "file": "roles-17.mp3",
+    "text": "Eine dicke Mauer.",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 4.0997916666666665,
+    "duration": 0.7144583333333333
+  },
+  "role-bat-wall-mouse": {
+    "file": "roles-17.mp3",
+    "text": "Ein Mauseloch.",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 4.93425,
+    "duration": 0.6499583333333333
+  },
+  "role-bat-wall-hare": {
+    "file": "roles-17.mp3",
+    "text": "Ein Hasenfenster.",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 5.704208333333334,
+    "duration": 0.83725
+  },
+  "role-bat-wall-door": {
+    "file": "roles-17.mp3",
+    "text": "Eine Zaubertür!",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 6.661458333333333,
+    "duration": 0.8484166666666667
+  },
+  "role-bat-move-ok": {
+    "file": "roles-17.mp3",
+    "text": "Du kannst durchgehen!",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 7.629875,
+    "duration": 0.9379583333333333
+  },
+  "role-bat-stay-put": {
+    "file": "roles-18.mp3",
+    "text": "Du bleibst stehen.",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 0.0,
+    "duration": 0.90425
+  },
+  "role-bat-need-partner": {
+    "file": "roles-18.mp3",
+    "text": "Eine zweite Figur muss auf die andere Seite der Tür. Zusammen schafft ihr das!",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 1.02425,
+    "duration": 3.950625
+  },
+  "role-bat-door-open": {
+    "file": "roles-18.mp3",
+    "text": "Knarr, knarr! Die Tür ist offen. Prima!",
+    "mood": "amused",
+    "role": "bat",
+    "start": 5.094875,
+    "duration": 2.118625
+  },
+  "role-bat-outer-wall": {
+    "file": "roles-19.mp3",
+    "text": "Huch! Das ist die Außenwand. Versuch es in einer anderen Richtung!",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 0.0,
+    "duration": 3.4470833333333335
+  },
+  "role-bat-continue": {
+    "file": "roles-19.mp3",
+    "text": "Du darfst gleich weiterziehen!",
+    "mood": "amused",
+    "role": "bat",
+    "start": 3.567083333333333,
+    "duration": 1.4735833333333332
+  },
+  "role-bat-hint-door": {
+    "file": "roles-19.mp3",
+    "text": "Ganz leise! Die nächste Zaubertür liegt zwischen",
+    "mood": "whisper",
+    "role": "bat",
+    "start": 5.160666666666667,
+    "duration": 3.5599166666666666
+  },
+  "role-bat-hint-ghost-animal": {
+    "file": "roles-20.mp3",
+    "text": "Ich habe Hubi ganz in der Nähe gesehen, bei",
+    "mood": "whisper",
+    "role": "bat",
+    "start": 0.0,
+    "duration": 2.8819583333333334
+  },
+  "role-bat-hint-used": {
+    "file": "roles-20.mp3",
+    "text": "Hier habt ihr schon gefragt. Versucht es mal in einem anderen Raum!",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 3.0019583333333335,
+    "duration": 3.470625
+  },
+  "role-bat-guard-hubi": {
+    "file": "roles-21.mp3",
+    "text": "Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt.",
+    "mood": "amused",
+    "role": "bat",
+    "start": 0.0,
+    "duration": 3.1791666666666667
+  },
+  "role-bat-and": {
+    "file": "roles-21.mp3",
+    "text": "und",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 3.299166666666667,
+    "duration": 0.18979166666666666
+  },
+  "role-bat-animal-owl": {
+    "file": "roles-21.mp3",
+    "text": "einer Eule",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 3.6089583333333333,
+    "duration": 0.681
+  },
+  "role-bat-animal-white-owl": {
+    "file": "roles-21.mp3",
+    "text": "einer weißen Eule",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 4.409958333333333,
+    "duration": 0.9942083333333334
+  },
+  "role-bat-animal-black-owl": {
+    "file": "roles-21.mp3",
+    "text": "einer schwarzen Eule",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 5.524166666666667,
+    "duration": 1.082875
+  },
+  "role-bat-animal-bat": {
+    "file": "roles-21.mp3",
+    "text": "einer Fledermaus",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 6.727041666666667,
+    "duration": 1.01725
+  },
+  "role-bat-animal-white-bat": {
+    "file": "roles-22.mp3",
+    "text": "einer weißen Fledermaus",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 0.0,
+    "duration": 1.373125
+  },
+  "role-bat-animal-black-bat": {
+    "file": "roles-22.mp3",
+    "text": "einer schwarzen Fledermaus",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 1.493125,
+    "duration": 1.4624166666666667
+  },
+  "role-bat-animal-toad": {
+    "file": "roles-22.mp3",
+    "text": "einer Kröte",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 3.0755416666666666,
+    "duration": 0.5693333333333334
+  },
+  "role-bat-animal-white-toad": {
+    "file": "roles-22.mp3",
+    "text": "einer weißen Kröte",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 3.764875,
+    "duration": 0.9619583333333334
+  },
+  "role-bat-animal-black-toad": {
+    "file": "roles-22.mp3",
+    "text": "einer schwarzen Kröte",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 4.8468333333333335,
+    "duration": 1.0382083333333334
+  },
+  "role-bat-animal-millipede": {
+    "file": "roles-22.mp3",
+    "text": "einem Tausendfüßler",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 6.005041666666667,
+    "duration": 1.0382083333333334
+  },
+  "role-bat-animal-white-millipede": {
+    "file": "roles-22.mp3",
+    "text": "einem weißen Tausendfüßler",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 7.16325,
+    "duration": 1.3842916666666667
+  },
+  "role-bat-animal-black-millipede": {
+    "file": "roles-23.mp3",
+    "text": "einem schwarzen Tausendfüßler",
+    "mood": "neutral",
+    "role": "bat",
+    "start": 0.0,
+    "duration": 1.51825
+  },
+  "role-millipede-insert": {
+    "file": "roles-23.mp3",
+    "text": "Steckt dieses Wandteil ein:",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 1.63825,
+    "duration": 1.1915416666666667
+  },
+  "role-millipede-already": {
+    "file": "roles-23.mp3",
+    "text": "Dort kennt ihr die Wand schon:",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 2.9497916666666666,
+    "duration": 1.2832083333333333
+  },
+  "role-millipede-wall-open": {
+    "file": "roles-23.mp3",
+    "text": "Ein freier Durchgang.",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 4.353,
+    "duration": 0.9379583333333333
+  },
+  "role-millipede-wall-wall": {
+    "file": "roles-23.mp3",
+    "text": "Eine dicke Mauer.",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 5.410958333333333,
+    "duration": 0.6517916666666667
+  },
+  "role-millipede-wall-mouse": {
+    "file": "roles-23.mp3",
+    "text": "Ein Mauseloch.",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 6.18275,
+    "duration": 0.5912083333333333
+  },
+  "role-millipede-wall-hare": {
+    "file": "roles-23.mp3",
+    "text": "Ein Hasenfenster.",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 6.893958333333333,
+    "duration": 0.7638333333333334
+  },
+  "role-millipede-wall-door": {
+    "file": "roles-23.mp3",
+    "text": "Eine Zaubertür!",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 7.777791666666666,
+    "duration": 0.774
+  },
+  "role-millipede-move-ok": {
+    "file": "roles-24.mp3",
+    "text": "Du kannst durchgehen!",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 0.0,
+    "duration": 0.8555
+  },
+  "role-millipede-stay-put": {
+    "file": "roles-24.mp3",
+    "text": "Du bleibst stehen.",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 0.9755,
+    "duration": 0.8249166666666666
+  },
+  "role-millipede-need-partner": {
+    "file": "roles-24.mp3",
+    "text": "Eine zweite Figur muss auf die andere Seite der Tür. Zusammen schafft ihr das!",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 1.9204166666666667,
+    "duration": 3.6040833333333335
+  },
+  "role-millipede-door-open": {
+    "file": "roles-24.mp3",
+    "text": "Knarr, knarr! Die Tür ist offen. Prima!",
+    "mood": "amused",
+    "role": "millipede",
+    "start": 5.6445,
+    "duration": 1.9327916666666667
+  },
+  "role-millipede-outer-wall": {
+    "file": "roles-25.mp3",
+    "text": "Huch! Das ist die Außenwand. Versuch es in einer anderen Richtung!",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 0.0,
+    "duration": 3.145958333333333
+  },
+  "role-millipede-continue": {
+    "file": "roles-25.mp3",
+    "text": "Du darfst gleich weiterziehen!",
+    "mood": "amused",
+    "role": "millipede",
+    "start": 3.2659583333333333,
+    "duration": 1.3459583333333334
+  },
+  "role-millipede-hint-door": {
+    "file": "roles-25.mp3",
+    "text": "Ganz leise! Die nächste Zaubertür liegt zwischen",
+    "mood": "whisper",
+    "role": "millipede",
+    "start": 4.731916666666667,
+    "duration": 3.2476666666666665
+  },
+  "role-millipede-hint-ghost-animal": {
+    "file": "roles-26.mp3",
+    "text": "Ich habe Hubi ganz in der Nähe gesehen, bei",
+    "mood": "whisper",
+    "role": "millipede",
+    "start": 0.0,
+    "duration": 2.6275416666666667
+  },
+  "role-millipede-hint-used": {
+    "file": "roles-26.mp3",
+    "text": "Hier habt ihr schon gefragt. Versucht es mal in einem anderen Raum!",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 2.7475416666666668,
+    "duration": 3.1662083333333335
+  },
+  "role-millipede-guard-hubi": {
+    "file": "roles-27.mp3",
+    "text": "Gut gemacht! Du bewachst Hubi. Bleib hier, bis Hilfe kommt.",
+    "mood": "amused",
+    "role": "millipede",
+    "start": 0.0,
+    "duration": 2.9002916666666665
+  },
+  "role-millipede-and": {
+    "file": "roles-27.mp3",
+    "text": "und",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 3.0202916666666666,
+    "duration": 0.173125
+  },
+  "role-millipede-animal-owl": {
+    "file": "roles-27.mp3",
+    "text": "einer Eule",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 3.3134166666666665,
+    "duration": 0.6212916666666667
+  },
+  "role-millipede-animal-white-owl": {
+    "file": "roles-27.mp3",
+    "text": "einer weißen Eule",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 4.054708333333333,
+    "duration": 0.907
+  },
+  "role-millipede-animal-black-owl": {
+    "file": "roles-27.mp3",
+    "text": "einer schwarzen Eule",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 5.081708333333333,
+    "duration": 0.9879166666666667
+  },
+  "role-millipede-animal-bat": {
+    "file": "roles-27.mp3",
+    "text": "einer Fledermaus",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 6.189625,
+    "duration": 0.9280416666666667
+  },
+  "role-millipede-animal-white-bat": {
+    "file": "roles-27.mp3",
+    "text": "einer weißen Fledermaus",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 7.237666666666667,
+    "duration": 1.2526666666666666
+  },
+  "role-millipede-animal-black-bat": {
+    "file": "roles-28.mp3",
+    "text": "einer schwarzen Fledermaus",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 0.0,
+    "duration": 1.334125
+  },
+  "role-millipede-animal-toad": {
+    "file": "roles-28.mp3",
+    "text": "einer Kröte",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 1.454125,
+    "duration": 0.5194166666666666
+  },
+  "role-millipede-animal-white-toad": {
+    "file": "roles-28.mp3",
+    "text": "einer weißen Kröte",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 2.093541666666667,
+    "duration": 0.8758333333333334
+  },
+  "role-millipede-animal-black-toad": {
+    "file": "roles-28.mp3",
+    "text": "einer schwarzen Kröte",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 3.089375,
+    "duration": 0.9471666666666667
+  },
+  "role-millipede-animal-millipede": {
+    "file": "roles-28.mp3",
+    "text": "einem Tausendfüßler",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 4.156541666666667,
+    "duration": 0.9471666666666667
+  },
+  "role-millipede-animal-white-millipede": {
+    "file": "roles-28.mp3",
+    "text": "einem weißen Tausendfüßler",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 5.223708333333334,
+    "duration": 1.262875
+  },
+  "role-millipede-animal-black-millipede": {
+    "file": "roles-28.mp3",
+    "text": "einem schwarzen Tausendfüßler",
+    "mood": "neutral",
+    "role": "millipede",
+    "start": 6.606583333333333,
+    "duration": 1.3850416666666667
+  },
+  "role-hubi-ghost-moved": {
+    "file": "roles-29.mp3",
+    "text": "Huiii! Mich kriegt ihr nicht so leicht!",
+    "mood": "whisper",
+    "role": "hubi",
+    "start": 0.0,
+    "duration": 2.9476666666666667
   }
 }

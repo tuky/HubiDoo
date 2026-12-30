@@ -8,7 +8,7 @@
 
 HubiDoo ist ein kostenloser, quelloffener und inoffizieller **Ersatz für den sprechenden Zauberkompass** des kooperativen Ravensburger-Brettspiels **Schnappt Hubi! (Catch Hubi!)**. Handy, Tablet oder Computer werden zum digitalen Spielleiter, der neue Spukhäuser erzeugt, die Positionen aller Figuren verwaltet und euch mit gesprochenen Hinweisen durchs Spiel führt.
 
-Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine exakte Firmware-Emulation. Ihr benötigt das physische Brettspiel mit seinen Figuren und Wandteilen. Oberfläche und Ansagen sind derzeit auf Deutsch; die Dokumentation ist deutsch und englisch verfügbar.
+Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine exakte Firmware-Emulation. Ihr benötigt das physische Brettspiel mit seinen Figuren und Wandteilen. Oberfläche und vorproduzierte Sprachpakete gibt es auf **Deutsch, Englisch und Spanisch**. Die Dokumentation ist deutsch und englisch verfügbar.
 
 ## Funktionen
 
@@ -17,9 +17,11 @@ Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine ex
 - Große Kompass-, Richtungs- und Hilfetasten, Ansagen, Wiederholung und Überspringen; Eingabesperre während der Ansagen; Spielplan optional im Hintergrund.
 - Tierbilder und farbige Startecken statt künstlicher A1-Koordinaten.
 - Drei Schwierigkeitsstufen, Zaubertüren, Geisterjagd und höchstens ein Zusatzschritt pro Zug durch bereits bekannte passierbare Wände.
-- 97 lokal vorproduzierte deutsche Sprachbausteine; Gerätestimme nur als Fallback.
+- Vorproduzierte Sprachpakete auf Deutsch, Englisch und Spanisch, unterscheidbare deutsche Tierstimmen und eigene optionale Geräusche; Gerätestimme nur als Fallback.
 - Progressive Web-App (PWA) für Android-, iOS- und Desktop-Browser, offline nach erstmaligem Caching, lokale Spielstandsicherung.
 - Selbst hostbar, ohne Konto, Backend oder Laufzeitabhängigkeiten.
+- Vollständige Wiederholung des letzten Zugs, letzte Aktion mitsamt gesamtem Spielstand rückgängig machen, optionaler Diagnoseverlauf mit Hinweis auf versteckte Informationen.
+- Familien-Einstellungen für Tippgenauigkeit/-häufigkeit, Hubis Tempo und Zeitdruck. Die drei Standardstufen bleiben erhalten.
 
 ## Schnellstart
 
@@ -44,7 +46,7 @@ Unterstütztes Brettprofil: **Schnappt Hubi! Neuauflage 24999**, anhand der Aufb
 
 ### Nachtuhr
 
-Die Uhr zählt abgeschlossene Jagdzüge, keine Echtzeit. Leicht hat kein Zeitlimit: stimmungsvolle Ansagen nach 48, 80 und 120 Zügen. Mittel warnt nach 16, 32 und 52 Zügen und endet bei 64; Schwer warnt nach 12, 24 und 39 Zügen und endet bei 48. Ein erfolgreicher Fang am letzten Zug gewinnt. Die genauen Abstände sind eigene Annäherungen, nicht aus der Original-Firmware übernommen.
+Die Uhr zählt abgeschlossene Jagdzüge, keine Echtzeit. Leicht hat kein Zeitlimit: stimmungsvolle Ansagen nach 48, 80 und 120 Zügen. Mittel warnt nach 16, 32 und 52 Zügen und endet bei 64; Schwer warnt nach 12, 24 und 39 Zügen und endet bei 48. Ein erfolgreicher Fang am letzten Zug gewinnt. Die genauen Standardabstände sind eigene Annäherungen, nicht aus der Original-Firmware übernommen. In den Familien-Einstellungen ist die Frist verlängerbar oder abschaltbar. Hubis unbewachte Bewegungen erfolgen in reproduzierbar variablen Abständen; Türhinweise wechseln zur nächsten unentdeckten Tür.
 
 ## Entwicklung
 
@@ -59,17 +61,17 @@ JavaScript ES-Module, HTML und CSS, ohne Framework.
 | [dist/sw.js](dist/sw.js) | Offline-Cache |
 | [test.mjs](test.mjs) | Automatisierte Spielmechaniktests |
 
-Node.js ab Version 18 wird nur für die Tests benötigt:
+Node.js 22 oder 24 wird nur für die Tests benötigt (keine Node-Laufzeit für das Spiel):
 
 ```sh
-node --test test.mjs
+bash tools/check.sh
 ```
 
 Jede Tierart kann in der generierten Karte jeden Raum erreichen, ohne geschlossene Zaubertüren zu durchqueren. Der Bestand umfasst maximal 14 Durchgänge, 2 Mauern, je 4 Tieröffnungen und 3 Zaubertüren.
 
 ## Mitmachen
 
-Feedback und Beiträge sind auf Deutsch und Englisch willkommen. Hinweise zur Mitarbeit: [CONTRIBUTING.md](CONTRIBUTING.md). Fehler oder Ideen können als [GitHub Issue](https://github.com/tuky/HubiDoo/issues) gemeldet werden. Änderungen stehen im [Changelog](CHANGELOG.md), Details zur Audioherkunft in [AUDIO_PROVENANCE.md](AUDIO_PROVENANCE.md).
+Feedback und Beiträge sind auf Deutsch und Englisch willkommen. Hinweise zur Mitarbeit: [CONTRIBUTING.md](CONTRIBUTING.md). Fehler oder Ideen können als [GitHub Issue](https://github.com/tuky/HubiDoo/issues) gemeldet werden. Version, Karten-ID und genaue Schritte helfen bei der Reproduktion. Der optionale Elternexport verrät Spielgeheimnisse und sollte vor dem Teilen geprüft werden. Hinweise zu CI, GitHub Pages und Fehlerberichten: [Betrieb und Mitmachen](OPS_GUIDE.md). Änderungen stehen im [Changelog](CHANGELOG.md), Details zur Audioherkunft in [AUDIO_PROVENANCE.md](AUDIO_PROVENANCE.md).
 
 ## Lizenz und Unabhängigkeit
 

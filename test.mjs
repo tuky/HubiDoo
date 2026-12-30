@@ -32,7 +32,7 @@ test('opened door gives extra movement, closed door does not',()=>{let s=base();
 test('known movement ends when Hubi is discovered, and a second figure wins immediately',()=>{let s=base();s.phase='chase';s.ghost=2;s.chaseTurns=4;s.walls[key(3,2)]='open';s.known.push(key(3,2));let n=act(s,{type:'move',dir:'W'});assert.equal(n.chaseTurns,5);assert.equal(n.turn,0);assert.equal(n.seenGhost,true);assert.ok(n.audio.includes('ghost-found'));assert.ok(!n.audio.includes('continue'));assert.ok(!n.audio.includes('ghost-moved'));s.players[0].pos=2;n=act(s,{type:'move',dir:'W'});assert.equal(n.phase,'win');assert.ok(n.audio.includes('win'))});
 test('audio does not tell player to move through a blocked wall',()=>{let s=base();s.walls[key(3,2)]='wall';const n=act(s,{type:'move',dir:'W'});assert.ok(n.audio.includes('wall-wall'));assert.ok(n.audio.includes('stay-put'));assert.ok(!n.audio.includes('move-ok'));assert.equal(n.audio[1],'land-W')});
 test('all audio event IDs reference generated MP3 files',async()=>{
- const fs=await import('node:fs');const m=JSON.parse(fs.readFileSync(new URL('./dist/audio/manifest.json',import.meta.url)));assert.ok(Object.keys(m).length===97);
+ const fs=await import('node:fs');const m=JSON.parse(fs.readFileSync(new URL('./dist/audio/manifest.json',import.meta.url)));assert.ok(Object.keys(m).filter(k=>!k.startsWith('role-')&&!k.startsWith('fx-')).length===97);
  const used=new Set();for(let i=0;i<30;i++){let s=newGame({seed:i,level:1+i%3,ids:['green','red','yellow','blue'],first:'green'});s.audio.forEach(x=>used.add(x));for(let j=0;j<100;j++){s=act(s,j%7===0?{type:'hint'}:{type:'move',dir:['N','S','E','W'][(i+j)%4]});s.audio?.forEach(x=>used.add(x))}}
  for(const k of used){assert.ok(m[k],k);assert.ok(fs.statSync(new URL('./dist/audio/'+m[k].file,import.meta.url)).size>500,k)}
  for(const k of Object.keys(m))assert.ok(fs.statSync(new URL('./dist/audio/'+m[k].file,import.meta.url)).size>500,k)
@@ -74,7 +74,7 @@ test('ghost movement is adjacent including diagonal on all levels; no occupied d
  for(let level=1;level<=3;level++){
  let diagonal=false;
  for(let seed=0;seed<64;seed++){
- const s=newGame({seed,level,ids:['green','red'],first:'red'});s.phase='chase';s.ghost=5;s.chaseTurns=[3,2,1][level-1];s.walls[key(2,3)]='wall';
+ const s=newGame({seed,level,ids:['green','red'],first:'red'});s.phase='chase';s.ghost=5;s.chaseTurns=[4,3,2][level-1];s.walls[key(2,3)]='wall';
  const n=act(s,{type:'move',dir:'W'});assert.equal(n.ghostMoves,1);assert.ok(neighbors(5,true).includes(n.ghost));assert.ok(!n.players.some(p=>p.pos===n.ghost));
  diagonal||=!neighbors(5).includes(n.ghost);
  assert.equal(n.audio.includes('hint-ghost-animal'),level!==3);assert.ok(n.audio.includes('ghost-moved'));
@@ -84,9 +84,9 @@ test('ghost movement is adjacent including diagonal on all levels; no occupied d
  }
 });
 test('medium automatic clues alternate; hard/manual clues reflect the current room even after a move',()=>{
- const s=base();s.level=2;s.phase='chase';s.ghost=5;s.chaseTurns=2;s.ghostMoves=1;s.walls[key(3,2)]='wall';
+ const s=base();s.level=2;s.phase='chase';s.ghost=5;s.chaseTurns=3;s.ghostMoves=1;s.walls[key(3,2)]='wall';
  let n=act(s,{type:'move',dir:'W'});assert.equal(n.ghostMoves,2);assert.ok(!n.audio.includes('hint-ghost-animal'));
- s.level=3;s.chaseTurns=1;n=act(s,{type:'hint'});assert.equal(n.ghostMoves,2);assert.ok(n.audio.includes(hintKey(n.ghost,false)));assert.equal(n.audio.filter(k=>k==='hint-ghost-animal').length,1)
+ s.level=3;s.chaseTurns=2;n=act(s,{type:'hint'});assert.equal(n.ghostMoves,2);assert.ok(n.audio.includes(hintKey(n.ghost,false)));assert.equal(n.audio.filter(k=>k==='hint-ghost-animal').length,1)
 });
 test('a newly encountered ghost cannot flee on the same action',()=>{
  const s=base();s.phase='chase';s.ghost=2;s.chaseTurns=3;s.walls[key(2,3)]='open';

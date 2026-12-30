@@ -2,6 +2,16 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.4.0
+- EN: Correct next-door clues and separate objective-specific clue history; variable seeded ghost roaming; adjustable family options for clue help, ghost speed and time pressure. Save compatibility preserved.
+- DE: Korrigierte Hinweise auf die nächste unentdeckte Zaubertür, getrennte Tipp-Historien je Ziel, variable reproduzierbare Hubi-Bewegung und Familien-Einstellungen für Tipps, Tempo und Zeitdruck. Alte Spielstände bleiben kompatibel.
+- EN: Undo a full action with all game state, complete previous-turn narration replay, optional local history and spoiler-aware diagnostic export.
+- DE: Vollständiges Rückgängigmachen der letzten Aktion, Wiederholung des ganzen letzten Zugs, optionaler lokaler Spielverlauf und Diagnoseexport mit Spoiler-Warnung.
+- EN: Distinct German animal role voice variants, original optional effects, English and Spanish localized interface and pre-generated offline voice packs.
+- DE: Unterscheidbare deutsche Tierstimmen, eigene optionale Geräusche sowie englische und spanische Oberfläche mit vorproduzierter Offline-Sprachausgabe.
+- EN: CI tests, issue templates and GitHub Pages deployment workflow; cache scope isolation.
+- DE: CI-Tests, Issue-Vorlagen und GitHub-Pages-Deployment-Workflow; auf die App beschränkter Offline-Cache.
+
 ## 0.3.4
 - EN: Four pre-generated German night announcements: sunset, stars, approaching midnight and a nonfatal midnight on easy. The night clock tracks completed chase turns rather than elapsed seconds; medium and hard still end at their 64/48-turn limits. Exact timing is an independent approximation. 31 logic tests.
 - DE: Vier vorproduzierte Nacht-Ansagen: Sonnenuntergang, Sterne, nahende Mitternacht und Mitternacht ohne Spielverlust auf Leicht. Die Nachtuhr zählt abgeschlossene Jagdzüge statt Echtzeit; Mittel und Schwer enden weiterhin nach 64/48 Zügen. Zeitabstände sind eigene Annäherungen. 31 Logiktests.

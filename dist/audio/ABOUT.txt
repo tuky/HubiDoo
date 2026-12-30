@@ -17,3 +17,7 @@ Regeneration: tools/generate-voices.py with Piper and the matching model.
 No original game recordings. All phrases were newly written.
 Version 0.3 adds animal and position labels, directions and movement narration.
 Use --missing to add new clips without overwriting existing MP3s; --only regenerates selected clips. Version 0.3.4 includes 97 clips.
+
+0.4.0: 97 deutsche Basisclips plus 131 Rollen- und Effektvarianten in 29 MP3-Sprites. Die Tierrollen sind Varianten desselben Piper-Modells (Tonhöhe, Formant, Tempo und EQ). Eigene kurze synthetische Geräusche, keine Musik oder Originalaufnahmen. Reproduktion: tools/generate-roles.py, tools/pack-roles.py. Die englischen und spanischen Pakete stehen in ../audio-locales; siehe ../../AUDIO_LOCALES.md.
+
+0.4.0: 97 German baseline clips plus 131 role and effect segments in 29 MP3 sprites. Animal characters are variations of the same Piper model (pitch, formant, speed and EQ). Original short synthesized effects, no music or original recordings. Generation: tools/generate-roles.py, tools/pack-roles.py. English and Spanish packs are in ../audio-locales; see ../../AUDIO_LOCALES.md.
