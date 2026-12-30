@@ -2,6 +2,10 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.4.1
+- EN: Twelve illustrated, dismissible cinematic overlays for major events, with a scene preview, Full/Gentle/Off settings and automatic reduced-motion support. Three languages and offline caching; no new dependencies or change to game state.
+- DE: Zwölf illustrierte, überspringbare Spukszenen für zentrale Ereignisse, mit Vorschau, Kino/Ruhig/Aus und automatischer Berücksichtigung reduzierter Bewegung. Drei Sprachen und Offline-Cache; keine neuen Abhängigkeiten oder Spielstandsänderungen.
+
 ## 0.4.0
 - EN: Correct next-door clues and separate objective-specific clue history; variable seeded ghost roaming; adjustable family options for clue help, ghost speed and time pressure. Save compatibility preserved.
 - DE: Korrigierte Hinweise auf die nächste unentdeckte Zaubertür, getrennte Tipp-Historien je Ziel, variable reproduzierbare Hubi-Bewegung und Familien-Einstellungen für Tipps, Tempo und Zeitdruck. Alte Spielstände bleiben kompatibel.

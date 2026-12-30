@@ -27,7 +27,7 @@ function harness(pathname='/HubiDoo/'){
 }
 test('offline install precaches all German role and localized sprite files under project scope',async()=>{
  const h=harness();await h.dispatch('install');
- assert.ok(h.added.has('./app.mjs'));assert.ok(h.added.has('./history.mjs'));assert.ok(h.added.has('./i18n.mjs'));assert.ok(h.added.has('./voice-roles.mjs'));
+ assert.ok(h.added.has('./app.mjs'));assert.ok(h.added.has('./history.mjs'));assert.ok(h.added.has('./i18n.mjs'));assert.ok(h.added.has('./voice-roles.mjs'));assert.ok(h.added.has('./cinematics.mjs'));assert.ok(h.added.has('./cinematics.css'));
  for(const [dir,lang] of [['audio',null],['audio-locales','en'],['audio-locales','es']]){
  const m=JSON.parse(await fs.readFile(new URL('./dist/'+dir+'/manifest.json',import.meta.url)));
  for(const entry of Object.values(lang?m[lang]:m))assert.ok(h.added.has('./'+dir+'/'+entry.file),entry.file);

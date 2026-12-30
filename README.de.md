@@ -14,6 +14,8 @@ Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine ex
 
 ## Funktionen
 
+- Zwölf eigene animierte SVG-Spukszenen für wichtige Spielmomente: Zaubertüren, Hubis Erwachen und Flucht, Nacht und Finale. Kino, Ruhemodus (Standbilder) oder Aus; alle Szenen in den Familien-Einstellungen ausprobieren. Per Tipp überspringbar und auch offline verfügbar.
+
 - Zufällig erzeugte, lösbare 4×4-Spukhäuser, angepasst an den vorhandenen Wandteilebestand.
 - 2–4 Figuren (mindestens ein Hase und eine Maus), freie Figuren- und Startspielerauswahl.
 - Große Kompass-, Richtungs- und Hilfetasten, Ansagen, Wiederholung und Überspringen; Eingabesperre während der Ansagen; Spielplan optional im Hintergrund.

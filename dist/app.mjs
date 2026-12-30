@@ -2,16 +2,20 @@ import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit} fr
 import {play,stop} from './audio.mjs';
 import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs';
 import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs';
+import {SCENES,sceneFor,createCinematics} from './cinematics.mjs';
 import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs';
 
 const store='spukkompass-v1',historyStore='hubidoo-history-v1';
 const screen=document.querySelector('#screen');
 const version=document.querySelector('footer').textContent.match(/v[\d.]+/)?.[0]??'dev';
 let state=null,history=null,selected=new Set(['green','red']),level=1,first='green',options=normalizeOptions({}),
- seedInput='',sound=true,effects=true,lang='de',audioMode='ready',egg=0,mapOpen=false,fixOpen=false,familyOpen=false,historyOpen=false,busy=false,playing=false,gate=0;
+ seedInput='',sound=true,effects=true,motion='full',previewScene='awake',lang='de',audioMode='ready',egg=0,mapOpen=false,fixOpen=false,familyOpen=false,historyOpen=false,busy=false,playing=false,gate=0;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=(s,vars={})=>translate(s,lang).replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m);
 const T=(s,vars)=>esc(tr(s,vars));
+const cinema=createCinematics(document.querySelector('#cinematics'),{translate:tr});
+function showEvent(keys){const id=sceneFor(keys);if(id)cinema.show(id,motion);else cinema.clear()}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')cinema.clear()});
 const name=p=>playerName(p,lang);
 const position=p=>posLabel(p,lang);
 const land=d=>landLabel(d,lang);
@@ -31,13 +35,14 @@ function lockControls(){
  const skip=screen.querySelector('#skip');if(skip)skip.disabled=!playing;
  const hint=screen.querySelector('.action-hint');if(hint)hint.textContent=tr(busy?'Kurz warten …':guarding()?'Kurzer Druck: Bewachen · lang halten: Ansage wiederholen':'Kurzer Druck: Tipp · lang halten: Ansage wiederholen');
 }
-function cancelSpeech(){playing=false;stop();lockControls()}
-function clearGate(){gate++;busy=false;playing=false;stop();lockControls()}
+function cancelSpeech(){cinema.clear();playing=false;stop();lockControls()}
+function clearGate(){cinema.clear();gate++;busy=false;playing=false;stop();lockControls()}
 try{
  const saved=JSON.parse(localStorage.getItem(store)||'null');
  if(saved?.v===1&&saved.players?.length>=2&&saved.walls)state=saved;
  sound=localStorage.getItem('spuk-sound')!=='off';
  effects=localStorage.getItem('hubidoo-effects')!=='off';
+ const mp=localStorage.getItem('hubidoo-motion');if(['full','reduced','off'].includes(mp))motion=mp;
  const pref=localStorage.getItem('hubidoo-lang');if(LANGUAGES.some(x=>x.id===pref))lang=pref;
  if(state)history=restoreHistory(localStorage.getItem(historyStore),state);
 }catch{if(state)history=freshHistory(state)}
@@ -83,7 +88,7 @@ function header(){
  document.querySelector('footer').textContent=tr('Unabhängiger Spielbegleiter · eigene Mechanik & Ansagen')+' · '+version;
  voiceButton()
 }
-document.querySelector('#language').onchange=e=>{if(busy)return;lang=LANGUAGES.some(x=>x.id===e.target.value)?e.target.value:'de';audioMode='ready';preference('hubidoo-lang',lang);render()};
+document.querySelector('#language').onchange=e=>{if(busy)return;cinema.clear();lang=LANGUAGES.some(x=>x.id===e.target.value)?e.target.value:'de';audioMode='ready';preference('hubidoo-lang',lang);render()};
 document.querySelector('#voice').onclick=()=>{
  sound=!sound;preference('spuk-sound',sound?'on':'off');voiceButton();
  if(sound&&state&&!busy)speak(state.notice,state.audio);else if(!sound)cancelSpeech()
@@ -102,7 +107,19 @@ function configSelect(field,label,values){
 function effectSetting(){
  return `<label class="effect-check"><input id="effects" type="checkbox" ${effects?'checked':''}> ${T('Geräusche und Tierbegrüßungen')}</label>`
 }
-function bindEffects(){const e=document.querySelector('#effects');if(e)e.onchange=()=>{effects=e.checked;preference('hubidoo-effects',effects?'on':'off')}}
+function motionSetting(){
+ const choices=[['full','Kino'],['reduced','Ruhig'],['off','Aus']];
+ return `<label class="setting-row"><span>${T('Spuk-Animationen')}</span><select id="motion">${choices.map(([v,l])=>`<option value="${v}" ${motion===v?'selected':''}>${T(l)}</option>`).join('')}</select></label>
+ <div class="setting-row"><label for="scene-preview">${T('Vorschau')}</label><select id="scene-preview">${Object.entries(SCENES).map(([v,d])=>`<option value="${v}" ${previewScene===v?'selected':''}>${T(d.title)}${v==='lost'?' · '+T('Spielende'):''}</option>`).join('')}</select></div>
+ <button id="preview-cinema" class="quiet" ${motion==='off'?'disabled':''}>${T('Animation ausprobieren')}</button>`
+}
+function bindEffects(){
+ const e=document.querySelector('#effects');if(e)e.onchange=()=>{effects=e.checked;preference('hubidoo-effects',effects?'on':'off')};
+ const m=document.querySelector('#motion'),p=document.querySelector('#scene-preview'),b=document.querySelector('#preview-cinema');
+ if(m)m.onchange=()=>{motion=m.value;preference('hubidoo-motion',motion);if(b)b.disabled=motion==='off';if(motion==='off')cinema.clear()};
+ if(p)p.onchange=()=>previewScene=p.value;
+ if(b)b.onclick=()=>{if(!busy)cinema.show(previewScene,motion)};
+}
 function levelNote(){
  const limit=chaseLimit({level,options});const n=Number.isFinite(limit)?limit:null;
  if(level===1)return tr('Eine Tür · kein Zeitlimit');
@@ -122,7 +139,7 @@ function setup(){
  ${configSelect('hintHelp','Tipps',[['default','Standard'],['more','Mehr Hilfe'],['less','Weniger Hilfe']])}
  ${configSelect('ghostSpeed','Hubis Tempo',[['default','Standard'],['slow','Langsamer'],['fast','Schneller']])}
  ${configSelect('timeMode','Zeitdruck',[['default','Standard'],['relaxed','Entspannt'],['none','Ohne Zeitlimit']])}
- ${effectSetting()}<label for="seed-input" class="seed-label">${T('Karten-ID (optional)')}</label><input id="seed-input" class="seed-input" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="a1b2c3d4" aria-describedby="seed-note" value="${esc(seedInput)}"><p id="seed-note" class="note">${T('Leer lassen für eine zufällige Karte. Acht Hex-Zeichen aus einem Fehlerbericht starten dieselbe Karte.')}</p></details>
+ ${effectSetting()}${motionSetting()}<label for="seed-input" class="seed-label">${T('Karten-ID (optional)')}</label><input id="seed-input" class="seed-input" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="a1b2c3d4" aria-describedby="seed-note" value="${esc(seedInput)}"><p id="seed-note" class="note">${T('Leer lassen für eine zufällige Karte. Acht Hex-Zeichen aus einem Fehlerbericht starten dieselbe Karte.')}</p></details>
  <button id="start" class="primary">${T('Spukhaus öffnen')}</button><div id="toast" role="status"></div>
  <details class="details"><summary>${T('So passt es zum Brett')}</summary>${T('Brettprofil: Neuauflage 24999, geprüft anhand der Aufbauabbildung der offiziellen Anleitung. Grün oben links, Rot oben rechts. Meer oben, Wald rechts, Berge unten und Dorf links. Der Kompass nutzt Tierbilder und Startfelder. Die Spielregeln und Ansagen sind eine eigenständige Variante, keine exakte Firmware-Kopie. Die App verwendet keine Originalaufnahmen.')}</details></section>`;
  screen.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected.has(b.dataset.id)?selected.delete(b.dataset.id):selected.add(b.dataset.id);if(!selected.has(first))first=[...selected][0]??'';setup()});
@@ -135,7 +152,7 @@ function setup(){
  document.querySelector('#start').onclick=()=>{
   try{
    if(seedInput&&!/^[0-9a-f]{8}$/i.test(seedInput)){familyOpen=true;document.querySelector('#family-settings').open=true;document.querySelector('#seed-input').focus();toast(tr('Karten-ID muss aus genau acht Hex-Zeichen bestehen.'));return}
-   const seed=seedInput?parseInt(seedInput,16):crypto.getRandomValues(new Uint32Array(1))[0];state=newGame({seed,level,ids:[...selected],first,options});history=freshHistory(state);save();render();speak(state.notice,state.audio)
+   const seed=seedInput?parseInt(seedInput,16):crypto.getRandomValues(new Uint32Array(1))[0];state=newGame({seed,level,ids:[...selected],first,options});history=freshHistory(state);save();render();showEvent(state.audio);speak(state.notice,state.audio)
   }catch(e){toast(tr(e.message));speak(e.message)}
  }
 }
@@ -187,13 +204,13 @@ function render(){
  <select id="fix-id">${state.players.map(q=>`<option value="${q.id}">${esc(name(q))}</option>`).join('')}</select> <select id="fix-pos">${Array.from({length:16},(_,i)=>`<option value="${i}">${esc(position(i))}</option>`).join('')}</select><button id="fix">${T('Übernehmen')}</button></details>
  <p class="note">${T('Karten-ID: {seed}',{seed:state.seed.toString(16).padStart(8,'0')})}</p></section>
  <details id="history-panel" class="card parent-panel" ${historyOpen?'open':''}><summary>${T('Für Eltern: Spielverlauf')}</summary><div>${timeline()}
- ${effectSetting()}<p class="note">${T('Karten-ID: {seed}',{seed:state.seed.toString(16).padStart(8,'0')})}</p><p class="note">${T('Enthält geheime Wände und Hubis Position – nur für Erwachsene.')}</p><button id="export" class="quiet">${T('Fehlerbericht speichern')}</button></div></details>`;
+ ${effectSetting()}${motionSetting()}<p class="note">${T('Karten-ID: {seed}',{seed:state.seed.toString(16).padStart(8,'0')})}</p><p class="note">${T('Enthält geheime Wände und Hubis Position – nur für Erwachsene.')}</p><button id="export" class="quiet">${T('Fehlerbericht speichern')}</button></div></details>`;
 
  const apply=a=>{
   if(busy||done)return;
   const before=state,role=speakerFor(before),turn=before.turn;
   const after=act(before,a),f=frame(after.notice,after.audio,role);
-  history=recordAction(history,before,after,a,f);state=after;busy=true;save();render();
+  history=recordAction(history,before,after,a,f);state=after;busy=true;save();render();showEvent(f.keys);
   speakFrames([f],false,state.turn===turn?350:650)
  };
  screen.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>apply({type:'move',dir:b.dataset.dir}));

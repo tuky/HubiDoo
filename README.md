@@ -9,7 +9,7 @@
 **[▶ Play HubiDoo now](https://tuky.github.io/HubiDoo/)** — free, no account or installation required.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.1-informational.svg)](CHANGELOG.md)
 [![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
 
 HubiDoo is an unofficial, free and open-source **talking magic compass replacement** for Ravensburger's physical cooperative board game **Schnappt Hubi! (Catch Hubi!)**. It turns a phone, tablet or computer into a digital game master that generates new haunted-house layouts, tracks players and guides the game with spoken clues.
@@ -19,6 +19,8 @@ HubiDoo is an unofficial, free and open-source **talking magic compass replaceme
 The project is an independent fan-made alternative, not an official Ravensburger app or an exact firmware emulator. You need your own physical board game and pieces. The app interface and pre-generated voice packs are available in **German, English and Spanish**. The project documentation is available in English and German.
 
 ## Features
+
+- Twelve original animated SVG cutscenes for the major game moments, including magic doors, Hubi’s awakening and escape, nightfall and the finale. Choose Cinema, Gentle (still images), or Off. Preview each scene in Family settings; overlays can be dismissed with a tap and work offline.
 
 - Fresh, solvable 4×4 haunted-house layouts generated for each game, respecting the available wall pieces.
 - 2–4 players (at least one mouse and one hare), selectable characters and starting player.

@@ -1,8 +1,8 @@
 // Scope cache names so HubiDoo never deletes caches of unrelated GitHub Pages apps.
 const scope=new URL(self.registration.scope).pathname;
 const PREFIX='hubidoo:'+scope+':';
-const CACHE=PREFIX+'v0.4.0';
-const ASSETS=['./','./index.html','./style.css','./app.mjs','./engine.mjs','./board.mjs','./audio.mjs','./history.mjs','./i18n.mjs','./voice-roles.mjs','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./audio/manifest.json','./audio-locales/manifest.json'];
+const CACHE=PREFIX+'v0.4.1';
+const ASSETS=['./','./index.html','./style.css','./cinematics.css','./cinematics.mjs','./app.mjs','./engine.mjs','./board.mjs','./audio.mjs','./history.mjs','./i18n.mjs','./voice-roles.mjs','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./audio/manifest.json','./audio-locales/manifest.json'];
 const audioFiles=(manifest,dir)=>[...new Set(Object.values(manifest).filter(x=>x?.file).map(x=>'./'+dir+'/'+x.file))];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
