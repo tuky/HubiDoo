@@ -6,6 +6,8 @@
 
 **[English](README.md) · [Deutsch](README.de.md)**
 
+**[▶ HubiDoo jetzt spielen](https://tuky.github.io/HubiDoo/)** – kostenlos, ohne Konto oder Installation.
+
 HubiDoo ist ein kostenloser, quelloffener und inoffizieller **Ersatz für den sprechenden Zauberkompass** des kooperativen Ravensburger-Brettspiels **Schnappt Hubi! (Catch Hubi!)**. Handy, Tablet oder Computer werden zum digitalen Spielleiter, der neue Spukhäuser erzeugt, die Positionen aller Figuren verwaltet und euch mit gesprochenen Hinweisen durchs Spiel führt.
 
 Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine exakte Firmware-Emulation. Ihr benötigt das physische Brettspiel mit seinen Figuren und Wandteilen. Oberfläche und vorproduzierte Sprachpakete gibt es auf **Deutsch, Englisch und Spanisch**. Die Dokumentation ist deutsch und englisch verfügbar.

@@ -6,6 +6,8 @@
 
 **[English](README.md) · [Deutsch](README.de.md)**
 
+**[▶ Play HubiDoo now](https://tuky.github.io/HubiDoo/)** — free, no account or installation required.
+
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.4.0-informational.svg)](CHANGELOG.md)
 [![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
