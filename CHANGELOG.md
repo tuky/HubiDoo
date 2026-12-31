@@ -2,6 +2,11 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.4.4
+
+- EN: Opening a magic door grants the opening figure an additional move, including a door discovered and opened in the same action. Already open doors still follow the ordinary known-passage rule. 64 tests.
+- DE: Beim Öffnen einer Zaubertür darf die öffnende Figur noch einmal ziehen, auch bei erstmaliger Entdeckung. Bereits geöffnete Türen folgen weiterhin der regulären Regel für bekannte Durchgänge. 64 Tests.
+
 ## 0.4.3
 - EN: Versioned worker URL; reuse existing offline audio only when SHA-256 matches the new release, avoiding a full download on most upgrades. Recovery waits up to two minutes.
 - DE: Versionierte Worker-URL; vorhandene Offline-Audio-Dateien nur bei passender SHA-256-Prüfsumme übernehmen, damit Updates deutlich weniger herunterladen. Update-Hilfe wartet bis zu zwei Minuten.

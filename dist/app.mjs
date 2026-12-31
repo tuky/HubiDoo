@@ -1,8 +1,8 @@
 import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit} from './engine.mjs';
 import {play,stop} from './audio.mjs';
 import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs';
-import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.4.3';
-import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.4.3';
+import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.4.4';
+import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.4.4';
 import {SCENES,sceneFor,createCinematics} from './cinematics.mjs';
 import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs';
 

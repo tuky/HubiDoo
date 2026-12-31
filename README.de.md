@@ -20,7 +20,7 @@ Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine ex
 - 2–4 Figuren (mindestens ein Hase und eine Maus), freie Figuren- und Startspielerauswahl.
 - Große Kompass-, Richtungs- und Hilfetasten, Ansagen, Wiederholung und Überspringen; Eingabesperre während der Ansagen; Spielplan optional im Hintergrund.
 - Tierbilder und farbige Startecken statt künstlicher A1-Koordinaten.
-- Drei Schwierigkeitsstufen, Zaubertüren, Geisterjagd und höchstens ein Zusatzschritt pro Zug durch bereits bekannte passierbare Wände.
+- Drei Schwierigkeitsstufen, Zaubertüren, Geisterjagd und höchstens ein regulärer Zusatzschritt pro Zug durch bereits bekannte passierbare Wände. Beim Öffnen einer Zaubertür darf die öffnende Figur immer noch einmal ziehen, auch wenn sie die Tür gerade erst entdeckt.
 - Vorproduzierte Sprachpakete auf Deutsch, Englisch und Spanisch, unterscheidbare deutsche Tierstimmen und eigene optionale Geräusche; Gerätestimme nur als Fallback.
 - Progressive Web-App (PWA) für Android-, iOS- und Desktop-Browser, offline nach erstmaligem Caching, lokale Spielstandsicherung.
 - Selbst hostbar, ohne Konto, Backend oder Laufzeitabhängigkeiten.

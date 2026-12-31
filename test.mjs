@@ -18,6 +18,24 @@ test('door requires both sides then starts ghost phase',()=>{
  let s=base();const k=Object.keys(s.walls).find(k=>s.walls[k]==='door');const [a,b]=k.split('-').map(Number);const dirs={1:'E','-1':'W',4:'S','-4':'N'};s=correction(s,'red',a);
  let n=act(s,{type:'move',dir:dirs[b-a]});assert.equal(n.phase,'search');assert.deepEqual(n.opened,[]);n=correction(n,'green',b);n=act(n,{type:'move',dir:dirs[a-b]});assert.equal(n.phase,'chase');assert.equal(n.opened.length,1);assert.ok(!n.players.some(p=>p.pos===n.ghost));
 });
+test('opening a magic door grants a continuation whether newly discovered or already known',()=>{
+ const dirs={1:'E','-1':'W',4:'S','-4':'N'};
+ for(const level of [1,2,3])for(const known of [false,true])for(const used of [false,true]){
+ const s=newGame({seed:8,level,ids:['green','red'],first:'red'});
+ const k=Object.keys(s.walls).find(k=>s.walls[k]==='door'),[a,b]=k.split('-').map(Number);
+ s.players[1].pos=a;s.players[0].pos=b;if(known)s.known.push(k);s.extraMoveUsed=used;
+ const n=act(s,{type:'move',dir:dirs[b-a]});
+ assert.equal(n.players[1].pos,b);assert.ok(n.opened.includes(k));assert.ok(n.known.includes(k));
+ assert.equal(n.turn,s.turn);assert.equal(n.turns,s.turns);assert.equal(n.chaseTurns,0);
+ assert.equal(n.extraMoveUsed,true);assert.ok(n.audio.includes('door-open'));assert.equal(n.audio.at(-1),'continue');
+ assert.equal(n.phase,level===1?'chase':'search');
+ if(level===1){assert.ok(n.audio.includes('ghost-awake'));assert.ok(n.audio.includes('hint-ghost-animal'))}
+ // Returning through the newly opened door is an ordinary known passage, not a second opening bonus.
+ const after=act(JSON.parse(JSON.stringify(n)),{type:'move',dir:dirs[a-b]});
+ assert.equal(after.turn,0);assert.equal(after.turns,s.turns+1);assert.equal(after.extraMoveUsed,false);
+ assert.ok(!after.audio.includes('continue'));assert.ok(!after.audio.includes('door-open'));
+ }
+});
 test('chase catch requires two figures, game ends',()=>{
  const s=base();s.phase='chase';s.ghost=2;s.players[0].pos=2;s.walls[key(2,3)]='open';const n=act(s,{type:'move',dir:'W'});assert.equal(n.phase,'win');assert.equal(n.players.filter(p=>p.pos===2).length,2);assert.deepEqual(act(n,{type:'hint'}),n)
 });
@@ -28,7 +46,7 @@ test('known passable wall grants another move without ending the turn',()=>{
  n.walls[key(2,1)]='open';n=act(n,{type:'move',dir:'W'});assert.equal(n.turn,0);assert.equal(n.turns,1);
 });
 test('known blocked wall still ends turn',()=>{let s=base();s.walls[key(3,2)]='hare';s.known.push(key(3,2));const n=act(s,{type:'move',dir:'W'});assert.equal(n.turn,0);assert.equal(n.players[1].pos,3)});
-test('opened door gives extra movement, closed door does not',()=>{let s=base();const k=key(3,2);s.walls[k]='door';s.known.push(k);const blocked=act(s,{type:'move',dir:'W'});assert.equal(blocked.turn,0);s.opened.push(k);const n=act(s,{type:'move',dir:'W'});assert.equal(n.turn,s.turn);assert.equal(n.players[1].pos,2)});
+test('opened door gives extra movement, closed door without partner does not',()=>{let s=base();const k=key(3,2);s.walls[k]='door';s.known.push(k);const blocked=act(s,{type:'move',dir:'W'});assert.equal(blocked.turn,0);s.opened.push(k);const n=act(s,{type:'move',dir:'W'});assert.equal(n.turn,s.turn);assert.equal(n.players[1].pos,2)});
 test('known movement ends when Hubi is discovered, and a second figure wins immediately',()=>{let s=base();s.phase='chase';s.ghost=2;s.chaseTurns=4;s.walls[key(3,2)]='open';s.known.push(key(3,2));let n=act(s,{type:'move',dir:'W'});assert.equal(n.chaseTurns,5);assert.equal(n.turn,0);assert.equal(n.seenGhost,true);assert.ok(n.audio.includes('ghost-found'));assert.ok(!n.audio.includes('continue'));assert.ok(!n.audio.includes('ghost-moved'));s.players[0].pos=2;n=act(s,{type:'move',dir:'W'});assert.equal(n.phase,'win');assert.ok(n.audio.includes('win'))});
 test('audio does not tell player to move through a blocked wall',()=>{let s=base();s.walls[key(3,2)]='wall';const n=act(s,{type:'move',dir:'W'});assert.ok(n.audio.includes('wall-wall'));assert.ok(n.audio.includes('stay-put'));assert.ok(!n.audio.includes('move-ok'));assert.equal(n.audio[1],'land-W')});
 test('all audio event IDs reference generated MP3 files',async()=>{

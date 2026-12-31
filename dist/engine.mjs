@@ -107,6 +107,9 @@ export function act(prev,action){
  clips.push(f(p),'land-'+d,fresh?'insert':'already','wall-'+type);
  if(type==='door'&&!s.opened.includes(k)){
    if(s.players.some(q=>q.id!==p.id&&q.pos===dest)){s.opened.push(k);p.pos=dest;msg+='Ihr öffnet die Tür gemeinsam! Du kannst durchgehen. ';clips.push('door-open','move-ok');
+     // Opening a magic door always grants a continuation, even on first discovery.
+     // Unlike an ordinary known passage, this is a special event bonus.
+     repeat=true;
      if(s.opened.length===s.level){s.phase='chase';s.askedGhost=[];s.lastGhostMoveTurn=0;s.ghost=choose(Array.from({length:16},(_,i)=>i).filter(i=>!s.players.some(q=>q.pos===i)));msg+='Das Gespenst ist erwacht! ';clips.push('ghost-awake');ghostHint()}
    }else{blocked=true;msg+='Eine zweite Figur muss auf die andere Seite. Du bleibst stehen. ';clips.push('need-partner','stay-put')}
  }else if(type==='open'||type===p.kind||type==='door'){
