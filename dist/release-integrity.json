@@ -1,19 +1,19 @@
 {
-  "release": "v0.5.1",
+  "release": "v0.5.2",
   "files": {
-    "app.mjs": "7d76a4ef957570e1f988c799b0453e0f20fb8fcfd09a9fb70bfc155fcd454203",
+    "app.mjs": "7cc33b0e4d4ebe02e51e0223dbb837481f5cc9c2052cd3de03f94b02fbef20bb",
     "audio/manifest.json": "9c70a2639aae8dbf6be87249aca360baa2d66c5321bd34df406e2864c854a954",
     "audio-locales/manifest.json": "569e2fbdfcd03257fd845f0f0a4e925ab51e722888f2f4262701523e430987af",
-    "audio.mjs": "de93b28ea0e898aaae179bef0c1c25bf7f560eaaaed690da1131e50237d14546",
+    "audio.mjs": "6fc715232d437a28df3b1243817b315b24055755a4edffaacb0efbd298db9519",
     "board.mjs": "8c8edfda77f0bc0eea4a8cdc4c62b98c2615809dc58076031faa8113a34e5bbb",
     "cinematics.css": "e1dd71792df24b53b0d9c3b31b8f87fbcfc3da7455fa317bed2cf9041eb73215",
     "cinematics.mjs": "7b4ce05663f7490b1c63d8e3685ebd1d69f9161239332c7ab17ed5f0afa5aa6a",
-    "engine.mjs": "89e5f5f61ebc6695a01fb31a46650a42e4d11eac3406bab067687df0c62bb91f",
+    "engine.mjs": "8bd0081570b353c43be2af871674f39e26fb8deb87fb84e1aa8607812a004754",
     "history.mjs": "b96e7b371d30aafb6d2202ab19f83d40a305536f174c963eb487c25f96205d9a",
-    "i18n.mjs": "19c3b9b393d5c7c0651bf5cfdb4359b2a52d4a025ea47d0353dfb161941815f1",
+    "i18n.mjs": "6d6cf7ee23a09c0fe5d6141fd5738a7fe9f027dbd12883b5a97f6e9edab1407e",
     "media-integrity.json": "7829ed1a019b1557af24a73c650aa59174702ba67da32314eb03bccbb0589288",
-    "style.css": "36231f93d0d44f81fe0e7dd4fe3510038753321be253121cdb41366856894218",
-    "updates.mjs": "eec7d27b705136d110fc40ea5c25567a5dbec10634e30a0e5eab6e2d88f4c8c0",
+    "style.css": "fc14a7ee6534b898c3da012a3fd2734bbd77b2b07365c8e971e25ae8c1138542",
+    "updates.mjs": "50408994e3f6e30e6b0128766c45f5f906238dda8283652d4be197cd95576c80",
     "voice-roles.mjs": "f9e94ff51899140589c13d7872ffef6dee1a45a900a763b7742fdc20f03e0b99"
   }
 }

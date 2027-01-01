@@ -1,4 +1,4 @@
-import {BOARD_EDITION,BOARD,LAND,location,locationKey,hintAnimal,hintKey,useColor} from './board.mjs?hubidoo-release=v0.5.1';
+import {BOARD_EDITION,BOARD,LAND,location,locationKey,hintAnimal,hintKey,useColor} from './board.mjs?hubidoo-release=v0.5.2';
 export const FIGURES = [
  {id:'green',name:'Grüner Hase',kind:'hare',pos:0,icon:'🐰',color:'#67c995'},
  {id:'red',name:'Rote Maus',kind:'mouse',pos:3,icon:'🐭',color:'#ff827f'},
@@ -53,7 +53,7 @@ function step(pos,d){
  const x=pos%4+({E:1,W:-1}[d]||0),y=Math.floor(pos/4)+({N:-1,S:1}[d]||0);
  return x>=0&&x<4&&y>=0&&y<4?x+4*y:null;
 }
-function powerDestination(s,d){
+export function powerDestination(s,d){
  const p=s.players[s.turn],a=step(p.pos,d);
  if(a===null)return null;
  const edge=key(p.pos,a),type=s.walls[edge];
@@ -74,7 +74,10 @@ export function powerDirections(s){
 function wanderWalls(s){
  const cadence={occasional:9,regular:6,chaos:3}[s.options.wanderingWalls];
  if(!cadence||s.turns%cadence!==0)return null;
- const edges=EDGES.filter(k=>s.known.includes(k)&&s.walls[k]!=='door');
+ // Do not change any edge attempted or crossed during the still-unconfirmed
+ // physical turn (including bonus steps and powers). A newly inserted piece
+ // must never be immediately replaced by the swap announcement.
+ const edges=EDGES.filter(k=>s.known.includes(k)&&s.walls[k]!=='door'&&!s.turnTouched.includes(k));
  const pairs=[];
  for(let i=0;i<edges.length;i++)for(let j=i+1;j<edges.length;j++){
   const a=edges[i],b=edges[j];
@@ -122,7 +125,7 @@ export function newGame({seed,level,ids,first,options}){
  const players=FIGURES.filter(p=>ids.includes(p.id)).map(p=>({...p}));
  if(players.length<2||new Set(players.map(p=>p.kind)).size<2||!players.some(p=>p.id===first))throw Error('Wählt mindestens eine Maus und einen Hasen.');
  const walls=generate(seed,level),p=players.find(p=>p.id===first);
- return {v:1,boardEdition:BOARD_EDITION,seed,level,players,turn:players.findIndex(p=>p.id===first),walls,known:[],opened:[],asked:[],askedDoor:[],doorHintTarget:null,askedGhost:[],lastGhostMoveTurn:0,options:normalizeOptions(options),phase:'search',ghost:null,seenGhost:false,ghostMoves:0,pinned:0,turns:0,chaseTurns:0,extraMoveUsed:false,wallSwap:null,ghostStage:1,firstHuntTurns:0,powerUsed:[],notice:'Auf ins Spukhaus! Findet die Zaubertür'+(level>1?'en':'')+'. '+p.name+' beginnt.',audio:['begin',level===1?'door-search':'door-search-plural',f(p),'starts']};
+ return {v:1,boardEdition:BOARD_EDITION,seed,level,players,turn:players.findIndex(p=>p.id===first),walls,known:[],opened:[],asked:[],askedDoor:[],doorHintTarget:null,askedGhost:[],lastGhostMoveTurn:0,options:normalizeOptions(options),phase:'search',ghost:null,seenGhost:false,ghostMoves:0,pinned:0,turns:0,chaseTurns:0,extraMoveUsed:false,wallSwap:null,ghostStage:1,firstHuntTurns:0,powerUsed:[],turnTouched:[],notice:'Auf ins Spukhaus! Findet die Zaubertür'+(level>1?'en':'')+'. '+p.name+' beginnt.',audio:['begin',level===1?'door-search':'door-search-plural',f(p),'starts']};
 }
 export function act(prev,action){
  if(action.type==='power'&&!powerDirections(prev).includes(action.dir))return structuredClone(prev);
@@ -131,7 +134,7 @@ export function act(prev,action){
  if(['win','lost'].includes(s.phase))return s;
  s.extraMoveUsed??=s.audio?.includes('move-ok')&&s.audio.at(-1)==='continue';
  s.options=normalizeOptions(s.options);
- s.ghostStage??=1;s.firstHuntTurns??=0;s.powerUsed??=[];s.wallSwap??=null;
+ s.ghostStage??=1;s.firstHuntTurns??=0;s.powerUsed??=[];s.wallSwap??=null;s.turnTouched??=[];
  s.asked??=[];
  // Legacy saved games tracked every clue in one list. Preserve the active
  // objective's consumption conservatively; the next objective resets it.
@@ -139,18 +142,18 @@ export function act(prev,action){
  s.askedGhost??=s.phase==='chase'?[...s.asked]:[];
  if(s.doorHintTarget===undefined)s.doorHintTarget=doorTarget(s);
  s.lastGhostMoveTurn??=s.phase==='chase'&&s.ghostMoves>0?s.chaseTurns:0;
- const p=s.players[s.turn];let msg='';const clips=[];const startPhase=s.phase;let repeat=false,manualGhostHint=false,blocked=false,newlyFound=false,twinStarted=false;
+ const p=s.players[s.turn],from=p.pos;let msg='';const clips=[];const startPhase=s.phase;let repeat=false,manualGhostHint=false,blocked=false,newlyFound=false,twinStarted=false;
  // A clue describes the current room, never its unique coordinate.
  const ghostHint=()=>{const colored=clueColored(s),twin=s.ghostStage===2;msg+='Ganz leise! '+(twin?'Hubis Zwilling':'Hubi')+' wurde gerade bei '+hintAnimal(s.ghost,colored)+' gesehen. ';clips.push(twin?'extension-twin-hint':'hint-ghost-animal',hintKey(s.ghost,colored))};
  const choose=a=>a[Math.floor(rng((s.seed^Math.imul(s.turns+1,0x9E3779B9)^s.ghostMoves)>>>0)()*a.length)];
  if(action.type==='power'){
- const dest=powerDestination(s,action.dir);s.powerUsed.push(p.id);p.pos=dest;
+ const dest=powerDestination(s,action.dir),via=step(p.pos,action.dir);s.turnTouched.push(key(p.pos,via));if(via!==dest)s.turnTouched.push(key(via,dest));s.powerUsed.push(p.id);p.pos=dest;
  msg=p.name+' setzt die Zauberkraft ein und landet '+location(dest)+'. ';clips.push(f(p),'land-'+action.dir,p.kind==='mouse'?'extension-mouse-power':'extension-hare-power',locationKey(dest));
  }else if(action.type==='move'){
  const d=action.dir, x=p.pos%4,y=Math.floor(p.pos/4),dx={N:0,S:0,W:-1,E:1}[d],dy={N:-1,S:1,W:0,E:0}[d];
  if(dx===undefined||x+dx<0||x+dx>3||y+dy<0||y+dy>3){s.notice='Hier ist die Außenwand. '+p.name+' darf noch einmal.';s.audio=['outer-wall',f(p),'continue'];return s}
  const dest=(x+dx)+4*(y+dy), k=key(p.pos,dest),type=s.walls[k],fresh=!s.known.includes(k);
- if(fresh)s.known.push(k);msg=p.name+', Richtung '+LAND[d].name+': '+(fresh?'Steckt ein Teil ein: ':'Hier ist bereits: ')+TYPES[type]+'. ';
+ s.turnTouched.push(k);if(fresh)s.known.push(k);msg=p.name+', Richtung '+LAND[d].name+': '+(fresh?'Steckt ein Teil ein: ':'Hier ist bereits: ')+TYPES[type]+'. ';
  clips.push(f(p),'land-'+d,fresh?'insert':'already','wall-'+type);
  if(type==='door'&&!s.opened.includes(k)){
    if(s.players.some(q=>q.id!==p.id&&q.pos===dest)){s.opened.push(k);p.pos=dest;msg+='Ihr öffnet die Tür gemeinsam! Du kannst durchgehen. ';clips.push('door-open','move-ok');
@@ -217,9 +220,14 @@ if(!twinStarted){
  }
  }
  if(manualGhostHint)ghostHint();
+ // In extension games confirm actual physical destination after every normal
+ // step; the turn announcement alone is insufficient to track the board.
+ if(action.type==='move'&&p.pos!==from&&(s.options.wanderingWalls!=='off'||s.options.enchantedFigures||s.options.twinGhost)){
+  msg+=p.name+' steht jetzt '+location(p.pos)+'. ';clips.push(locationKey(p.pos));
+ }
  if(repeat){s.extraMoveUsed=true;s.notice=msg+p.name+' darf noch einmal weiterziehen.';s.audio=[...clips,'continue'];return s}
  s.extraMoveUsed=false;s.turns++;
- const swap=wanderWalls(s);
+ const swap=(!twinStarted&&!newlyFound&&startPhase===s.phase)?wanderWalls(s):null;s.turnTouched=[];
  if(swap){
   const [a,b]=swap.edges[0].split('-').map(Number),[c,d]=swap.edges[1].split('-').map(Number);
   const part=p=>location(p).replace(/^am /,'dem ').replace(/^bei /,'');

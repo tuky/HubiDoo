@@ -1,5 +1,5 @@
 // Independent, hand-translated app and narration vocabularies. No original-game text or recordings.
-import {BOARD,LAND,positionLabel,location,coordinates} from './board.mjs?hubidoo-release=v0.5.1';
+import {BOARD,LAND,positionLabel,location,coordinates} from './board.mjs?hubidoo-release=v0.5.2';
 export const LANGUAGES=Object.freeze([{id:'de',label:'Deutsch',locale:'de-DE'},{id:'en',label:'English',locale:'en-US'},{id:'es',label:'Español',locale:'es-ES'}].map(Object.freeze));
 export const languageLocale=lang=>LANGUAGES.find(l=>l.id===lang)?.locale||'de-DE';
 const rows=[
@@ -112,6 +112,15 @@ const rows=[
  ['Zauberkraft abbrechen','Cancel magic power','Cancelar poder mágico'],
  ['Zauberkraft Richtung {land}','Magic power towards {land}','Poder mágico hacia {land}'],
  ['Wände tauschen!','Swap the walls!','¡Intercambiad las paredes!'],
+ ['Nur die zwei markierten Wandteile tauschen. Alle Figuren bleiben auf ihren Feldern.','Swap only the two marked wall pieces. All figures stay on their squares.','Intercambiad solo las dos piezas marcadas. Todas las figuras se quedan en sus casillas.'],
+ ['Grünes Startfeld oben links','Green start square at top left','Casilla inicial verde arriba a la izquierda'],
+ ['Prüft die beiden Wandteile und die Positionen aller Figuren auf eurem Brett.','Check both wall pieces and every figure’s position on your board.','Comprobad las dos paredes y las posiciones de todas las figuras en vuestro tablero.'],
+ ['Erst das Brett abgleichen, dann geht es weiter.','Check the board first, then continue.','Comprobad el tablero antes de continuar.'],
+ ['Bleibt auf {position}','Stays at {position}','Se queda en {position}'],
+ ['{from} → {to}','{from} → {to}','{from} → {to}'],
+ ['Zauberkraft','Magic power','Poder mágico'],
+ ['Diese Zauberkraft darfst du nur einmal einsetzen.','You can only use this magic power once.','Solo puedes usar este poder mágico una vez.'],
+ ['Jetzt zaubern','Use magic now','Usar magia ahora'],
  ['Tauscht die beiden Wandteile auf dem Brett. Falls ihr sie bereits getauscht habt, prüft die Angaben.','Swap the two wall pieces on the board. If you have already swapped them, check the instructions.','Intercambiad las dos piezas de pared del tablero. Si ya lo habéis hecho, comprobad las indicaciones.'],
  ['{before} → {after}','{before} → {after}','{before} → {after}'],
  ['Wände getauscht – weiter','Walls swapped – continue','Paredes intercambiadas: continuar'],

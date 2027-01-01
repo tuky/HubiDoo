@@ -9,7 +9,7 @@
 **[▶ Play HubiDoo now](https://tuky.github.io/HubiDoo/)** — free, no account or installation required.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.1-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.2-informational.svg)](CHANGELOG.md)
 [![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
 
 HubiDoo is an unofficial, free and open-source **talking magic compass replacement** for Ravensburger's physical cooperative board game **Schnappt Hubi! (Catch Hubi!)**. It turns a phone, tablet or computer into a digital game master that generates new haunted-house layouts, tracks players and guides the game with spoken clues.
@@ -37,9 +37,9 @@ The project is an independent fan-made alternative, not an official Ravensburger
 
 Choose any combination in **Game expansions** before starting. All are off by default; the classic rules and existing saves remain compatible.
 
-- **Wandering walls:** Every 9, 6 or 3 completed turns (Occasional, Regular, Chaos), two previously discovered, different non-magic-door wall pieces may trade places. The app preserves the original inventory and both species' reachability, announces the exact animal/start-square locations and requires confirmation that the physical pieces have been swapped. Undo provides reverse instructions.
+- **Wandering walls:** Every 9, 6 or 3 completed turns (Occasional, Regular, Chaos), two previously discovered, different non-magic-door wall pieces may trade places. The app preserves the original inventory and both species' reachability. Walls attempted or crossed during the current turn cannot be swapped. A board diagram marks the two slots, lists before/after types and current figure locations, and requires confirmation before the next player can act. Undo provides reverse instructions.
 - **Twin ghosts:** Catch Hubi, then hunt his mischievous twin, who moves a little faster. The second chase starts with a fresh timer and clue; only catching both wins.
-- **Enchanted figures:** Each mouse may slip once through a known blocking ordinary wall or hare window. Each hare may leap two rooms in a straight line once, along two known edges, without passing a closed magic door. Tap Magic power, choose an enabled direction, and move the physical figure to the announced room. The power ends the turn.
+- **Enchanted figures:** Each mouse may slip once through a known blocking ordinary wall or hare window. Each hare may leap two rooms in a straight line once, along two known edges, without passing a closed magic door. Tap Magic power, choose an enabled direction, confirm the displayed destination, and move the physical figure to the announced room. The power ends the turn.
 
 Four new cutscenes and 27 new original prerecorded speech keys per language support the expansions offline.
 

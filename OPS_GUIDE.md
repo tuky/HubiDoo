@@ -13,7 +13,7 @@ Der erste Befehl überprüft die JavaScript-Syntax aller Quellen und führt `tes
 
 ### Fehler melden
 
-Unter [Issues](https://github.com/tuky/HubiDoo/issues/new/choose) gibt es Vorlagen für Fehler und Wünsche. Nenne möglichst die HubiDoo-Version, Brettspiel-Ausgabe, Gerät/Browser, Sprache, Schwierigkeit, Spielerfolge, Karten-ID/Seed und die exakten Schritte. Ein Seed und insbesondere ein Eltern-/Diagnoseexport können versteckte Wände, Hubis Position oder weitere Spielgeheimnisse verraten. Issues sind öffentlich: nur nach Spielende und nach Prüfung/Entfernung persönlicher Informationen teilen; kein Export ist zwingend. Für technische Probleme zuerst ein neues Spiel in einem privaten Browserfenster versuchen, ohne den laufenden Spielstand zu überschreiben.
+Unter [Issues](https://github.com/tuky/HubiDoo/issues/new/choose) gibt es Vorlagen für Fehler und Wünsche. Nenne möglichst die HubiDoo-Version, Brettspiel-Ausgabe, Gerät/Browser, Sprache, Schwierigkeit, Spielerfolge, Karten-ID/Seed und die exakten Schritte. Bei Wandtauschproblemen möglichst den JSON-Fehlerbericht aus der betroffenen Partie vor einem Neustart speichern. Die Karten-ID allein reproduziert nicht die Zugfolge. Ein Seed und insbesondere ein Eltern-/Diagnoseexport können versteckte Wände, Hubis Position oder weitere Spielgeheimnisse verraten. Issues sind öffentlich: nur nach Spielende und nach Prüfung/Entfernung persönlicher Informationen teilen; kein Export ist zwingend. Für technische Probleme zuerst ein neues Spiel in einem privaten Browserfenster versuchen, ohne den laufenden Spielstand zu überschreiben.
 
 ## English
 
@@ -28,7 +28,7 @@ The check script validates JavaScript syntax and runs `test.mjs` plus every addi
 
 ### Reporting issues
 
-Use the [issue templates](https://github.com/tuky/HubiDoo/issues/new/choose). Include the version, physical board edition, device/browser, language, difficulty, players and order, card ID/seed and precise reproduction steps where possible. A seed and particularly a parent/diagnostic export can reveal hidden walls, the ghost position and other game secrets. Issues are public; only share after the game and after inspecting/removing personal information. Exporting a report is optional. For technical problems try a new game in a private browser window first, leaving the current game untouched.
+Use the [issue templates](https://github.com/tuky/HubiDoo/issues/new/choose). Include the version, physical board edition, device/browser, language, difficulty, players and order, card ID/seed and precise reproduction steps where possible. For wall-swap problems save the JSON report from the affected game before starting a new one. The card ID alone does not reproduce the move sequence. A seed and particularly a parent/diagnostic export can reveal hidden walls, the ghost position and other game secrets. Issues are public; only share after the game and after inspecting/removing personal information. Exporting a report is optional. For technical problems try a new game in a private browser window first, leaving the current game untouched.
 
 ## Maintainer: GitHub Pages setup
 

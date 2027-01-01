@@ -56,5 +56,5 @@ test('hare jumps in straight line across exactly two known non-door or opened-do
 });
 test('power can catch ghost or start twin; all extensions serialize and compose deterministically',()=>{
  const s=hunt(game({enchantedFigures:true,twinGhost:true,wanderingWalls:'chaos'}));s.players[0].pos=0;s.players[1].pos=2;s.ghost=2;s.walls[key(0,1)]='wall';s.walls[key(1,2)]='mouse';s.known=EDGES.slice();s.turns=2;
- const n=act(s,{type:'power',dir:'E'});assert.equal(n.ghostStage,2);assert.equal(n.phase,'chase');assert.ok(n.wallSwap);assert.deepEqual(n.powerUsed,['green']);assert.equal(n.turns,3);assert.deepEqual(n,copy(n));assert.deepEqual(n,act(copy(s),{type:'power',dir:'E'}));
+ const n=act(s,{type:'power',dir:'E'});assert.equal(n.ghostStage,2);assert.equal(n.phase,'chase');assert.equal(n.wallSwap,null);assert.deepEqual(n.powerUsed,['green']);assert.equal(n.turns,3);assert.deepEqual(n,copy(n));assert.deepEqual(n,act(copy(s),{type:'power',dir:'E'}));
 });

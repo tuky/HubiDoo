@@ -38,3 +38,17 @@
 .extensions h2{color:#e6d3ff;margin:0 0 6px}.extensions p{margin:5px 0 10px}.extensions .effect-check{align-items:flex-start}.extensions .effect-check input{flex-shrink:0;margin-top:3px}.extensions .effect-check small{display:block;font-size:.8rem;margin-top:4px;line-height:1.35}.extensions strong{color:var(--ink)}
 .power-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px auto}.power-panel strong,.power-panel small{width:100%;text-align:center}.power-panel button{border-color:#bca2ec;color:#ebd6ff}.power-panel button:disabled{opacity:.55}.power-mode{border-color:#c3a9ed;box-shadow:0 0 15px #ae8add77}.power-mode .dir:not(:disabled){background:linear-gradient(#785aab,#4c387a);border-color:#e4caff}
 .wall-swap{border:2px solid var(--gold);border-radius:16px;padding:12px;background:#302b3e;margin:10px auto;color:#fff}.wall-swap h2{color:var(--gold);margin:0}.wall-swap p{font-size:.86rem;line-height:1.4;margin:6px 0}.wall-swap ol{margin:10px 0;padding-left:22px;display:grid;gap:9px}.wall-swap li{padding-left:3px;font-size:.9rem;overflow-wrap:anywhere}.wall-swap li span{display:block;margin-top:3px;color:var(--gold)}.wall-swap .primary{margin-top:5px;min-height:48px}
+/* A wall swap is a physical-board checkpoint, not another compass action. */
+.compass-shell[hidden]{display:none}
+.move-result{display:flex;flex-direction:column;gap:4px;padding:8px 11px;margin:8px 0;border-left:4px solid var(--actor);border-radius:8px;background:#142236;font-size:.86rem}
+.move-result strong{color:var(--actor)}
+.swap-map{margin:8px auto;max-width:320px}
+.swap-map .edge.swap-mark{font-size:clamp(.8rem,4vw,1.3rem);font-weight:900;color:#111;outline:2px solid currentColor;outline-offset:1px;z-index:1}
+.swap-map .mark-1{background:#ffda8b}
+.swap-map .mark-2{background:#8ee4f2}
+.wall-swap li:nth-child(2)::marker{color:#8ee4f2}
+.wall-swap li:nth-child(1)::marker{color:#ffda8b}
+.swap-orientation{text-align:center;font-weight:700}
+.swap-positions{display:grid;gap:4px;margin:8px 0}
+.swap-positions span{font-size:.8rem;border-left:3px solid var(--actor);padding:3px 6px}
+.power-confirm .primary{margin-bottom:8px}

@@ -2,6 +2,11 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.5.2
+
+- EN: Prevent wall swaps involving any edge attempted or crossed during the current turn (including bonus steps and powers). No swap on first ghost encounter or twin-hunt transition. An explicit board checkpoint marks both wall slots, shows before/after types and exact figure positions, hides directional controls until confirmed, and suppresses completed swap commands on replay. Magical powers require destination confirmation. 87 tests, including 648 independent physical-board simulation trajectories on the reported seed.
+- DE: Kein Tausch von Wänden, die im laufenden Zug geprüft oder passiert wurden (auch Extraschritte und Zauberkräfte); kein Tausch beim ersten Geisterfund oder Zwillingsübergang. Brettabgleich mit markierten Wandplätzen, Wandtypen vorher/nachher und Figurenpositionen; Kompass bis zur Bestätigung gesperrt. Bestätigte Tauschansagen werden nicht erneut abgespielt. Zauberkräfte bestätigen ihr Zielfeld. 87 Tests, darunter 648 unabhängig geprüfte Spielverläufe mit der gemeldeten Karten-ID.
+
 ## 0.5.1
 
 - EN: Version-bound JavaScript imports and audio fetches prevent older service workers from serving incompatible expansion modules. Release-scoped SHA-256 integrity verification of scripts, styles and audio manifests. 84 tests.
