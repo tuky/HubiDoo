@@ -21,7 +21,7 @@ test('English and Spanish have localized captions for every baseline phrase, inc
 });
 test('localized sprite manifest covers every baseline key with bounded, valid segment metadata and aliased legacy positions',()=>{
  const m=JSON.parse(readFileSync(new URL('manifest.json',dir)));for(const lang of ['en','es']){
- const groups=new Map();for(const key of baselineKeys){const v=m[lang][key];assert.ok(v,`${lang} missing ${key}`);assert.match(v.file,new RegExp(`^${lang}-\\d{2}\\.mp3$`));assert.ok(v.start>=0&&v.duration>.2&&v.start+v.duration<=16.001);assert.ok(statSync(new URL(v.file,dir)).size<=75*1024);if(key.startsWith('room-'))assert.deepEqual(v,m[lang]['pos-'+key.slice(5)]);else{if(!groups.has(v.file))groups.set(v.file,[]);groups.get(v.file).push(v)}}
+ const groups=new Map();for(const key of baselineKeys){const v=m[lang][key];assert.ok(v,`${lang} missing ${key}`);assert.match(v.file,new RegExp(`^${lang}-(?:extension-)?\\d{2}\\.mp3$`));assert.ok(v.start>=0&&v.duration>.2&&v.start+v.duration<=16.001);assert.ok(statSync(new URL(v.file,dir)).size<=75*1024);if(key.startsWith('room-'))assert.deepEqual(v,m[lang]['pos-'+key.slice(5)]);else{if(!groups.has(v.file))groups.set(v.file,[]);groups.get(v.file).push(v)}}
  for(const vs of groups.values()){vs.sort((a,b)=>a.start-b.start);let end=0;for(const x of vs){assert.ok(x.start>=end-.00001);end=x.start+x.duration;}}
  }
 });

@@ -1,0 +1,10 @@
+HubiDoo 0.5.0 extension event speech.
+Original texts in extension-phrases.json are synchronized with the DE/EN/ES source vocabulary in dist/i18n.mjs (extension-* keys). To regenerate:
+  node --input-type=module -e "import {speechKeys,speechPhrase} from './dist/i18n.mjs';const k=speechKeys.filter(k=>k.startsWith('extension-'));console.log(JSON.stringify(Object.fromEntries(['de','en','es'].map(l=>[l,Object.fromEntries(k.map(key=>[key,speechPhrase(key,l)]))])),null,2))" > tools/extension-phrases.json
+  python tools/generate-extension-voices.py /path/to/voice-cache
+Uses the already verified German Piper Thorsten Emotional medium model at voice-cache/voice.onnx,
+ONNX SHA-256 ac8452dff937ed5f796618f1752f808c725af386962248ad1f15413a4ffb09fc;
+source: https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten_emotional/medium
+(the hash is authoritative; original 2026-12-29 download was from main; see AUDIO_LOCALES.md for English/Spanish provenance).
+EN/ES source revision b35e8d70c72a6e090b48d2886a80bce91d8a9593; ONNX hashes are checked by the script. Existing manifest entries and sprite offsets are unchanged.
+No original game recordings, third-party sound effects or music. Voices are locally synthesized.

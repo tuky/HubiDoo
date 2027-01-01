@@ -1,5 +1,5 @@
 // Updating code must never clear localStorage or reload a game automatically.
-export const APP_RELEASE='v0.4.6';
+export const APP_RELEASE='v0.5.0';
 export function getWorkerRelease(worker,timeout=1400){
  if(!worker||typeof MessageChannel==='undefined')return Promise.resolve(null);
  return new Promise(resolve=>{

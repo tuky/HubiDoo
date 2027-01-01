@@ -484,6 +484,141 @@
       "file": "en-13.mp3",
       "start": 3.481187,
       "duration": 2.146
+    },
+    "extension-walls": {
+      "file": "en-extension-01.mp3",
+      "start": 0.0,
+      "duration": 4.871812
+    },
+    "extension-swap-first": {
+      "file": "en-extension-01.mp3",
+      "start": 4.871812,
+      "duration": 1.890625
+    },
+    "extension-swap-second": {
+      "file": "en-extension-01.mp3",
+      "start": 6.762437,
+      "duration": 1.519062
+    },
+    "extension-twin-start": {
+      "file": "en-extension-01.mp3",
+      "start": 8.2815,
+      "duration": 4.501563
+    },
+    "extension-twin-hint": {
+      "file": "en-extension-01.mp3",
+      "start": 12.783062,
+      "duration": 2.899375
+    },
+    "extension-twin-found": {
+      "file": "en-extension-02.mp3",
+      "start": 0.0,
+      "duration": 3.317375
+    },
+    "extension-twin-guard": {
+      "file": "en-extension-02.mp3",
+      "start": 3.317375,
+      "duration": 4.7325
+    },
+    "extension-twin-moved": {
+      "file": "en-extension-02.mp3",
+      "start": 8.049875,
+      "duration": 2.632375
+    },
+    "extension-twin-win": {
+      "file": "en-extension-02.mp3",
+      "start": 10.68225,
+      "duration": 3.75725
+    },
+    "extension-mouse-power": {
+      "file": "en-extension-03.mp3",
+      "start": 0.0,
+      "duration": 3.398625
+    },
+    "extension-hare-power": {
+      "file": "en-extension-03.mp3",
+      "start": 3.398625,
+      "duration": 3.3405
+    },
+    "extension-location-A1": {
+      "file": "en-extension-03.mp3",
+      "start": 6.739125,
+      "duration": 1.762812
+    },
+    "extension-location-A2": {
+      "file": "en-extension-03.mp3",
+      "start": 8.501938,
+      "duration": 3.028375
+    },
+    "extension-location-A3": {
+      "file": "en-extension-03.mp3",
+      "start": 11.530313,
+      "duration": 2.517562
+    },
+    "extension-location-A4": {
+      "file": "en-extension-03.mp3",
+      "start": 14.047875,
+      "duration": 1.646813
+    },
+    "extension-location-B1": {
+      "file": "en-extension-04.mp3",
+      "start": 0.0,
+      "duration": 2.7265
+    },
+    "extension-location-B2": {
+      "file": "en-extension-04.mp3",
+      "start": 2.7265,
+      "duration": 2.656875
+    },
+    "extension-location-B3": {
+      "file": "en-extension-04.mp3",
+      "start": 5.383375,
+      "duration": 2.564
+    },
+    "extension-location-B4": {
+      "file": "en-extension-04.mp3",
+      "start": 7.947375,
+      "duration": 2.807812
+    },
+    "extension-location-C1": {
+      "file": "en-extension-04.mp3",
+      "start": 10.755187,
+      "duration": 2.819375
+    },
+    "extension-location-C2": {
+      "file": "en-extension-05.mp3",
+      "start": 0.0,
+      "duration": 2.656875
+    },
+    "extension-location-C3": {
+      "file": "en-extension-05.mp3",
+      "start": 2.656875,
+      "duration": 2.633625
+    },
+    "extension-location-C4": {
+      "file": "en-extension-05.mp3",
+      "start": 5.2905,
+      "duration": 2.74975
+    },
+    "extension-location-D1": {
+      "file": "en-extension-05.mp3",
+      "start": 8.04025,
+      "duration": 1.658375
+    },
+    "extension-location-D2": {
+      "file": "en-extension-05.mp3",
+      "start": 9.698625,
+      "duration": 2.4595
+    },
+    "extension-location-D3": {
+      "file": "en-extension-05.mp3",
+      "start": 12.158125,
+      "duration": 2.981937
+    },
+    "extension-location-D4": {
+      "file": "en-extension-06.mp3",
+      "start": 0.0,
+      "duration": 1.681625
     }
   },
   "es": {
@@ -971,6 +1106,141 @@
       "file": "es-16.mp3",
       "start": 10.292563,
       "duration": 2.598813
+    },
+    "extension-walls": {
+      "file": "es-extension-01.mp3",
+      "start": 0.0,
+      "duration": 5.91675
+    },
+    "extension-swap-first": {
+      "file": "es-extension-01.mp3",
+      "start": 5.91675,
+      "duration": 2.111188
+    },
+    "extension-swap-second": {
+      "file": "es-extension-01.mp3",
+      "start": 8.027938,
+      "duration": 1.67
+    },
+    "extension-twin-start": {
+      "file": "es-extension-01.mp3",
+      "start": 9.697938,
+      "duration": 5.198188
+    },
+    "extension-twin-hint": {
+      "file": "es-extension-02.mp3",
+      "start": 0.0,
+      "duration": 3.468313
+    },
+    "extension-twin-found": {
+      "file": "es-extension-02.mp3",
+      "start": 3.468313,
+      "duration": 3.758563
+    },
+    "extension-twin-guard": {
+      "file": "es-extension-02.mp3",
+      "start": 7.226875,
+      "duration": 5.545125
+    },
+    "extension-twin-moved": {
+      "file": "es-extension-03.mp3",
+      "start": 0.0,
+      "duration": 3.387
+    },
+    "extension-twin-win": {
+      "file": "es-extension-03.mp3",
+      "start": 3.387,
+      "duration": 5.138875
+    },
+    "extension-mouse-power": {
+      "file": "es-extension-03.mp3",
+      "start": 8.525875,
+      "duration": 3.619187
+    },
+    "extension-hare-power": {
+      "file": "es-extension-04.mp3",
+      "start": 0.0,
+      "duration": 4.013937
+    },
+    "extension-location-A1": {
+      "file": "es-extension-04.mp3",
+      "start": 4.013937,
+      "duration": 2.16925
+    },
+    "extension-location-A2": {
+      "file": "es-extension-04.mp3",
+      "start": 6.183187,
+      "duration": 3.423125
+    },
+    "extension-location-A3": {
+      "file": "es-extension-04.mp3",
+      "start": 9.606312,
+      "duration": 3.109625
+    },
+    "extension-location-A4": {
+      "file": "es-extension-04.mp3",
+      "start": 12.715938,
+      "duration": 2.122813
+    },
+    "extension-location-B1": {
+      "file": "es-extension-05.mp3",
+      "start": 0.0,
+      "duration": 3.190937
+    },
+    "extension-location-B2": {
+      "file": "es-extension-05.mp3",
+      "start": 3.190937,
+      "duration": 3.643687
+    },
+    "extension-location-B3": {
+      "file": "es-extension-05.mp3",
+      "start": 6.834625,
+      "duration": 3.376688
+    },
+    "extension-location-B4": {
+      "file": "es-extension-05.mp3",
+      "start": 10.211313,
+      "duration": 3.365063
+    },
+    "extension-location-C1": {
+      "file": "es-extension-06.mp3",
+      "start": 0.0,
+      "duration": 3.457937
+    },
+    "extension-location-C2": {
+      "file": "es-extension-06.mp3",
+      "start": 3.457937,
+      "duration": 3.516
+    },
+    "extension-location-C3": {
+      "file": "es-extension-06.mp3",
+      "start": 6.973937,
+      "duration": 3.736562
+    },
+    "extension-location-C4": {
+      "file": "es-extension-06.mp3",
+      "start": 10.7105,
+      "duration": 3.272187
+    },
+    "extension-location-D1": {
+      "file": "es-extension-07.mp3",
+      "start": 0.0,
+      "duration": 2.053062
+    },
+    "extension-location-D2": {
+      "file": "es-extension-07.mp3",
+      "start": 2.053062,
+      "duration": 3.22575
+    },
+    "extension-location-D3": {
+      "file": "es-extension-07.mp3",
+      "start": 5.278812,
+      "duration": 3.666937
+    },
+    "extension-location-D4": {
+      "file": "es-extension-07.mp3",
+      "start": 8.94575,
+      "duration": 2.192438
     }
   }
 }

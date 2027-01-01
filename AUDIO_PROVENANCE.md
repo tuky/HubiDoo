@@ -27,3 +27,10 @@ HubiDoo enthält 97 deutsche Basis-Sprachbausteine und 131 eigene Rollen- und Ge
 - [Piper's Hinweise zur kommerziellen Nutzung und Trainingskette](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md), [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice). Piper weist darauf hin, dass die Lizenzinformationen zur Trainingskette keine allgemeine rechtliche Freigabe sämtlicher Modell- oder Stimmrechte ersetzen.
 
 In v0.4.0 wurden die vier Tierstimmen und Hubi aus dem geprüften deutschen Piper-Modell durch moderate Tonhöhen-, Formant-, Tempo- und EQ-Änderungen gestaltet, nicht von getrennten Sprechern aufgenommen. Optionale Effekte sind eigene deterministisch synthetisierte, nichtmusikalische Geräusche. Siehe [tools/generate-roles.py](tools/generate-roles.py), [tools/pack-roles.py](tools/pack-roles.py) und [tools/roles-roadmap.test.mjs](tools/roles-roadmap.test.mjs). Keine persönliche Stimme oder Originalspiel-Aufnahme. Die Skripte und generierten Dateien benötigen kein Cloud-Konto. Die Web-App spielt MP3s lokal ab; nur im Fallback kommt die konfigurierte Gerätestimme zum Einsatz.
+
+
+## Expansion speech / Erweiterungs-Ansagen (v0.5.0)
+
+EN: 27 original event and location phrases per language (81 total), generated using the checksum-verified local DE/EN/ES Piper models described above and in AUDIO_LOCALES.md. They are packed into 23 additional compact MP3 sprites; previous voices and offsets are unchanged. All new segments were decoded and technically checked for bounds and clipping. See [reproduction instructions](tools/EXTENSION_AUDIO.txt) and [phrase vocabulary](tools/extension-phrases.json).
+
+DE: 27 eigens geschriebene Ereignis- und Ortsbausteine pro Sprache (81 insgesamt), mit denselben SHA-256-geprüften lokalen Piper-Modellen erzeugt. 23 zusätzliche kompakte MP3-Sprites, bisherige Stimmen und Offsets unverändert. Alle neuen Segmente auf Decodierbarkeit, Grenzen und Clipping geprüft. Siehe [Reproduktion](tools/EXTENSION_AUDIO.txt) und [Sprachbausteine](tools/extension-phrases.json).

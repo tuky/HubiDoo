@@ -2,6 +2,11 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.5.0
+
+- EN: Three optional, combinable expansions: wandering wall swaps preserving solvability, a second hunt for Hubi’s twin with a fresh timer, and once-per-figure magical powers. Physical swap confirmation and reverse instructions after undo. Four new scenes and 81 original expansion speech clips in DE/EN/ES. Classic mode remains unchanged. 82 tests.
+- DE: Drei optionale, kombinierbare Erweiterungen: lösbarkeitserhaltender Wandtausch, zweite Jagd auf Hubis Zwilling mit frischem Zeitbudget und einmalige Zauberkräfte pro Figur. Physischer Wandtausch mit Bestätigung und Rücktausch-Anweisung beim Rückgängigmachen. Vier neue Szenen und 81 eigene Sprachclips auf DE/EN/ES. Klassischer Modus unverändert. 82 Tests.
+
 ## 0.4.6
 
 - EN: Add the GitHub mark to the source repository link (Octicons, MIT; notice included in HTML).

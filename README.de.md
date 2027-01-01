@@ -14,7 +14,7 @@ Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine ex
 
 ## Funktionen
 
-- Zwölf eigene animierte SVG-Spukszenen für wichtige Spielmomente: Zaubertüren, Hubis Erwachen und Flucht, Nacht und Finale. Kino, Ruhemodus (Standbilder) oder Aus; alle Szenen in den Familien-Einstellungen ausprobieren. Per Tipp überspringbar und auch offline verfügbar.
+- Sechzehn eigene animierte SVG-Spukszenen für wichtige Spielmomente: Zaubertüren, Hubis Erwachen und Flucht, Nacht und Finale. Kino, Ruhemodus (Standbilder) oder Aus; alle Szenen in den Familien-Einstellungen ausprobieren. Per Tipp überspringbar und auch offline verfügbar.
 
 - Zufällig erzeugte, lösbare 4×4-Spukhäuser, angepasst an den vorhandenen Wandteilebestand.
 - 2–4 Figuren (mindestens ein Hase und eine Maus), freie Figuren- und Startspielerauswahl.
@@ -26,6 +26,16 @@ Das eigenständige Fanprojekt ist keine offizielle Ravensburger-App und keine ex
 - Selbst hostbar, ohne Konto, Backend oder Laufzeitabhängigkeiten.
 - Vollständige Wiederholung des letzten Zugs, letzte Aktion mitsamt gesamtem Spielstand rückgängig machen, optionaler Diagnoseverlauf mit Hinweis auf versteckte Informationen.
 - Familien-Einstellungen für Tippgenauigkeit/-häufigkeit, Hubis Tempo und Zeitdruck. Die drei Standardstufen bleiben erhalten.
+
+## Optionale Spiel-Erweiterungen (v0.5.0)
+
+Vor Spielbeginn unter **Spiel-Erweiterungen** beliebig kombinierbar. Alle sind standardmäßig aus; das klassische Spiel und vorhandene Spielstände bleiben kompatibel.
+
+- **Wandernde Wände:** Alle 9, 6 oder 3 abgeschlossenen Züge (Gelegentlich, Regelmäßig, Chaos) dürfen zwei bereits bekannte, unterschiedliche Wandteile ohne Zaubertür ihre Plätze tauschen. Der Bestand bleibt erhalten, beide Tierarten erreichen weiterhin alle Räume. Der Kompass nennt die exakten Tier-/Startfeldpositionen und wartet auf die Bestätigung des physischen Wandtauschs. Beim Rückgängigmachen erscheint die Rücktausch-Anweisung.
+- **Zwillingsgeister:** Erst Hubi schnappen, dann seinen etwas schnelleren, frechen Zwilling jagen. Die zweite Jagd startet mit frischem Zeitbudget und Hinweis; gewonnen ist erst, wenn beide gefangen sind.
+- **Verzauberte Figuren:** Jede Maus darf einmal durch eine bekannte blockierende normale Mauer oder ein Hasenfenster schlüpfen. Jeder Hase darf einmal zwei Felder in gerader Linie über zwei bereits bekannte Wandteile springen, nicht durch geschlossene Zaubertüren. Zauberkraft aktivieren, eine freigegebene Richtung wählen und die physische Figur in den angesagten Raum setzen. Danach endet der Zug.
+
+Vier neue Animationsszenen und 27 neue vorproduzierte Original-Sprachbausteine pro Sprache stehen auch offline zur Verfügung.
 
 ## Schnellstart
 

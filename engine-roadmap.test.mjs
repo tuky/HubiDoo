@@ -51,7 +51,7 @@ test('seeded roaming varies while remaining bounded; fast and slow change pacing
  }
 });
 test('options normalized, warning clock scaled or disabled and easy always unlimited',()=>{
- assert.deepEqual(normalizeOptions({hintHelp:'x',ghostSpeed:'slow',timeMode:null}),{hintHelp:'default',ghostSpeed:'slow',timeMode:'default'});
+ assert.deepEqual(normalizeOptions({hintHelp:'x',ghostSpeed:'slow',timeMode:null}),{hintHelp:'default',ghostSpeed:'slow',timeMode:'default',wanderingWalls:'off',twinGhost:false,enchantedFigures:false});
  assert.equal(chaseLimit(chase(1,{timeMode:'relaxed'})),Infinity);
  assert.equal(chaseLimit(chase(3,{timeMode:'relaxed'})),72);
  let s=chase(3,{timeMode:'relaxed'});s.chaseTurns=17;let n=turn(s);assert.ok(n.audio.includes('night-sunset'));

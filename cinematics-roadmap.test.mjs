@@ -5,7 +5,7 @@ import {translate} from './dist/i18n.mjs';
 import {newGame,act,key} from './dist/engine.mjs';
 
 test('cinematics select only public announcement events, with important combinations prioritized',()=>{
- const expected={begin:['begin'],door:['insert','wall-door'],open:['door-open'],awake:['door-open','ghost-awake','hint-ghost-animal'],found:['ghost-found'],escape:['ghost-moved'],sunset:['night-sunset'],stars:['night-stars'],soon:['night-soon'],midnight:['night-midnight-easy'],win:['ghost-found','win'],lost:['ghost-moved','lost']};
+ const expected={begin:['begin'],door:['insert','wall-door'],open:['door-open'],awake:['door-open','ghost-awake','hint-ghost-animal'],found:['ghost-found'],escape:['ghost-moved'],sunset:['night-sunset'],stars:['night-stars'],soon:['night-soon'],midnight:['night-midnight-easy'],win:['ghost-found','win'],walls:['extension-walls'],twin:['extension-twin-start'],mouse:['extension-mouse-power'],hare:['extension-hare-power'],lost:['ghost-moved','lost']};
  assert.deepEqual(Object.keys(expected),Object.keys(SCENES));
  for(const [scene,keys] of Object.entries(expected))assert.equal(sceneFor(keys),scene);
  for(const keys of [['already','wall-door','need-partner'],['insert','wall-wall'],['hint-ghost-animal','animal-bat'],['guard-hubi','next'],['figure-green','next'],[]])assert.equal(sceneFor(keys),null);

@@ -1,16 +1,16 @@
-import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit} from './engine.mjs';
+import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit,powerDirections} from './engine.mjs';
 import {play,stop} from './audio.mjs';
 import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs';
-import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.4.6';
-import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.4.6';
+import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.5.0';
+import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.5.0';
 import {SCENES,sceneFor,createCinematics} from './cinematics.mjs';
 import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs';
 
-const store='spukkompass-v1',historyStore='hubidoo-history-v1';
+const store='spukkompass-v1',historyStore='hubidoo-history-v1',swapStore='hubidoo-wall-swap-v1';
 const screen=document.querySelector('#screen');
 const version=APP_RELEASE;
 let updateControl=null,state=null,history=null,selected=new Set(['green','red']),level=1,first='green',options=normalizeOptions({}),
- seedInput='',sound=true,effects=true,motion='full',previewScene='awake',lang='de',audioMode='ready',egg=0,mapOpen=false,fixOpen=false,familyOpen=false,historyOpen=false,busy=false,playing=false,gate=0;
+ seedInput='',sound=true,effects=true,motion='full',previewScene='awake',lang='de',audioMode='ready',egg=0,mapOpen=false,fixOpen=false,familyOpen=false,historyOpen=false,busy=false,playing=false,gate=0,powerMode=false,swapAck=null,reverseSwap=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=(s,vars={})=>translate(s,lang).replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m);
 const T=(s,vars)=>esc(tr(s,vars));
@@ -26,13 +26,39 @@ const frame=(text,keys=[],role='host')=>({text,keys,role});
 const localized=f=>lang==='de'?f.text:(speechText(f.keys,lang)||tr(f.text));
 const notice=()=>localized(frame(state.notice,state.audio));
 const speakerFor=s=>BOARD[s.players[s.turn].pos]?.type??'host';
-const turnControls='[data-dir],#hint,[data-loc],#repeat,#fix,#undo';
+const turnControls='[data-dir],#hint,[data-loc],#repeat,#fix,#undo,#power,#cancel-power';
+const swapKey=swap=>JSON.stringify([state?.seed,swap]);
+function currentSwap(){
+ const sw=state?.wallSwap;
+ return sw&&sw.turn===state.turns&&Array.isArray(sw.edges)&&sw.edges.length===2&&sw.edges.every(k=>k in state.walls)&&sw.before?.length===2?sw:null
+}
+function pendingSwap(){
+ if(reverseSwap&&reverseSwap.seed===state?.seed)return reverseSwap;
+ const sw=currentSwap();
+ return sw&&swapAck!==swapKey(sw)?{edges:sw.edges,before:sw.before,after:sw.edges.map(k=>state.walls[k]),reverse:false}:null
+}
+function saveSwap(){try{localStorage.setItem(swapStore,JSON.stringify({ack:swapAck,reverse:reverseSwap}))}catch{}}
+function powerEnabled(){return !!state?.options?.enchantedFigures}
+function validPowers(){return powerEnabled()&&!ended()?powerDirections(state):[]}
+function powerSpent(){return state?.powerUsed?.includes(state.players[state.turn].id)}
+function swapPosition(p){return position(p)}
+function swapPanel(){
+ const sw=pendingSwap();if(!sw)return '';
+ return `<aside class="wall-swap" role="status"><h2>🧱 ${T(sw.reverse?'Wandtausch rückgängig machen!':'Wände tauschen!')}</h2><p>${T(sw.reverse?'Tauscht diese beiden Wandteile wieder zurück. Falls ihr sie bereits zurückgetauscht habt, prüft die Angaben.':'Tauscht die beiden Wandteile auf dem Brett. Falls ihr sie bereits getauscht habt, prüft die Angaben.')}</p><ol>${sw.edges.map((k,i)=>{const [a,b]=k.split('-').map(Number);return `<li><strong>${T('Zwischen {a} und {b}',{a:swapPosition(a),b:swapPosition(b)})}</strong><span>${T('{before} → {after}',{before:tr(TYPES[sw.before[i]]),after:tr(TYPES[sw.after[i]])})}</span></li>`}).join('')}</ol><button id="swap-ack" class="primary">${T(sw.reverse?'Wände zurückgetauscht – weiter':'Wände getauscht – weiter')}</button></aside>`
+}
+function powerPanel(){
+ if(!powerEnabled()||ended())return '';
+ const dirs=validPowers(),spent=powerSpent(),kind=state.players[state.turn].kind;
+ return `<div class="power-panel">${powerMode?`<strong>${T('Wählt eine Richtung für die Zauberkraft.')}</strong><small>${T(kind==='mouse'?'Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.':'Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren.')}</small><button class="quiet" id="cancel-power">${T('Zauberkraft abbrechen')}</button>`:`<button id="power" class="quiet" ${spent||!dirs.length?'disabled':''} aria-pressed="false">${T(spent?'Zauberkraft verbraucht':'✨ Zauberkraft')}</button>${!spent&&!dirs.length?`<small>${T('Keine Zauberkraft in dieser Position möglich.')}</small>`:''}`}</div>`
+}
+
 
 window.addEventListener('spuk-audio',e=>{audioMode=e.detail;voiceButton()});
 function lockControls(){
  const language=document.querySelector('#language');if(language)language.disabled=busy;
  if(!state)return;
- screen.querySelectorAll(turnControls).forEach(b=>{b.disabled=busy||(ended()&&b.matches('[data-dir],#hint,#fix'))||(b.dataset.loc&&!state.players.some(p=>p.id===b.dataset.loc))||(b.id==='undo'&&!history?.entries.length)});
+ const pending=pendingSwap(),dirs=validPowers();
+ screen.querySelectorAll(turnControls).forEach(b=>{b.disabled=busy||(!!pending&&b.matches('[data-dir],#hint,#power,#cancel-power,#fix,#undo'))||(ended()&&b.matches('[data-dir],#hint,#fix,#power,#cancel-power'))||(b.dataset.loc&&!state.players.some(p=>p.id===b.dataset.loc))||(b.id==='undo'&&!history?.entries.length)||(b.id==='power'&&(powerSpent()||!dirs.length))||(powerMode&&b.matches('#hint'))||(powerMode&&b.dataset.dir&&!dirs.includes(b.dataset.dir))});
  const skip=screen.querySelector('#skip');if(skip)skip.disabled=!playing;
  const hint=screen.querySelector('.action-hint');if(hint)hint.textContent=tr(busy?'Kurz warten …':guarding()?'Kurzer Druck: Bewachen · lang halten: Ansage wiederholen':'Kurzer Druck: Tipp · lang halten: Ansage wiederholen');
 }
@@ -45,7 +71,7 @@ try{
  effects=localStorage.getItem('hubidoo-effects')!=='off';
  const mp=localStorage.getItem('hubidoo-motion');if(['full','reduced','off'].includes(mp))motion=mp;
  const pref=localStorage.getItem('hubidoo-lang');if(LANGUAGES.some(x=>x.id===pref))lang=pref;
- if(state)history=restoreHistory(localStorage.getItem(historyStore),state);
+ if(state){history=restoreHistory(localStorage.getItem(historyStore),state);const sw=JSON.parse(localStorage.getItem(swapStore)||'null');swapAck=sw?.ack??null;reverseSwap=sw?.reverse?.seed===state.seed?sw.reverse:null;}
 }catch{if(state)history=freshHistory(state)}
 function save(){
  try{
@@ -129,7 +155,7 @@ function levelNote(){
  return n===null?tr('Drei Türen · kein Zeitlimit'):tr('Drei Türen · {n} Jagdzüge',{n});
 }
 function startSetup(){
- clearGate();state=null;history=null;mapOpen=false;fixOpen=false;historyOpen=false;seedInput='';save();render()
+ clearGate();state=null;history=null;powerMode=false;swapAck=null;reverseSwap=null;saveSwap();mapOpen=false;fixOpen=false;historyOpen=false;seedInput='';save();render()
 }
 function setup(){
  screen.innerHTML=`<section class="card"><span class="eyebrow">${T('Ein neues Abenteuer')}</span><h1>${T('Wer traut sich hinein?')}</h1>
@@ -142,6 +168,10 @@ function setup(){
  ${configSelect('ghostSpeed','Hubis Tempo',[['default','Standard'],['slow','Langsamer'],['fast','Schneller']])}
  ${configSelect('timeMode','Zeitdruck',[['default','Standard'],['relaxed','Entspannt'],['none','Ohne Zeitlimit']])}
  ${effectSetting()}${motionSetting()}<label for="seed-input" class="seed-label">${T('Karten-ID (optional)')}</label><input id="seed-input" class="seed-input" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="a1b2c3d4" aria-describedby="seed-note" value="${esc(seedInput)}"><p id="seed-note" class="note">${T('Leer lassen für eine zufällige Karte. Acht Hex-Zeichen aus einem Fehlerbericht starten dieselbe Karte.')}</p></details>
+ <section class="extensions"><h2>✨ ${T('Spiel-Erweiterungen')}</h2><p class="note">${T('Optional: beliebig kombinierbar. Ohne Erweiterungen spielt ihr wie bisher.')}</p>
+ ${configSelect('wanderingWalls','Wandernde Wände',[['off','Aus'],['occasional','Gelegentlich'],['regular','Regelmäßig'],['chaos','Chaos']])}<p class="note">${T('Alle 9, 6 oder 3 abgeschlossenen Züge können zwei bekannte Wände ihre Plätze tauschen, wenn das Haus lösbar bleibt.')}</p>
+ <label class="effect-check"><input type="checkbox" data-extension="twinGhost" ${options.twinGhost?'checked':''}><span><strong>${T('Zwillingsgeister')}</strong><small>${T('Entdeckt zwei Geister nacheinander.')} ${T('Für die zweite Jagd beginnt die Zeit von vorne.')}</small></span></label>
+ <label class="effect-check"><input type="checkbox" data-extension="enchantedFigures" ${options.enchantedFigures?'checked':''}><span><strong>${T('Verzauberte Figuren')}</strong><small>${T('Jede Figur bekommt eine besondere Fähigkeit pro Spiel.')} ${T('Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.')} ${T('Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren.')}</small></span></label></section>
  <button id="start" class="primary">${T('Spukhaus öffnen')}</button><div id="toast" role="status"></div>
  <details class="details"><summary>${T('So passt es zum Brett')}</summary>${T('Brettprofil: Neuauflage 24999, geprüft anhand der Aufbauabbildung der offiziellen Anleitung. Grün oben links, Rot oben rechts. Meer oben, Wald rechts, Berge unten und Dorf links. Der Kompass nutzt Tierbilder und Startfelder. Die Spielregeln und Ansagen sind eine eigenständige Variante, keine exakte Firmware-Kopie. Die App verwendet keine Originalaufnahmen.')}</details></section>`;
  screen.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected.has(b.dataset.id)?selected.delete(b.dataset.id):selected.add(b.dataset.id);if(!selected.has(first))first=[...selected][0]??'';setup()});
@@ -149,6 +179,7 @@ function setup(){
  screen.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=Number(b.dataset.level);setup()});
  document.querySelector('#family-settings').ontoggle=e=>familyOpen=e.target.open;
  screen.querySelectorAll('[data-option]').forEach(b=>b.onchange=()=>{options=normalizeOptions({...options,[b.dataset.option]:b.value});document.querySelector('#level-note').textContent=levelNote()});
+ screen.querySelectorAll('[data-extension]').forEach(b=>b.onchange=()=>{options=normalizeOptions({...options,[b.dataset.extension]:b.checked})});
  bindEffects();
  document.querySelector('#seed-input').oninput=e=>seedInput=e.target.value.trim();
  document.querySelector('#start').onclick=()=>{
@@ -174,7 +205,9 @@ function grid(){
 }
 function actionLabel(entry){
  const a=entry.action;
+ if(a.type==='power')return tr('Zauberkraft Richtung {land}',{land:land(a.dir)});
  if(a.type==='move')return tr('Bewegung Richtung {land}',{land:land(a.dir)});
+ if(a.type==='power')return tr('Zauberkraft Richtung {land}',{land:land(a.dir)});
  if(a.type==='hint')return tr('Tipp / Wachen');
  if(a.type==='correction')return tr('Position korrigiert');
  return tr('Aktion')
@@ -190,14 +223,15 @@ function exportHistory(){
 }
 function render(){
  header();if(!state){setup();return}
- history=restoreHistory(history,state);const p=state.players[state.turn],done=ended(),guard=guarding(),limit=chaseLimit(state);
+ history=restoreHistory(history,state);const p=state.players[state.turn],done=ended(),guard=guarding(),limit=chaseLimit(state);if(done||!validPowers().length||pendingSwap())powerMode=false;
  screen.innerHTML=`<section class="play-card" style="--color:${esc(p.color)}">
- <div class="play-top"><span class="eyebrow">${esc(phaseLabel(state.phase,lang))}</span><span class="badge">🔑 ${state.opened.length} / ${state.level}</span>${Number.isFinite(limit)&&state.phase==='chase'?'<span class="badge">'+T('Noch {n} Züge',{n:Math.max(0,limit-state.chaseTurns)})+'</span>':''}</div>
+ <div class="play-top"><span class="eyebrow">${esc(phaseLabel(state.phase,lang))}</span><span class="badge">🔑 ${state.opened.length} / ${state.level}</span>${state.options?.twinGhost&&state.phase==='chase'?'<span class="badge">👻 '+T('Geist {n} von 2',{n:state.ghostStage??1})+'</span>':''}${Number.isFinite(limit)&&state.phase==='chase'?'<span class="badge">'+T('Noch {n} Züge',{n:Math.max(0,limit-state.chaseTurns)})+'</span>':''}</div>
  <div class="active-player">${done?(state.phase==='win'?T('🎉 Gemeinsam gewonnen!'):T('👻 Bis zum nächsten Mal!')):`<span class="active-icon">${p.icon}</span><strong>${esc(name(p))}</strong><span>${T('ist dran')}</span>`}</div>
  <div class="team compass-team" role="group" aria-label="${T('Position der Figuren abfragen')}">${FIGURES.map(q=>{const on=state.players.find(v=>v.id===q.id);return `<button data-loc="${q.id}" style="--color:${q.color}" ${on?'':'disabled'} class="team-key ${q.id===p.id&&!done?'selected':''}" aria-label="${T(on?'{player}, Position ansagen':'{player} spielt nicht mit',{player:name(q)})}"><span>${q.icon}</span><small>${esc(name(q))}</small></button>`}).join('')}</div>
- <div class="compass-shell"><div class="compass" aria-label="${T('Richtung wählen')}">${[['N','north','↑'],['W','west','←'],['E','east','→'],['S','south','↓']].map(([d,c,a])=>`<button class="dir ${c}" data-dir="${d}" aria-label="${T('Richtung {land}',{land:land(d)})}" ${done?'disabled':''}><span class="land-icon">${LAND[d].icon}</span><small>${a} ${esc(land(d))}</small></button>`).join('')}
- <button class="center" id="hint" aria-label="${T(guard?'Hubi bewachen und stehen bleiben; länger halten zum Wiederholen':'Tier um Tipp bitten; länger halten zum Wiederholen')}" ${done?'disabled':''}>?<small>${T(guard?'Wachen':'Tipp')}</small></button></div></div>
- <div class="action-hint"></div><p class="notice play-notice" role="status" aria-live="polite">${esc(notice())}</p><div id="toast" role="status"></div>
+ ${swapPanel()}
+ <div class="compass-shell ${powerMode?'power-mode':''}"><div class="compass" aria-label="${T('Richtung wählen')}">${[['N','north','↑'],['W','west','←'],['E','east','→'],['S','south','↓']].map(([d,c,a])=>`<button class="dir ${c}" data-dir="${d}" aria-label="${T(powerMode?'Zauberkraft Richtung {land}':'Richtung {land}',{land:land(d)})}" ${done?'disabled':''}><span class="land-icon">${LAND[d].icon}</span><small>${a} ${esc(land(d))}</small></button>`).join('')}
+ <button class="center" id="hint" aria-label="${T(guard?(state.options?.twinGhost?'Geist bewachen und stehen bleiben; länger halten zum Wiederholen':'Hubi bewachen und stehen bleiben; länger halten zum Wiederholen'):'Tier um Tipp bitten; länger halten zum Wiederholen')}" ${done?'disabled':''}>?<small>${T(guard?(state.options?.twinGhost&&state.ghostStage===2?'Zwilling bewachen':'Wachen'):'Tipp')}</small></button></div></div>
+ ${powerPanel()}<div class="action-hint"></div><p class="notice play-notice" role="status" aria-live="polite">${esc(notice())}</p><div id="toast" role="status"></div>
  <div class="utility"><button id="repeat" class="quiet">${T('🔊 Wiederholen')}</button><button id="skip" class="quiet" disabled>${T('⏭ Ansage überspringen')}</button><button id="undo" class="quiet" ${history.entries.length?'':'disabled'}>↶ ${T('Rückgängig')}</button><button id="map-toggle" class="quiet" aria-expanded="${mapOpen}">🗺️ ${T(mapOpen?'Plan ausblenden':'Spielplan')}</button><button id="new" class="quiet">${T('Neues Spiel')}</button></div></section>
  <section id="map-panel" class="card" ${mapOpen?'':'hidden'}><h2>${T('Entdeckte Räume')}</h2><p class="note">${T('Grün oben links · Neuauflage 24999. Unbekannte Wände bleiben verborgen.')}</p><div class="map" aria-label="${T('Brettübersicht')}">${grid()}</div>
  <div class="map-legend">${T('? Unbekannt · · Durchgang · ▰ Mauer · ◉ Mauseloch · ⌒ Hasenfenster · 🔒/🔓 Zaubertür')}</div>
@@ -209,22 +243,33 @@ function render(){
  ${effectSetting()}${motionSetting()}<p class="note">${T('Karten-ID: {seed}',{seed:state.seed.toString(16).padStart(8,'0')})}</p><p class="note">${T('Enthält geheime Wände und Hubis Position – nur für Erwachsene.')}</p><button id="export" class="quiet">${T('Fehlerbericht speichern')}</button></div></details>`;
 
  const apply=a=>{
-  if(busy||done)return;
+  if(busy||done||pendingSwap())return;
+  if(a.type==='power'&&!validPowers().includes(a.dir))return;
+  powerMode=false;
   const before=state,role=speakerFor(before),turn=before.turn;
   const after=act(before,a),f=frame(after.notice,after.audio,role);
   history=recordAction(history,before,after,a,f);state=after;busy=true;save();render();showEvent(f.keys);
   speakFrames([f],false,state.turn===turn?350:650)
  };
- screen.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>apply({type:'move',dir:b.dataset.dir}));
+ screen.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>apply({type:powerMode?'power':'move',dir:b.dataset.dir}));
+ const power=document.querySelector('#power');if(power)power.onclick=()=>{if(!busy&&!pendingSwap()&&validPowers().length){powerMode=true;render()}};
+ const cancel=document.querySelector('#cancel-power');if(cancel)cancel.onclick=()=>{powerMode=false;render()};
+ const ack=document.querySelector('#swap-ack');if(ack)ack.onclick=()=>{if(reverseSwap){reverseSwap=null}else{const sw=currentSwap();if(sw)swapAck=swapKey(sw)}saveSwap();render()};
  const hint=document.querySelector('#hint');let timer,held=false;
  hint.onpointerdown=()=>{if(busy)return;held=false;timer=setTimeout(()=>{held=true;replay()},650)};
  hint.onpointerup=hint.onpointercancel=hint.onpointerleave=()=>clearTimeout(timer);
- hint.onclick=()=>{if(!busy&&!held)apply({type:'hint'});held=false};
+ hint.onclick=()=>{if(!busy&&!held&&!powerMode)apply({type:'hint'});held=false};
  document.querySelector('#skip').onclick=()=>{if(playing)cancelSpeech()};
  document.querySelector('#repeat').onclick=replay;
  document.querySelector('#undo').onclick=()=>{
-  if(busy||!history.entries.length||!confirm(tr('Letzte Aktion wirklich rückgängig machen? Stellt auch die Figuren und Wandteile auf dem Brett zurück.')))return;
-  const result=undoAction(history,state);if(!result)return;clearGate();state=result.state;history=result.history;save();render();toast(tr('Letzte Aktion rückgängig gemacht.'))
+  if(busy||pendingSwap()||!history.entries.length||!confirm(tr('Letzte Aktion wirklich rückgängig machen? Stellt auch die Figuren und Wandteile auf dem Brett zurück.')))return;
+  const result=undoAction(history,state);if(!result)return;
+  const sw=currentSwap();
+  if(sw&&sw.edges.every(k=>state.walls[k]!==result.state.walls[k])){
+   reverseSwap={seed:state.seed,edges:sw.edges,before:sw.edges.map(k=>state.walls[k]),after:sw.edges.map(k=>result.state.walls[k]),reverse:true};swapAck=null;
+  }
+  clearGate();powerMode=false;state=result.state;history=result.history;
+  const restored=currentSwap();if(restored)swapAck=swapKey(restored);saveSwap();save();render();toast(tr('Letzte Aktion rückgängig gemacht.'))
  };
  document.querySelector('#map-toggle').onclick=()=>{
   mapOpen=!mapOpen;document.querySelector('#map-panel').hidden=!mapOpen;
@@ -243,7 +288,7 @@ function render(){
  document.querySelector('#fix-id').onchange=e=>document.querySelector('#fix-pos').value=state.players.find(q=>q.id===e.target.value).pos;
  document.querySelector('#fix-pos').value=state.players[0].pos;
  document.querySelector('#fix').onclick=()=>{
-  if(done||busy)return;
+  if(done||busy||pendingSwap())return;
   const id=document.querySelector('#fix-id').value,pos=Number(document.querySelector('#fix-pos').value),before=state;
   const after=correction(before,id,pos),f=frame(after.notice,after.audio);
   history=recordAction(history,before,after,{type:'correction',id,pos},f,{includeReplay:false});state=after;busy=true;save();render();speakFrames([f])
@@ -254,4 +299,4 @@ function render(){
  lockControls()
 }
 render();
-updateControl=attachUpdateControl({button:document.querySelector('#check-update'),status:document.querySelector('#update-status'),translate:tr,canReload:()=>!busy});
+updateControl=attachUpdateControl({button:document.querySelector('#check-update'),status:document.querySelector('#update-status'),translate:tr,canReload:()=>!busy&&!pendingSwap()});

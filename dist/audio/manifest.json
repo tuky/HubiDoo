@@ -1526,5 +1526,194 @@
     "role": "hubi",
     "start": 0.0,
     "duration": 2.9476666666666667
+  },
+  "extension-walls": {
+    "file": "de-extension-01.mp3",
+    "start": 0.0,
+    "duration": 3.5715,
+    "text": "Oh! Die Zauberwände wandern. Tauscht zwei Wandteile auf dem Brett!",
+    "mood": "neutral"
+  },
+  "extension-swap-first": {
+    "file": "de-extension-01.mp3",
+    "start": 3.5715,
+    "duration": 1.310083,
+    "text": "Tauscht die Wand zwischen",
+    "mood": "neutral"
+  },
+  "extension-swap-second": {
+    "file": "de-extension-01.mp3",
+    "start": 4.881583,
+    "duration": 1.17075,
+    "text": "mit der Wand zwischen",
+    "mood": "neutral"
+  },
+  "extension-twin-start": {
+    "file": "de-extension-02.mp3",
+    "start": 0.0,
+    "duration": 4.25775,
+    "text": "Hurra, ihr habt den ersten Geist geschnappt! Aber da kommt sein frecher Zwilling!",
+    "mood": "amused"
+  },
+  "extension-twin-hint": {
+    "file": "de-extension-02.mp3",
+    "start": 4.25775,
+    "duration": 2.760083,
+    "text": "Ganz leise! Ich habe den Zwilling gesehen, bei",
+    "mood": "amused"
+  },
+  "extension-twin-found": {
+    "file": "de-extension-03.mp3",
+    "start": 0.0,
+    "duration": 3.317333,
+    "text": "Da ist der Zwillingsgeist! Holt eine zweite Figur herbei.",
+    "mood": "amused"
+  },
+  "extension-twin-guard": {
+    "file": "de-extension-03.mp3",
+    "start": 3.317333,
+    "duration": 3.850125,
+    "text": "Gut gemacht! Du bewachst den Zwilling. Bleib hier, bis Hilfe kommt.",
+    "mood": "amused"
+  },
+  "extension-twin-moved": {
+    "file": "de-extension-04.mp3",
+    "start": 0.0,
+    "duration": 2.852958,
+    "text": "Huiii! Der Zwillingsgeist ist weitergezogen.",
+    "mood": "amused"
+  },
+  "extension-twin-win": {
+    "file": "de-extension-04.mp3",
+    "start": 2.852958,
+    "duration": 3.664375,
+    "text": "Hurra! Ihr habt beide Geister geschnappt. Was für ein tolles Team!",
+    "mood": "amused"
+  },
+  "extension-mouse-power": {
+    "file": "de-extension-04.mp3",
+    "start": 6.517333,
+    "duration": 2.376917,
+    "text": "Hui! Die Zaubermaus schlüpft durch die Wand.",
+    "mood": "amused"
+  },
+  "extension-hare-power": {
+    "file": "de-extension-05.mp3",
+    "start": 0.0,
+    "duration": 2.876167,
+    "text": "Hopp, hopp! Der Zauberhase hüpft zwei Felder weit.",
+    "mood": "amused"
+  },
+  "extension-location-A1": {
+    "file": "de-extension-05.mp3",
+    "start": 2.876167,
+    "duration": 1.37975,
+    "text": "dem grünen Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-A2": {
+    "file": "de-extension-05.mp3",
+    "start": 4.255917,
+    "duration": 2.958708,
+    "text": "dem schwarzen Tausendfüßler nahe dem grünen Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-A3": {
+    "file": "de-extension-06.mp3",
+    "start": 0.0,
+    "duration": 2.482708,
+    "text": "der weißen Kröte nahe dem roten Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-A4": {
+    "file": "de-extension-06.mp3",
+    "start": 2.482708,
+    "duration": 1.461,
+    "text": "dem roten Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-B1": {
+    "file": "de-extension-06.mp3",
+    "start": 3.943708,
+    "duration": 2.54075,
+    "text": "der schwarzen Kröte nahe dem grünen Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-B2": {
+    "file": "de-extension-07.mp3",
+    "start": 0.0,
+    "duration": 2.668458,
+    "text": "der weißen Fledermaus nahe dem grünen Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-B3": {
+    "file": "de-extension-07.mp3",
+    "start": 2.668458,
+    "duration": 2.91225,
+    "text": "der schwarzen Fledermaus nahe dem roten Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-B4": {
+    "file": "de-extension-07.mp3",
+    "start": 5.580708,
+    "duration": 2.923875,
+    "text": "dem weißen Tausendfüßler nahe dem roten Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-C1": {
+    "file": "de-extension-08.mp3",
+    "start": 0.0,
+    "duration": 2.9355,
+    "text": "dem weißen Tausendfüßler nahe dem blauen Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-C2": {
+    "file": "de-extension-08.mp3",
+    "start": 2.9355,
+    "duration": 2.947083,
+    "text": "der schwarzen Fledermaus nahe dem blauen Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-C3": {
+    "file": "de-extension-08.mp3",
+    "start": 5.882583,
+    "duration": 2.749708,
+    "text": "der weißen Fledermaus nahe dem gelben Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-C4": {
+    "file": "de-extension-09.mp3",
+    "start": 0.0,
+    "duration": 2.563958,
+    "text": "der schwarzen Kröte nahe dem gelben Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-D1": {
+    "file": "de-extension-09.mp3",
+    "start": 2.563958,
+    "duration": 1.368125,
+    "text": "dem blauen Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-D2": {
+    "file": "de-extension-09.mp3",
+    "start": 3.932083,
+    "duration": 2.505917,
+    "text": "der weißen Kröte nahe dem blauen Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-D3": {
+    "file": "de-extension-10.mp3",
+    "start": 0.0,
+    "duration": 3.098042,
+    "text": "dem schwarzen Tausendfüßler nahe dem gelben Startfeld",
+    "mood": "neutral"
+  },
+  "extension-location-D4": {
+    "file": "de-extension-10.mp3",
+    "start": 3.098042,
+    "duration": 1.391375,
+    "text": "dem gelben Startfeld",
+    "mood": "neutral"
   }
 }
