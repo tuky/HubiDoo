@@ -2,6 +2,11 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.4.6
+
+- EN: Add the GitHub mark to the source repository link (Octicons, MIT; notice included in HTML).
+- DE: GitHub-Logo neben dem Quellcode-Link (Octicons, MIT; Lizenzhinweis im HTML).
+
 ## 0.4.5
 
 - EN: Direct link to the public source repository below the compass; descriptive page title and metadata for discoverability. 64 tests.
