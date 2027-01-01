@@ -52,7 +52,7 @@ test('mouse crosses only known, otherwise blocked non-door wall, spends once, no
 test('hare jumps in straight line across exactly two known non-door or opened-door edges',()=>{
  const s=game({enchantedFigures:true});const a=key(0,1),b=key(1,2);s.walls[a]='wall';s.walls[b]='mouse';s.known.push(a);
  assert.deepEqual(powerDirections(s),[]);s.known.push(b);assert.deepEqual(powerDirections(s),['E']);s.walls[b]='door';assert.deepEqual(powerDirections(s),[]);s.opened.push(b);assert.deepEqual(powerDirections(s),['E']);
- const n=act(s,{type:'power',dir:'E'});assert.equal(n.players[0].pos,2);assert.deepEqual(n.powerUsed,['green']);assert.equal(n.turn,1);assert.deepEqual(n.known,s.known);assert.ok(n.audio.includes('extension-hare-power'));assert.ok(!n.audio.includes('continue'));assert.ok(!n.audio.includes('insert'));
+ const n=act(s,{type:'power',dir:'E'});assert.equal(n.players[0].pos,2);assert.deepEqual(n.powerUsed,['green']);assert.equal(n.turn,0);assert.equal(n.extraMoveUsed,true);assert.deepEqual(n.known,s.known);assert.ok(n.audio.includes('extension-hare-power'));assert.ok(n.audio.includes('continue'));assert.ok(!n.audio.includes('insert'));
 });
 test('power can catch ghost or start twin; all extensions serialize and compose deterministically',()=>{
  const s=hunt(game({enchantedFigures:true,twinGhost:true,wanderingWalls:'chaos'}));s.players[0].pos=0;s.players[1].pos=2;s.ghost=2;s.walls[key(0,1)]='wall';s.walls[key(1,2)]='mouse';s.known=EDGES.slice();s.turns=2;

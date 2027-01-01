@@ -1,4 +1,4 @@
-import {BOARD_EDITION,BOARD,LAND,location,locationKey,hintAnimal,hintKey,useColor} from './board.mjs?hubidoo-release=v0.5.2';
+import {BOARD_EDITION,BOARD,LAND,location,locationKey,hintAnimal,hintKey,useColor} from './board.mjs?hubidoo-release=v0.5.3';
 export const FIGURES = [
  {id:'green',name:'Grüner Hase',kind:'hare',pos:0,icon:'🐰',color:'#67c995'},
  {id:'red',name:'Rote Maus',kind:'mouse',pos:3,icon:'🐭',color:'#ff827f'},
@@ -149,6 +149,11 @@ export function act(prev,action){
  if(action.type==='power'){
  const dest=powerDestination(s,action.dir),via=step(p.pos,action.dir);s.turnTouched.push(key(p.pos,via));if(via!==dest)s.turnTouched.push(key(via,dest));s.powerUsed.push(p.id);p.pos=dest;
  msg=p.name+' setzt die Zauberkraft ein und landet '+location(dest)+'. ';clips.push(f(p),'land-'+action.dir,p.kind==='mouse'?'extension-mouse-power':'extension-hare-power',locationKey(dest));
+ // A hare's two-room jump replaces one normal movement, not the whole turn.
+ // If used as the first action, grant the usual one continuation; if used
+ // as the bonus action, the hare has already covered three rooms. The
+ // first ghost encounter / catch logic below still overrides continuation.
+ repeat=p.kind==='hare'&&!s.extraMoveUsed;
  }else if(action.type==='move'){
  const d=action.dir, x=p.pos%4,y=Math.floor(p.pos/4),dx={N:0,S:0,W:-1,E:1}[d],dy={N:-1,S:1,W:0,E:0}[d];
  if(dx===undefined||x+dx<0||x+dx>3||y+dy<0||y+dy>3){s.notice='Hier ist die Außenwand. '+p.name+' darf noch einmal.';s.audio=['outer-wall',f(p),'continue'];return s}

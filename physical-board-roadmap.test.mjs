@@ -24,7 +24,7 @@ test('wall swaps exclude edges touched by either step of a turn, including power
  let n=act(s,{type:'move',dir:'E'});assert.ok(n.wallSwap);assert.ok(n.wallSwap.edges.every(k=>!['0-1','1-2'].includes(k)));
  s=game(1,['green','red']);s.known=EDGES.slice();s.turns=2;
  assert.ok(powerDirections(s).includes('E'));n=act(s,{type:'power',dir:'E'});
- assert.ok(n.wallSwap);assert.ok(n.wallSwap.edges.every(k=>!['0-1','1-2'].includes(k)));assert.equal(n.players[0].pos,2);assert.equal(n.players[1].pos,3);
+ assert.equal(n.wallSwap,null);assert.equal(n.turn,0);assert.equal(n.players[0].pos,2);assert.equal(n.players[1].pos,3);n=act(n,{type:'hint'});assert.ok(n.wallSwap);assert.ok(n.wallSwap.edges.every(k=>!['0-1','1-2'].includes(k)));
 });
 test('physical-board independent ledger stays synchronized on reported card in every difficulty/cadence and player count',()=>{
  let swaps=0,powers=0,steps=0,knownSteps=0;

@@ -39,7 +39,7 @@ test('extension settings, action labels, and cinematic labels are localized',()=
  ['Eine kleine Maus mit großer Kraft.','A little mouse with great power.','Un ratoncito con un gran poder.'],
  ['Hasensprung!','Hare hop!','¡Salto de liebre!'],
  ['Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.','Mice can slip through a known wall or hare window once.','Los ratones pueden atravesar una vez un muro conocido o una ventana de liebre.'],
- ['Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren.','Hares can jump two known spaces once, but not through closed magic doors.','Las liebres pueden saltar dos casillas conocidas una vez, pero no atravesar puertas mágicas cerradas.'],
+ ['Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren. Springen sie zu Zugbeginn, dürfen sie danach noch einen normalen Schritt machen.','Hares can jump two known spaces once, but not through closed magic doors. If they jump at the start of their turn, they may then take one normal step.','Las liebres pueden saltar dos casillas conocidas una vez, pero no atravesar puertas mágicas cerradas. Si saltan al inicio de su turno, después pueden dar un paso normal.'],
  ['Tauscht diese beiden Wandteile wieder zurück. Falls ihr sie bereits zurückgetauscht habt, prüft die Angaben.','Swap these two wall pieces back. If you have already restored them, check the instructions.','Volved a intercambiar estas dos piezas de pared. Si ya las habéis restaurado, comprobad las indicaciones.'],
  ['Mit einem Satz weiter!','Onward in one big leap!','¡Adelante de un gran salto!']
  ];

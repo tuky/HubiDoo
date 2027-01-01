@@ -1,5 +1,5 @@
 // Independent, hand-translated app and narration vocabularies. No original-game text or recordings.
-import {BOARD,LAND,positionLabel,location,coordinates} from './board.mjs?hubidoo-release=v0.5.2';
+import {BOARD,LAND,positionLabel,location,coordinates} from './board.mjs?hubidoo-release=v0.5.3';
 export const LANGUAGES=Object.freeze([{id:'de',label:'Deutsch',locale:'de-DE'},{id:'en',label:'English',locale:'en-US'},{id:'es',label:'Español',locale:'es-ES'}].map(Object.freeze));
 export const languageLocale=lang=>LANGUAGES.find(l=>l.id===lang)?.locale||'de-DE';
 const rows=[
@@ -137,7 +137,7 @@ const rows=[
  ['Hasensprung!','Hare hop!','¡Salto de liebre!'],
  ['Mit einem Satz weiter!','Onward in one big leap!','¡Adelante de un gran salto!'],
  ['Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.','Mice can slip through a known wall or hare window once.','Los ratones pueden atravesar una vez un muro conocido o una ventana de liebre.'],
- ['Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren.','Hares can jump two known spaces once, but not through closed magic doors.','Las liebres pueden saltar dos casillas conocidas una vez, pero no atravesar puertas mágicas cerradas.'],
+ ['Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren. Springen sie zu Zugbeginn, dürfen sie danach noch einen normalen Schritt machen.','Hares can jump two known spaces once, but not through closed magic doors. If they jump at the start of their turn, they may then take one normal step.','Las liebres pueden saltar dos casillas conocidas una vez, pero no atravesar puertas mágicas cerradas. Si saltan al inicio de su turno, después pueden dar un paso normal.'],
  ['Tauscht diese beiden Wandteile wieder zurück. Falls ihr sie bereits zurückgetauscht habt, prüft die Angaben.','Swap these two wall pieces back. If you have already restored them, check the instructions.','Volved a intercambiar estas dos piezas de pared. Si ya las habéis restaurado, comprobad las indicaciones.'],
 ];
 const UI=new Map(rows.map(([de,en,es])=>[de,{en,es}]));

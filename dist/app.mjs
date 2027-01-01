@@ -1,10 +1,10 @@
-import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit,powerDirections,powerDestination} from './engine.mjs?hubidoo-release=v0.5.2';
-import {play,stop} from './audio.mjs?hubidoo-release=v0.5.2';
-import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs?hubidoo-release=v0.5.2';
-import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.5.2';
-import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.5.2';
-import {SCENES,sceneFor,createCinematics} from './cinematics.mjs?hubidoo-release=v0.5.2';
-import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs?hubidoo-release=v0.5.2';
+import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit,powerDirections,powerDestination} from './engine.mjs?hubidoo-release=v0.5.3';
+import {play,stop} from './audio.mjs?hubidoo-release=v0.5.3';
+import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs?hubidoo-release=v0.5.3';
+import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.5.3';
+import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.5.3';
+import {SCENES,sceneFor,createCinematics} from './cinematics.mjs?hubidoo-release=v0.5.3';
+import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs?hubidoo-release=v0.5.3';
 
 const store='spukkompass-v1',historyStore='hubidoo-history-v1',swapStore='hubidoo-wall-swap-v1';
 const screen=document.querySelector('#screen');
@@ -90,7 +90,7 @@ function powerPanel(){
   const p=state.players[state.turn],dest=powerDestination(state,powerChoice);
   return `<div class="power-panel power-confirm"><strong>${esc(name(p))} · ${T('Zauberkraft')}</strong><p>${T('{from} → {to}',{from:position(p.pos),to:position(dest)})}</p><p>${T('Diese Zauberkraft darfst du nur einmal einsetzen.')}</p><button class="primary" id="confirm-power">${T('Jetzt zaubern')}</button><button class="quiet" id="cancel-power">${T('Zauberkraft abbrechen')}</button></div>`
  }
- return `<div class="power-panel">${powerMode?`<strong>${T('Wählt eine Richtung für die Zauberkraft.')}</strong><small>${T(kind==='mouse'?'Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.':'Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren.')}</small><button class="quiet" id="cancel-power">${T('Zauberkraft abbrechen')}</button>`:`<button id="power" class="quiet" ${spent||!dirs.length?'disabled':''} aria-pressed="false">${T(spent?'Zauberkraft verbraucht':'✨ Zauberkraft')}</button>${!spent&&!dirs.length?`<small>${T('Keine Zauberkraft in dieser Position möglich.')}</small>`:''}`}</div>`
+ return `<div class="power-panel">${powerMode?`<strong>${T('Wählt eine Richtung für die Zauberkraft.')}</strong><small>${T(kind==='mouse'?'Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.':'Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren. Springen sie zu Zugbeginn, dürfen sie danach noch einen normalen Schritt machen.')}</small><button class="quiet" id="cancel-power">${T('Zauberkraft abbrechen')}</button>`:`<button id="power" class="quiet" ${spent||!dirs.length?'disabled':''} aria-pressed="false">${T(spent?'Zauberkraft verbraucht':'✨ Zauberkraft')}</button>${!spent&&!dirs.length?`<small>${T('Keine Zauberkraft in dieser Position möglich.')}</small>`:''}`}</div>`
 }
 
 
@@ -222,7 +222,7 @@ function setup(){
  <section class="extensions"><h2>✨ ${T('Spiel-Erweiterungen')}</h2><p class="note">${T('Optional: beliebig kombinierbar. Ohne Erweiterungen spielt ihr wie bisher.')}</p>
  ${configSelect('wanderingWalls','Wandernde Wände',[['off','Aus'],['occasional','Gelegentlich'],['regular','Regelmäßig'],['chaos','Chaos']])}<p class="note">${T('Alle 9, 6 oder 3 abgeschlossenen Züge können zwei bekannte Wände ihre Plätze tauschen, wenn das Haus lösbar bleibt.')}</p>
  <label class="effect-check"><input type="checkbox" data-extension="twinGhost" ${options.twinGhost?'checked':''}><span><strong>${T('Zwillingsgeister')}</strong><small>${T('Entdeckt zwei Geister nacheinander.')} ${T('Für die zweite Jagd beginnt die Zeit von vorne.')}</small></span></label>
- <label class="effect-check"><input type="checkbox" data-extension="enchantedFigures" ${options.enchantedFigures?'checked':''}><span><strong>${T('Verzauberte Figuren')}</strong><small>${T('Jede Figur bekommt eine besondere Fähigkeit pro Spiel.')} ${T('Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.')} ${T('Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren.')}</small></span></label></section>
+ <label class="effect-check"><input type="checkbox" data-extension="enchantedFigures" ${options.enchantedFigures?'checked':''}><span><strong>${T('Verzauberte Figuren')}</strong><small>${T('Jede Figur bekommt eine besondere Fähigkeit pro Spiel.')} ${T('Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.')} ${T('Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren. Springen sie zu Zugbeginn, dürfen sie danach noch einen normalen Schritt machen.')}</small></span></label></section>
  <button id="start" class="primary">${T('Spukhaus öffnen')}</button><div id="toast" role="status"></div>
  <details class="details"><summary>${T('So passt es zum Brett')}</summary>${T('Brettprofil: Neuauflage 24999, geprüft anhand der Aufbauabbildung der offiziellen Anleitung. Grün oben links, Rot oben rechts. Meer oben, Wald rechts, Berge unten und Dorf links. Der Kompass nutzt Tierbilder und Startfelder. Die Spielregeln und Ansagen sind eine eigenständige Variante, keine exakte Firmware-Kopie. Die App verwendet keine Originalaufnahmen.')}</details></section>`;
  screen.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected.has(b.dataset.id)?selected.delete(b.dataset.id):selected.add(b.dataset.id);if(!selected.has(first))first=[...selected][0]??'';setup()});

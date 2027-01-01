@@ -2,6 +2,11 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.5.3
+
+- EN: A hare's magical jump at the start of its turn grants one further normal step. If used as the ordinary bonus step it ends the turn; discovering or catching the ghost still stops movement. 91 tests.
+- DE: Beginnt ein Hase seinen Zug mit dem Zaubersprung, darf er anschließend einen normalen Schritt machen. Als regulärer Extraschritt beendet der Sprung den Zug; ein Geisterfund oder Fang beendet den Zug weiterhin sofort. 91 Tests.
+
 ## 0.5.2
 
 - EN: Prevent wall swaps involving any edge attempted or crossed during the current turn (including bonus steps and powers). No swap on first ghost encounter or twin-hunt transition. An explicit board checkpoint marks both wall slots, shows before/after types and exact figure positions, hides directional controls until confirmed, and suppresses completed swap commands on replay. Magical powers require destination confirmation. 87 tests, including 648 independent physical-board simulation trajectories on the reported seed.
