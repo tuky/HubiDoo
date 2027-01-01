@@ -52,3 +52,5 @@
 .swap-positions{display:grid;gap:4px;margin:8px 0}
 .swap-positions span{font-size:.8rem;border-left:3px solid var(--actor);padding:3px 6px}
 .power-confirm .primary{margin-bottom:8px}
+.power-remaining{display:block;color:var(--gold);font-weight:700;font-size:.8rem;margin-bottom:4px}
+.dir .power-direction{font-size:.64rem;color:var(--gold);font-weight:750}

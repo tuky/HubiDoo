@@ -9,6 +9,7 @@ test('extension cinematics use only public event keys, respect main milestones a
     [['extension-twin-start'],'twin'],
     [['extension-mouse-power'],'mouse'],
     [['extension-hare-power'],'hare'],
+    [['extension-hare-wall'],'hare'],
     [['extension-twin-win'],'win'],
     [['extension-twin-found'],'found'],
     [['extension-twin-moved'],'escape'],

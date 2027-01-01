@@ -2,6 +2,11 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.5.4
+
+- EN: A hare chooses once per game between a single hop over one known ordinary blocking wall or a double jump through two known hare-passable passages. Mice have two uses each. Closed magic doors remain blocked. The compass labels the legal power per direction and displays remaining charges. Three new original voice clips (DE/EN/ES). 95 tests.
+- DE: Jeder Hase wählt einmal pro Partie zwischen einem einzelnen Wandsprung über eine bekannte blockierende Wand oder einem Doppelsprung durch zwei bekannte passierbare Durchgänge. Jede Maus hat zwei Einsätze. Geschlossene Zaubertüren bleiben gesperrt. Der Kompass zeigt die zulässige Kraft je Richtung und verbleibende Einsätze. Drei neue eigene Sprachclips (DE/EN/ES). 95 Tests.
+
 ## 0.5.3
 
 - EN: A hare's magical jump at the start of its turn grants one further normal step. If used as the ordinary bonus step it ends the turn; discovering or catching the ghost still stops movement. 91 tests.

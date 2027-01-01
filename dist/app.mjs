@@ -1,10 +1,10 @@
-import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit,powerDirections,powerDestination} from './engine.mjs?hubidoo-release=v0.5.3';
-import {play,stop} from './audio.mjs?hubidoo-release=v0.5.3';
-import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs?hubidoo-release=v0.5.3';
-import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.5.3';
-import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.5.3';
-import {SCENES,sceneFor,createCinematics} from './cinematics.mjs?hubidoo-release=v0.5.3';
-import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs?hubidoo-release=v0.5.3';
+import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit,powerDirections,powerMove,powerRemaining} from './engine.mjs?hubidoo-release=v0.5.4';
+import {play,stop} from './audio.mjs?hubidoo-release=v0.5.4';
+import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs?hubidoo-release=v0.5.4';
+import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.5.4';
+import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.5.4';
+import {SCENES,sceneFor,createCinematics} from './cinematics.mjs?hubidoo-release=v0.5.4';
+import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs?hubidoo-release=v0.5.4';
 
 const store='spukkompass-v1',historyStore='hubidoo-history-v1',swapStore='hubidoo-wall-swap-v1';
 const screen=document.querySelector('#screen');
@@ -56,7 +56,8 @@ function pendingSwap(){
 function saveSwap(){try{localStorage.setItem(swapStore,JSON.stringify({ack:swapAck,reverse:reverseSwap}))}catch{}}
 function powerEnabled(){return !!state?.options?.enchantedFigures}
 function validPowers(){return powerEnabled()&&!ended()?powerDirections(state):[]}
-function powerSpent(){return state?.powerUsed?.includes(state.players[state.turn].id)}
+function powerSpent(){return !powerRemaining(state)}
+const powerName=mode=>mode==='double'?'Doppelsprung':mode==='single'?'Wandsprung':'Durchschlüpfen';
 function swapPosition(p){return position(p)}
 // The visible result always identifies the actor (not the next player) and
 // the exact physical destination. The history contains the pre-action state.
@@ -87,10 +88,10 @@ function powerPanel(){
  if(!powerEnabled()||ended())return '';
  const dirs=validPowers(),spent=powerSpent(),kind=state.players[state.turn].kind;
  if(powerMode&&powerChoice&&dirs.includes(powerChoice)){
-  const p=state.players[state.turn],dest=powerDestination(state,powerChoice);
-  return `<div class="power-panel power-confirm"><strong>${esc(name(p))} · ${T('Zauberkraft')}</strong><p>${T('{from} → {to}',{from:position(p.pos),to:position(dest)})}</p><p>${T('Diese Zauberkraft darfst du nur einmal einsetzen.')}</p><button class="primary" id="confirm-power">${T('Jetzt zaubern')}</button><button class="quiet" id="cancel-power">${T('Zauberkraft abbrechen')}</button></div>`
+  const p=state.players[state.turn],move=powerMove(state,powerChoice),dest=move.dest;
+  return `<div class="power-panel power-confirm"><strong>${esc(name(p))} · ${T(powerName(move.mode))}</strong><p>${T('{from} → {to}',{from:position(p.pos),to:position(dest)})}</p><p>${T('Verbleibend nach dem Einsatz: {n}',{n:powerRemaining(state)-1})}</p><button class="primary" id="confirm-power">${T('Jetzt zaubern')}</button><button class="quiet" id="cancel-power">${T('Zauberkraft abbrechen')}</button></div>`
  }
- return `<div class="power-panel">${powerMode?`<strong>${T('Wählt eine Richtung für die Zauberkraft.')}</strong><small>${T(kind==='mouse'?'Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.':'Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren. Springen sie zu Zugbeginn, dürfen sie danach noch einen normalen Schritt machen.')}</small><button class="quiet" id="cancel-power">${T('Zauberkraft abbrechen')}</button>`:`<button id="power" class="quiet" ${spent||!dirs.length?'disabled':''} aria-pressed="false">${T(spent?'Zauberkraft verbraucht':'✨ Zauberkraft')}</button>${!spent&&!dirs.length?`<small>${T('Keine Zauberkraft in dieser Position möglich.')}</small>`:''}`}</div>`
+ return `<div class="power-panel"><small class="power-remaining">${T('{n} von {max} Zauberkräften übrig',{n:powerRemaining(state),max:kind==='mouse'?2:1})}</small>${powerMode?`<strong>${T('Wählt eine Richtung für die Zauberkraft.')}</strong><small>${T(kind==='mouse'?'Mäuse dürfen zweimal durch eine bekannte Mauer oder ein Hasenfenster schlüpfen.':'Hasen wählen einmal pro Spiel: Wandsprung über eine bekannte blockierende Wand oder Doppelsprung durch zwei bekannte, passierbare Durchgänge. Nach dem Doppelsprung zu Zugbeginn ist noch ein normaler Schritt erlaubt. Geschlossene Zaubertüren bleiben gesperrt.')}</small><button class="quiet" id="cancel-power">${T('Zauberkraft abbrechen')}</button>`:`<button id="power" class="quiet" ${spent||!dirs.length?'disabled':''} aria-pressed="false">${T(spent?'Zauberkraft verbraucht':'✨ Zauberkraft')}</button>${!spent&&!dirs.length?`<small>${T('Keine Zauberkraft in dieser Position möglich.')}</small>`:''}`}</div>`
 }
 
 
@@ -222,7 +223,7 @@ function setup(){
  <section class="extensions"><h2>✨ ${T('Spiel-Erweiterungen')}</h2><p class="note">${T('Optional: beliebig kombinierbar. Ohne Erweiterungen spielt ihr wie bisher.')}</p>
  ${configSelect('wanderingWalls','Wandernde Wände',[['off','Aus'],['occasional','Gelegentlich'],['regular','Regelmäßig'],['chaos','Chaos']])}<p class="note">${T('Alle 9, 6 oder 3 abgeschlossenen Züge können zwei bekannte Wände ihre Plätze tauschen, wenn das Haus lösbar bleibt.')}</p>
  <label class="effect-check"><input type="checkbox" data-extension="twinGhost" ${options.twinGhost?'checked':''}><span><strong>${T('Zwillingsgeister')}</strong><small>${T('Entdeckt zwei Geister nacheinander.')} ${T('Für die zweite Jagd beginnt die Zeit von vorne.')}</small></span></label>
- <label class="effect-check"><input type="checkbox" data-extension="enchantedFigures" ${options.enchantedFigures?'checked':''}><span><strong>${T('Verzauberte Figuren')}</strong><small>${T('Jede Figur bekommt eine besondere Fähigkeit pro Spiel.')} ${T('Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.')} ${T('Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren. Springen sie zu Zugbeginn, dürfen sie danach noch einen normalen Schritt machen.')}</small></span></label></section>
+ <label class="effect-check"><input type="checkbox" data-extension="enchantedFigures" ${options.enchantedFigures?'checked':''}><span><strong>${T('Verzauberte Figuren')}</strong><small>${T('Jede Figur bekommt eine besondere Fähigkeit.')} ${T('Mäuse dürfen zweimal durch eine bekannte Mauer oder ein Hasenfenster schlüpfen.')} ${T('Hasen wählen einmal pro Spiel: Wandsprung über eine bekannte blockierende Wand oder Doppelsprung durch zwei bekannte, passierbare Durchgänge. Nach dem Doppelsprung zu Zugbeginn ist noch ein normaler Schritt erlaubt. Geschlossene Zaubertüren bleiben gesperrt.')}</small></span></label></section>
  <button id="start" class="primary">${T('Spukhaus öffnen')}</button><div id="toast" role="status"></div>
  <details class="details"><summary>${T('So passt es zum Brett')}</summary>${T('Brettprofil: Neuauflage 24999, geprüft anhand der Aufbauabbildung der offiziellen Anleitung. Grün oben links, Rot oben rechts. Meer oben, Wald rechts, Berge unten und Dorf links. Der Kompass nutzt Tierbilder und Startfelder. Die Spielregeln und Ansagen sind eine eigenständige Variante, keine exakte Firmware-Kopie. Die App verwendet keine Originalaufnahmen.')}</details></section>`;
  screen.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected.has(b.dataset.id)?selected.delete(b.dataset.id):selected.add(b.dataset.id);if(!selected.has(first))first=[...selected][0]??'';setup()});
@@ -256,7 +257,7 @@ function grid(swap=null){
 }
 function actionLabel(entry){
  const a=entry.action;
- if(a.type==='power')return tr('Zauberkraft Richtung {land}',{land:land(a.dir)});
+ if(a.type==='power')return a.mode?tr(powerName(a.mode))+' · '+land(a.dir):tr('Zauberkraft Richtung {land}',{land:land(a.dir)});
  if(a.type==='move')return tr('Bewegung Richtung {land}',{land:land(a.dir)});
  if(a.type==='hint')return tr('Tipp / Wachen');
  if(a.type==='correction')return tr('Position korrigiert');
@@ -280,7 +281,7 @@ function render(){
  <div class="team compass-team" role="group" aria-label="${T('Position der Figuren abfragen')}">${FIGURES.map(q=>{const on=state.players.find(v=>v.id===q.id);return `<button data-loc="${q.id}" style="--color:${q.color}" ${on?'':'disabled'} class="team-key ${q.id===p.id&&!done&&!pending?'selected':''}" aria-label="${T(on?'{player}, Position ansagen':'{player} spielt nicht mit',{player:name(q)})}"><span>${q.icon}</span><small>${esc(name(q))}</small></button>`}).join('')}</div>
  ${swapPanel()}
  ${!pending&&extensionActive()?movementPanel():''}
- <div ${pending?'hidden':''} class="compass-shell ${powerMode?'power-mode':''}"><div class="compass" aria-label="${T('Richtung wählen')}">${[['N','north','↑'],['W','west','←'],['E','east','→'],['S','south','↓']].map(([d,c,a])=>`<button class="dir ${c}" data-dir="${d}" aria-label="${T(powerMode?'Zauberkraft Richtung {land}':'Richtung {land}',{land:land(d)})}" ${done?'disabled':''}><span class="land-icon">${LAND[d].icon}</span><small>${a} ${esc(land(d))}</small></button>`).join('')}
+ <div ${pending?'hidden':''} class="compass-shell ${powerMode?'power-mode':''}"><div class="compass" aria-label="${T('Richtung wählen')}">${[['N','north','↑'],['W','west','←'],['E','east','→'],['S','south','↓']].map(([d,c,a])=>`<button class="dir ${c}" data-dir="${d}" aria-label="${T(powerMode?'Zauberkraft Richtung {land}':'Richtung {land}',{land:land(d)})}" ${done?'disabled':''}><span class="land-icon">${LAND[d].icon}</span><small>${a} ${esc(land(d))}</small>${powerMode&&validPowers().includes(d)?`<small class="power-direction">${T(powerName(powerMove(state,d).mode))}</small>`:''}</button>`).join('')}
  <button class="center" id="hint" aria-label="${T(guard?(state.options?.twinGhost?'Geist bewachen und stehen bleiben; länger halten zum Wiederholen':'Hubi bewachen und stehen bleiben; länger halten zum Wiederholen'):'Tier um Tipp bitten; länger halten zum Wiederholen')}" ${done?'disabled':''}>?<small>${T(guard?(state.options?.twinGhost&&state.ghostStage===2?'Zwilling bewachen':'Wachen'):'Tipp')}</small></button></div></div>
  ${pending?'':powerPanel()}<div class="action-hint"></div><p class="notice play-notice" role="status" aria-live="polite">${esc(notice())}</p><div id="toast" role="status"></div>
  <div class="utility"><button id="repeat" class="quiet">${T('🔊 Wiederholen')}</button><button id="skip" class="quiet" disabled>${T('⏭ Ansage überspringen')}</button><button id="undo" class="quiet" ${history.entries.length?'':'disabled'}>↶ ${T('Rückgängig')}</button><button id="map-toggle" class="quiet" aria-expanded="${mapOpen}">🗺️ ${T(mapOpen?'Plan ausblenden':'Spielplan')}</button><button id="new" class="quiet">${T('Neues Spiel')}</button></div></section>
@@ -305,7 +306,7 @@ function render(){
  screen.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{if(busy||pendingSwap())return;if(powerMode){if(validPowers().includes(b.dataset.dir)){powerChoice=b.dataset.dir;render()}}else apply({type:'move',dir:b.dataset.dir})});
  const power=document.querySelector('#power');if(power)power.onclick=()=>{if(!busy&&!pendingSwap()&&validPowers().length){powerMode=true;powerChoice=null;render()}};
  const cancel=document.querySelector('#cancel-power');if(cancel)cancel.onclick=()=>{powerMode=false;powerChoice=null;render()};
- const confirmPower=document.querySelector('#confirm-power');if(confirmPower)confirmPower.onclick=()=>{if(!busy&&powerChoice)apply({type:'power',dir:powerChoice})};
+ const confirmPower=document.querySelector('#confirm-power');if(confirmPower)confirmPower.onclick=()=>{if(!busy&&powerChoice){const move=powerMove(state,powerChoice);if(move)apply({type:'power',dir:powerChoice,mode:move.mode})}};
  const ack=document.querySelector('#swap-ack');if(ack)ack.onclick=()=>{if(busy||!pendingSwap())return;if(reverseSwap){reverseSwap=null}else{const sw=currentSwap();if(sw)swapAck=swapKey(sw)}saveSwap();busy=true;render();const p=state.players[state.turn];speak(p.name+' ist dran.',['figure-'+p.id,'next'],false,650)};
  const swapReplay=document.querySelector('#swap-repeat');if(swapReplay)swapReplay.onclick=replay;
  const swapSkip=document.querySelector('#swap-skip');if(swapSkip)swapSkip.onclick=()=>{if(playing)cancelSpeech()};

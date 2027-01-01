@@ -1,4 +1,4 @@
-import {BOARD_EDITION,BOARD,LAND,location,locationKey,hintAnimal,hintKey,useColor} from './board.mjs?hubidoo-release=v0.5.3';
+import {BOARD_EDITION,BOARD,LAND,location,locationKey,hintAnimal,hintKey,useColor} from './board.mjs?hubidoo-release=v0.5.4';
 export const FIGURES = [
  {id:'green',name:'Grüner Hase',kind:'hare',pos:0,icon:'🐰',color:'#67c995'},
  {id:'red',name:'Rote Maus',kind:'mouse',pos:3,icon:'🐭',color:'#ff827f'},
@@ -53,21 +53,33 @@ function step(pos,d){
  const x=pos%4+({E:1,W:-1}[d]||0),y=Math.floor(pos/4)+({N:-1,S:1}[d]||0);
  return x>=0&&x<4&&y>=0&&y<4?x+4*y:null;
 }
-export function powerDestination(s,d){
- const p=s.players[s.turn],a=step(p.pos,d);
- if(a===null)return null;
+// Power usages are per figure. Keep the existing array of figure IDs so
+// old saved games remain readable; a mouse may now occur twice.
+export function powerRemaining(s,id=s?.players?.[s.turn]?.id){
+ const p=s?.players?.find(q=>q.id===id);
+ return p?Math.max(0,(p.kind==='mouse'?2:1)-(s.powerUsed??[]).filter(v=>v===id).length):0;
+}
+export function powerMove(s,d){
+ const p=s?.players?.[s.turn];if(!p)return null;
+ const a=step(p.pos,d);if(a===null)return null;
  const edge=key(p.pos,a),type=s.walls[edge];
  if(!s.known.includes(edge))return null;
- if(p.kind==='mouse')return type!=='open'&&type!=='mouse'&&type!=='door'&&TYPES[type]?a:null;
+ const passable=k=>s.walls[k]==='open'||s.walls[k]===p.kind||(s.walls[k]==='door'&&s.opened.includes(k));
+ const blocked=type==='wall'||(p.kind==='hare'?type==='mouse':type==='hare');
+ if(p.kind==='mouse')return blocked?{mode:'slip',dest:a,distance:1}:null;
+ // A hare can jump ONE otherwise blocked ordinary known wall. It never
+ // jumps two blocked edges. Magic doors retain their cooperative rule.
+ if(blocked)return {mode:'single',dest:a,distance:1};
+ if(!passable(edge))return null;
  const b=step(a,d);if(b===null)return null;
  const other=key(a,b);
- if(!s.known.includes(other))return null;
- if([edge,other].some(k=>s.walls[k]==='door'&&!s.opened.includes(k)))return null;
- return b;
+ if(!s.known.includes(other)||!passable(other))return null;
+ return {mode:'double',dest:b,distance:2};
 }
+export function powerDestination(s,d){return powerMove(s,d)?.dest??null}
 export function powerDirections(s){
- if(!s||!normalizeOptions(s.options).enchantedFigures||!['search','chase'].includes(s.phase)||!s.players?.[s.turn]||(s.powerUsed??[]).includes(s.players[s.turn].id))return [];
- return DIRECTIONS.filter(d=>powerDestination(s,d)!==null);
+ if(!s||!normalizeOptions(s.options).enchantedFigures||!['search','chase'].includes(s.phase)||!s.players?.[s.turn]||!powerRemaining(s))return [];
+ return DIRECTIONS.filter(d=>powerMove(s,d)!==null);
 }
 // Only known ordinary wall pieces may trade places; the physical board
 // remains the same inventory and both species retain a closed-door route.
@@ -128,7 +140,7 @@ export function newGame({seed,level,ids,first,options}){
  return {v:1,boardEdition:BOARD_EDITION,seed,level,players,turn:players.findIndex(p=>p.id===first),walls,known:[],opened:[],asked:[],askedDoor:[],doorHintTarget:null,askedGhost:[],lastGhostMoveTurn:0,options:normalizeOptions(options),phase:'search',ghost:null,seenGhost:false,ghostMoves:0,pinned:0,turns:0,chaseTurns:0,extraMoveUsed:false,wallSwap:null,ghostStage:1,firstHuntTurns:0,powerUsed:[],turnTouched:[],notice:'Auf ins Spukhaus! Findet die Zaubertür'+(level>1?'en':'')+'. '+p.name+' beginnt.',audio:['begin',level===1?'door-search':'door-search-plural',f(p),'starts']};
 }
 export function act(prev,action){
- if(action.type==='power'&&!powerDirections(prev).includes(action.dir))return structuredClone(prev);
+ if(action.type==='power'&&(!powerDirections(prev).includes(action.dir)||(action.mode!==undefined&&powerMove(prev,action.dir)?.mode!==action.mode)))return structuredClone(prev);
  const s=structuredClone(prev);
  // Older saves did not track the extra step; their last ordinary bonus announcement does.
  if(['win','lost'].includes(s.phase))return s;
@@ -147,13 +159,13 @@ export function act(prev,action){
  const ghostHint=()=>{const colored=clueColored(s),twin=s.ghostStage===2;msg+='Ganz leise! '+(twin?'Hubis Zwilling':'Hubi')+' wurde gerade bei '+hintAnimal(s.ghost,colored)+' gesehen. ';clips.push(twin?'extension-twin-hint':'hint-ghost-animal',hintKey(s.ghost,colored))};
  const choose=a=>a[Math.floor(rng((s.seed^Math.imul(s.turns+1,0x9E3779B9)^s.ghostMoves)>>>0)()*a.length)];
  if(action.type==='power'){
- const dest=powerDestination(s,action.dir),via=step(p.pos,action.dir);s.turnTouched.push(key(p.pos,via));if(via!==dest)s.turnTouched.push(key(via,dest));s.powerUsed.push(p.id);p.pos=dest;
- msg=p.name+' setzt die Zauberkraft ein und landet '+location(dest)+'. ';clips.push(f(p),'land-'+action.dir,p.kind==='mouse'?'extension-mouse-power':'extension-hare-power',locationKey(dest));
+ const ability=powerMove(s,action.dir),dest=ability.dest,via=step(p.pos,action.dir);s.turnTouched.push(key(p.pos,via));if(via!==dest)s.turnTouched.push(key(via,dest));s.powerUsed.push(p.id);p.pos=dest;
+ msg=p.name+(ability.mode==='single'?' hüpft über die Wand':ability.mode==='double'?' hüpft zwei Felder weit':' schlüpft durch die Wand')+' und landet '+location(dest)+'. ';clips.push(f(p),'land-'+action.dir,ability.mode==='slip'?'extension-mouse-power':ability.mode==='single'?'extension-hare-wall':'extension-hare-power',locationKey(dest));
  // A hare's two-room jump replaces one normal movement, not the whole turn.
  // If used as the first action, grant the usual one continuation; if used
  // as the bonus action, the hare has already covered three rooms. The
  // first ghost encounter / catch logic below still overrides continuation.
- repeat=p.kind==='hare'&&!s.extraMoveUsed;
+ repeat=ability.mode==='double'&&!s.extraMoveUsed;
  }else if(action.type==='move'){
  const d=action.dir, x=p.pos%4,y=Math.floor(p.pos/4),dx={N:0,S:0,W:-1,E:1}[d],dy={N:-1,S:1,W:0,E:0}[d];
  if(dx===undefined||x+dx<0||x+dx>3||y+dy<0||y+dy>3){s.notice='Hier ist die Außenwand. '+p.name+' darf noch einmal.';s.audio=['outer-wall',f(p),'continue'];return s}

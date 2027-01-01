@@ -41,20 +41,20 @@ test('twin clue, found and guard audio and no immediate escape',()=>{
  n.turn=0;const guard=act(n,{type:'hint'});assert.ok(guard.audio.includes('extension-twin-guard'));
  s.players[0].pos=0;s.players[1].pos=3;assert.ok(act(s,{type:'hint'}).audio.includes('extension-twin-hint'));
 });
-test('mouse crosses only known, otherwise blocked non-door wall, spends once, no extra bonus',()=>{
+test('mouse crosses only known, otherwise blocked non-door walls, twice per game, no extra bonus',()=>{
  let s=game({enchantedFigures:true});s.turn=1;const edge=key(3,2);s.walls[edge]='hare';
  assert.deepEqual(powerDirections(s),[]);assert.deepEqual(act(s,{type:'power',dir:'W'}),s);
  s.known.push(edge);assert.deepEqual(powerDirections(s),['W']);const n=act(s,{type:'power',dir:'W'});assert.equal(n.players[1].pos,2);assert.deepEqual(n.powerUsed,['red']);assert.equal(n.turn,0);assert.equal(n.turns,1);assert.ok(n.audio.includes('extension-mouse-power'));assert.ok(n.audio.includes(locationKey(2)));assert.ok(!n.audio.includes('insert'));assert.deepEqual(n.known,s.known);
- n.turn=1;assert.deepEqual(powerDirections(n),[]);assert.deepEqual(act(n,{type:'power',dir:'W'}),n);
+ n.turn=1;assert.deepEqual(powerDirections(n),['E']);const twice=act(n,{type:'power',dir:'E'});assert.deepEqual(twice.powerUsed,['red','red']);twice.turn=1;assert.deepEqual(powerDirections(twice),[]);assert.deepEqual(act(twice,{type:'power',dir:'W'}),twice);
  s.walls[edge]='door';assert.deepEqual(powerDirections(s),[]);s.opened.push(edge);assert.deepEqual(powerDirections(s),[]);
  s.walls[edge]='open';assert.deepEqual(powerDirections(s),[]);
 });
-test('hare jumps in straight line across exactly two known non-door or opened-door edges',()=>{
- const s=game({enchantedFigures:true});const a=key(0,1),b=key(1,2);s.walls[a]='wall';s.walls[b]='mouse';s.known.push(a);
+test('hare jumps in a straight line across exactly two known hare-passable edges',()=>{
+ const s=game({enchantedFigures:true});const a=key(0,1),b=key(1,2);s.walls[a]='hare';s.walls[b]='open';s.known.push(a);
  assert.deepEqual(powerDirections(s),[]);s.known.push(b);assert.deepEqual(powerDirections(s),['E']);s.walls[b]='door';assert.deepEqual(powerDirections(s),[]);s.opened.push(b);assert.deepEqual(powerDirections(s),['E']);
  const n=act(s,{type:'power',dir:'E'});assert.equal(n.players[0].pos,2);assert.deepEqual(n.powerUsed,['green']);assert.equal(n.turn,0);assert.equal(n.extraMoveUsed,true);assert.deepEqual(n.known,s.known);assert.ok(n.audio.includes('extension-hare-power'));assert.ok(n.audio.includes('continue'));assert.ok(!n.audio.includes('insert'));
 });
 test('power can catch ghost or start twin; all extensions serialize and compose deterministically',()=>{
- const s=hunt(game({enchantedFigures:true,twinGhost:true,wanderingWalls:'chaos'}));s.players[0].pos=0;s.players[1].pos=2;s.ghost=2;s.walls[key(0,1)]='wall';s.walls[key(1,2)]='mouse';s.known=EDGES.slice();s.turns=2;
+ const s=hunt(game({enchantedFigures:true,twinGhost:true,wanderingWalls:'chaos'}));s.players[0].pos=0;s.players[1].pos=2;s.ghost=2;s.walls[key(0,1)]='hare';s.walls[key(1,2)]='open';s.known=EDGES.slice();s.turns=2;
  const n=act(s,{type:'power',dir:'E'});assert.equal(n.ghostStage,2);assert.equal(n.phase,'chase');assert.equal(n.wallSwap,null);assert.deepEqual(n.powerUsed,['green']);assert.equal(n.turns,3);assert.deepEqual(n,copy(n));assert.deepEqual(n,act(copy(s),{type:'power',dir:'E'}));
 });

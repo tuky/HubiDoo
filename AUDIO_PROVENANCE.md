@@ -34,3 +34,7 @@ In v0.4.0 wurden die vier Tierstimmen und Hubi aus dem geprüften deutschen Pipe
 EN: 27 original event and location phrases per language (81 total), generated using the checksum-verified local DE/EN/ES Piper models described above and in AUDIO_LOCALES.md. They are packed into 23 additional compact MP3 sprites; previous voices and offsets are unchanged. All new segments were decoded and technically checked for bounds and clipping. See [reproduction instructions](tools/EXTENSION_AUDIO.txt) and [phrase vocabulary](tools/extension-phrases.json).
 
 DE: 27 eigens geschriebene Ereignis- und Ortsbausteine pro Sprache (81 insgesamt), mit denselben SHA-256-geprüften lokalen Piper-Modellen erzeugt. 23 zusätzliche kompakte MP3-Sprites, bisherige Stimmen und Offsets unverändert. Alle neuen Segmente auf Decodierbarkeit, Grenzen und Clipping geprüft. Siehe [Reproduktion](tools/EXTENSION_AUDIO.txt) und [Sprachbausteine](tools/extension-phrases.json).
+
+**v0.5.4:** One new original wall-hop phrase in each language (three clips), generated with the same checksum-verified models. Existing sprite files and offsets are unchanged; technical decoding and peak checks passed.
+
+**v0.5.4:** Je ein neuer eigener Wandsprung-Clip pro Sprache (drei Clips), mit denselben SHA-256-geprüften Modellen erzeugt. Vorhandene Sprites und Offsets unverändert; Decodierung und Pegel technisch geprüft.

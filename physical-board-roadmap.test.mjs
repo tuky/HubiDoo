@@ -45,7 +45,7 @@ test('physical-board independent ledger stays synchronized on reported card in e
      if(fresh&&!(type==='door'&&can))assert.ok(n.turn!==s.turn||['win','lost'].includes(n.phase));
     }
    }else if(a.type==='power'){
-    const via=step(from,a.dir);dest=p.kind==='hare'?step(via,a.dir):via;
+    const via=step(from,a.dir),type=physical[key(from,via)];dest=p.kind==='hare'&&(type==='open'||type==='hare'||type==='door'&&s.opened.includes(key(from,via)))?step(via,a.dir):via;
     assert.equal(powerDestination(s,a.dir),dest);touched.add(key(from,via));if(via!==dest)touched.add(key(via,dest));
     powers++;
    }

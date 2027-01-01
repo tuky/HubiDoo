@@ -619,6 +619,11 @@
       "file": "en-extension-06.mp3",
       "start": 0.0,
       "duration": 1.681625
+    },
+    "extension-hare-wall": {
+      "file": "en-extension-hare-wall-01.mp3",
+      "start": 0.0,
+      "duration": 2.818125
     }
   },
   "es": {
@@ -1241,6 +1246,11 @@
       "file": "es-extension-07.mp3",
       "start": 8.94575,
       "duration": 2.192438
+    },
+    "extension-hare-wall": {
+      "file": "es-extension-hare-wall-01.mp3",
+      "start": 0.0,
+      "duration": 3.78175
     }
   }
 }

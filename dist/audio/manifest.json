@@ -1715,5 +1715,12 @@
     "duration": 1.391375,
     "text": "dem gelben Startfeld",
     "mood": "neutral"
+  },
+  "extension-hare-wall": {
+    "file": "de-extension-hare-wall-01.mp3",
+    "start": 0.0,
+    "duration": 2.400167,
+    "text": "Hopp! Der Zauberhase hüpft über die Wand.",
+    "mood": "neutral"
   }
 }

@@ -14,7 +14,7 @@ test('extension settings, action labels, and cinematic labels are localized',()=
  ['Zwillingsgeister','Twin ghosts','Fantasmas gemelos'],
  ['Verzauberte Figuren','Enchanted figures','Figuras encantadas'],
  ['Entdeckt zwei Geister nacheinander.','Find two ghosts, one after the other.','Encontrad dos fantasmas, uno tras otro.'],
- ['Jede Figur bekommt eine besondere Fähigkeit pro Spiel.','Each figure gets one special ability per game.','Cada figura recibe una habilidad especial por partida.'],
+ ['Jede Figur bekommt eine besondere Fähigkeit.','Each figure gets a special ability.','Cada figura recibe una habilidad especial.'],
  ['Geist {n} von 2','Ghost {n} of 2','Fantasma {n} de 2'],
  ['Geist bewachen und stehen bleiben; länger halten zum Wiederholen','Guard the ghost and stay put; hold to repeat','Vigilar al fantasma y quedarse aquí; mantener pulsado para repetir'],
  ['✨ Zauberkraft','✨ Magic power','✨ Poder mágico'],
@@ -38,8 +38,8 @@ test('extension settings, action labels, and cinematic labels are localized',()=
  ['Mäusezauber!','Mouse magic!','¡Magia de ratón!'],
  ['Eine kleine Maus mit großer Kraft.','A little mouse with great power.','Un ratoncito con un gran poder.'],
  ['Hasensprung!','Hare hop!','¡Salto de liebre!'],
- ['Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.','Mice can slip through a known wall or hare window once.','Los ratones pueden atravesar una vez un muro conocido o una ventana de liebre.'],
- ['Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren. Springen sie zu Zugbeginn, dürfen sie danach noch einen normalen Schritt machen.','Hares can jump two known spaces once, but not through closed magic doors. If they jump at the start of their turn, they may then take one normal step.','Las liebres pueden saltar dos casillas conocidas una vez, pero no atravesar puertas mágicas cerradas. Si saltan al inicio de su turno, después pueden dar un paso normal.'],
+ ['Mäuse dürfen zweimal durch eine bekannte Mauer oder ein Hasenfenster schlüpfen.','Mice can slip through a known wall or hare window twice.','Los ratones pueden atravesar dos veces un muro conocido o una ventana de liebre.'],
+ ['Hasen wählen einmal pro Spiel: Wandsprung über eine bekannte blockierende Wand oder Doppelsprung durch zwei bekannte, passierbare Durchgänge. Nach dem Doppelsprung zu Zugbeginn ist noch ein normaler Schritt erlaubt. Geschlossene Zaubertüren bleiben gesperrt.','Hares choose once per game: jump over one known blocking wall or double jump through two known traversable passages. A double jump at the start of the turn permits one normal step afterwards. Closed magic doors remain blocked.','Las liebres eligen una vez por partida: saltar un muro conocido que las bloquea o saltar dos pasos conocidos transitables. Tras un salto doble al comienzo del turno pueden dar un paso normal. Las puertas mágicas cerradas siguen bloqueadas.'],
  ['Tauscht diese beiden Wandteile wieder zurück. Falls ihr sie bereits zurückgetauscht habt, prüft die Angaben.','Swap these two wall pieces back. If you have already restored them, check the instructions.','Volved a intercambiar estas dos piezas de pared. Si ya las habéis restaurado, comprobad las indicaciones.'],
  ['Mit einem Satz weiter!','Onward in one big leap!','¡Adelante de un gran salto!']
  ];
@@ -50,7 +50,7 @@ test('extension settings, action labels, and cinematic labels are localized',()=
 });
 
 test('extension vocabulary covers all events and unique animal/start-square names with no spoken coordinates',()=>{
- const keys=['extension-walls','extension-swap-first','extension-swap-second','extension-twin-start','extension-twin-hint','extension-twin-found','extension-twin-guard','extension-twin-moved','extension-twin-win','extension-mouse-power','extension-hare-power',...BOARD.map((_,p)=>'extension-location-'+coordinates(p))];
+ const keys=['extension-walls','extension-swap-first','extension-swap-second','extension-twin-start','extension-twin-hint','extension-twin-found','extension-twin-guard','extension-twin-moved','extension-twin-win','extension-mouse-power','extension-hare-power','extension-hare-wall',...BOARD.map((_,p)=>'extension-location-'+coordinates(p))];
  assert.deepEqual(speechKeys.filter(k=>k.startsWith('extension-')).sort(),keys.sort());
  for(const lang of ['de','en','es']){
    for(const key of keys){const phrase=speechPhrase(key,lang);assert.ok(phrase,lang+' '+key);assert.doesNotMatch(phrase,/\b[A-D][1-4]\b/);}

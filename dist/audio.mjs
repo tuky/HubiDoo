@@ -1,8 +1,8 @@
 // Gesture-unlocked Web Audio, cached decoded clips and cancellable playback.
 // Resolves after the complete announcement finishes or is cancelled.
-import {decorateAudio} from './voice-roles.mjs?hubidoo-release=v0.5.3';
-import {LANGUAGES,speechText} from './i18n.mjs?hubidoo-release=v0.5.3';
-import {APP_RELEASE} from './updates.mjs?hubidoo-release=v0.5.3';
+import {decorateAudio} from './voice-roles.mjs?hubidoo-release=v0.5.4';
+import {LANGUAGES,speechText} from './i18n.mjs?hubidoo-release=v0.5.4';
+import {APP_RELEASE} from './updates.mjs?hubidoo-release=v0.5.4';
 const revision=path=>path+'?hubidoo-release='+APP_RELEASE;
 let ctx,serial=0,sources=[],buffers=new Map(),finish=null,manifests=new Map();
 const report=mode=>window.dispatchEvent(new CustomEvent('spuk-audio',{detail:mode}));

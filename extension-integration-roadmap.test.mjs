@@ -38,7 +38,7 @@ test('every expansion speech phrase has original audio in all three languages an
  const de=JSON.parse(await fs.readFile(new URL('./dist/audio/manifest.json',import.meta.url)));
  const locales=JSON.parse(await fs.readFile(new URL('./dist/audio-locales/manifest.json',import.meta.url)));
  const keys=speechKeys.filter(k=>k.startsWith('extension-'));
- assert.equal(keys.length,27);
+ assert.equal(keys.length,28);
  for(const lang of ['de','en','es'])for(const k of keys){
   assert.equal(phraseFile[lang][k],speechPhrase(k,lang));
   const entry=(lang==='de'?de:locales[lang])[k];

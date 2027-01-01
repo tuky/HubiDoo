@@ -37,7 +37,7 @@ export function sceneFor(keys=[]){
   if(has('ghost-moved')||has('extension-twin-moved'))return 'escape';
   if(has('extension-walls'))return 'walls';
   if(has('extension-mouse-power'))return 'mouse';
-  if(has('extension-hare-power'))return 'hare';
+  if(has('extension-hare-power')||has('extension-hare-wall'))return 'hare';
   if(has('begin'))return 'begin';
   return null;
 }

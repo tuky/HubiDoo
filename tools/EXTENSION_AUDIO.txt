@@ -8,3 +8,6 @@ source: https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten_
 (the hash is authoritative; original 2026-12-29 download was from main; see AUDIO_LOCALES.md for English/Spanish provenance).
 EN/ES source revision b35e8d70c72a6e090b48d2886a80bce91d8a9593; ONNX hashes are checked by the script. Existing manifest entries and sprite offsets are unchanged.
 No original game recordings, third-party sound effects or music. Voices are locally synthesized.
+
+v0.5.4: append the wall-hop phrase in all three languages without rebuilding original clips:
+  python tools/generate-extension-voices.py /path/to/voice-cache extension-hare-wall

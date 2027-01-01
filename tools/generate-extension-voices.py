@@ -14,6 +14,12 @@ from piper_tts.config import PiperConfig
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 CACHE=pathlib.Path(sys.argv[1])
 TEXTS=json.loads((ROOT/'tools/extension-phrases.json').read_text())
+# Optional isolated append: generate one new event without rebuilding the
+# existing extension sprites or changing previously published offsets.
+ONLY=sys.argv[2] if len(sys.argv)>2 else None
+if ONLY:
+    if not ONLY.startswith('extension-') or any(ONLY not in t for t in TEXTS.values()):raise ValueError('Unknown extension key')
+    TEXTS={lang:{ONLY:t[ONLY]} for lang,t in TEXTS.items()}
 MODEL={
  'de':(CACHE/'voice.onnx','ac8452dff937ed5f796618f1752f808c725af386962248ad1f15413a4ffb09fc'),
  'en':(CACHE/'i18n/en_US-ljspeech-medium.onnx','6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22'),
@@ -35,7 +41,7 @@ def render(lang):
     def flush():
       nonlocal group,marks,idx
       if not group:return
-      idx+=1; name=f'{lang}-extension-{idx:02d}.mp3'; path=target/name
+      idx+=1; name=f'{lang}-{ONLY}-{idx:02d}.mp3' if ONLY else f'{lang}-extension-{idx:02d}.mp3'; path=target/name
       subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','s16le','-ar',str(rate),'-ac','1','-i','pipe:0','-c:a','libmp3lame','-b:a',br,str(path)],input=bytes(group),check=True)
       decoded=subprocess.check_output(['ffmpeg','-hide_banner','-loglevel','error','-i',str(path),'-f','s16le','-ar',str(rate),'-ac','1','pipe:1'])
       samples=np.frombuffer(decoded,dtype='<i2').astype('int32')

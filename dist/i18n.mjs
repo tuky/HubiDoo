@@ -1,5 +1,5 @@
 // Independent, hand-translated app and narration vocabularies. No original-game text or recordings.
-import {BOARD,LAND,positionLabel,location,coordinates} from './board.mjs?hubidoo-release=v0.5.3';
+import {BOARD,LAND,positionLabel,location,coordinates} from './board.mjs?hubidoo-release=v0.5.4';
 export const LANGUAGES=Object.freeze([{id:'de',label:'Deutsch',locale:'de-DE'},{id:'en',label:'English',locale:'en-US'},{id:'es',label:'Español',locale:'es-ES'}].map(Object.freeze));
 export const languageLocale=lang=>LANGUAGES.find(l=>l.id===lang)?.locale||'de-DE';
 const rows=[
@@ -102,7 +102,7 @@ const rows=[
  ['Zwillingsgeister','Twin ghosts','Fantasmas gemelos'],
  ['Verzauberte Figuren','Enchanted figures','Figuras encantadas'],
  ['Entdeckt zwei Geister nacheinander.','Find two ghosts, one after the other.','Encontrad dos fantasmas, uno tras otro.'],
- ['Jede Figur bekommt eine besondere Fähigkeit pro Spiel.','Each figure gets one special ability per game.','Cada figura recibe una habilidad especial por partida.'],
+ ['Jede Figur bekommt eine besondere Fähigkeit.','Each figure gets a special ability.','Cada figura recibe una habilidad especial.'],
  ['Geist {n} von 2','Ghost {n} of 2','Fantasma {n} de 2'],
  ['Geist bewachen und stehen bleiben; länger halten zum Wiederholen','Guard the ghost and stay put; hold to repeat','Vigilar al fantasma y quedarse aquí; mantener pulsado para repetir'],
  ['✨ Zauberkraft','✨ Magic power','✨ Poder mágico'],
@@ -120,6 +120,11 @@ const rows=[
  ['{from} → {to}','{from} → {to}','{from} → {to}'],
  ['Zauberkraft','Magic power','Poder mágico'],
  ['Diese Zauberkraft darfst du nur einmal einsetzen.','You can only use this magic power once.','Solo puedes usar este poder mágico una vez.'],
+ ['Wandsprung','Wall hop','Salto de muro'],
+ ['Doppelsprung','Double jump','Salto doble'],
+ ['Durchschlüpfen','Slip through','Escabullirse'],
+ ['{n} von {max} Zauberkräften übrig','{n} of {max} magic powers left','Quedan {n} de {max} poderes mágicos'],
+ ['Verbleibend nach dem Einsatz: {n}','Remaining after use: {n}','Restantes después de usar: {n}'],
  ['Jetzt zaubern','Use magic now','Usar magia ahora'],
  ['Tauscht die beiden Wandteile auf dem Brett. Falls ihr sie bereits getauscht habt, prüft die Angaben.','Swap the two wall pieces on the board. If you have already swapped them, check the instructions.','Intercambiad las dos piezas de pared del tablero. Si ya lo habéis hecho, comprobad las indicaciones.'],
  ['{before} → {after}','{before} → {after}','{before} → {after}'],
@@ -136,8 +141,8 @@ const rows=[
  ['Eine kleine Maus mit großer Kraft.','A little mouse with great power.','Un ratoncito con un gran poder.'],
  ['Hasensprung!','Hare hop!','¡Salto de liebre!'],
  ['Mit einem Satz weiter!','Onward in one big leap!','¡Adelante de un gran salto!'],
- ['Mäuse schlüpfen einmal durch eine bekannte Mauer oder ein Hasenfenster.','Mice can slip through a known wall or hare window once.','Los ratones pueden atravesar una vez un muro conocido o una ventana de liebre.'],
- ['Hasen springen einmal zwei bekannte Felder weit, aber nicht durch geschlossene Zaubertüren. Springen sie zu Zugbeginn, dürfen sie danach noch einen normalen Schritt machen.','Hares can jump two known spaces once, but not through closed magic doors. If they jump at the start of their turn, they may then take one normal step.','Las liebres pueden saltar dos casillas conocidas una vez, pero no atravesar puertas mágicas cerradas. Si saltan al inicio de su turno, después pueden dar un paso normal.'],
+ ['Mäuse dürfen zweimal durch eine bekannte Mauer oder ein Hasenfenster schlüpfen.','Mice can slip through a known wall or hare window twice.','Los ratones pueden atravesar dos veces un muro conocido o una ventana de liebre.'],
+ ['Hasen wählen einmal pro Spiel: Wandsprung über eine bekannte blockierende Wand oder Doppelsprung durch zwei bekannte, passierbare Durchgänge. Nach dem Doppelsprung zu Zugbeginn ist noch ein normaler Schritt erlaubt. Geschlossene Zaubertüren bleiben gesperrt.','Hares choose once per game: jump over one known blocking wall or double jump through two known traversable passages. A double jump at the start of the turn permits one normal step afterwards. Closed magic doors remain blocked.','Las liebres eligen una vez por partida: saltar un muro conocido que las bloquea o saltar dos pasos conocidos transitables. Tras un salto doble al comienzo del turno pueden dar un paso normal. Las puertas mágicas cerradas siguen bloqueadas.'],
  ['Tauscht diese beiden Wandteile wieder zurück. Falls ihr sie bereits zurückgetauscht habt, prüft die Angaben.','Swap these two wall pieces back. If you have already restored them, check the instructions.','Volved a intercambiar estas dos piezas de pared. Si ya las habéis restaurado, comprobad las indicaciones.'],
 ];
 const UI=new Map(rows.map(([de,en,es])=>[de,{en,es}]));
@@ -169,6 +174,7 @@ const phraseRows=[
  ['extension-twin-moved','Huiii! Der Zwillingsgeist ist weitergezogen.','Whoosh! The twin ghost has moved on.','¡Zuum! El fantasma gemelo se ha movido.'],
  ['extension-twin-win','Hurra! Ihr habt beide Geister geschnappt. Was für ein tolles Team!','Hooray! You caught both ghosts. What a great team!','¡Hurra! Habéis atrapado a los dos fantasmas. ¡Qué gran equipo!'],
  ['extension-mouse-power','Hui! Die Zaubermaus schlüpft durch die Wand.','Whoosh! The magic mouse slips through the wall.','¡Zuum! El ratón mágico atraviesa la pared.'],
+ ['extension-hare-wall','Hopp! Der Zauberhase hüpft über die Wand.','Hop! The magic hare jumps over the wall.','¡Hop! La liebre mágica salta por encima del muro.'],
  ['extension-hare-power','Hopp, hopp! Der Zauberhase hüpft zwei Felder weit.','Hop, hop! The magic hare jumps two spaces.','¡Hop, hop! La liebre mágica salta dos casillas.'],
 ];
 const PHRASES=Object.fromEntries(phraseRows.map(([key,de,en,es])=>[key,{de,en,es}]));
