@@ -61,3 +61,10 @@ Creating or changing that Pages site over the API requires repository admin/main
 When bumping a release, update the version marker and query in `dist/index.html`, `dist/app.mjs`, `dist/sw.js`, `dist/updates.mjs` and `dist/update.html`. The install fetches fresh versioned assets and rejects a mismatching shell instead of poisoning the new cache. The recovery page reloads app files only; never advise users to clear all site data because that removes local saves. Test `update.html` from an existing cached installation before announcing a new release.
 
 After modifying audio files or manifests, run `python3 tools/media-integrity.py` and commit `dist/media-integrity.json`. CI verifies every media hash. Unchanged verified audio is copied from the preceding scoped offline cache; only missing or changed clips require a network request.
+
+
+### Release integrity / Release-Prüfsummen
+
+After changing any static JS/CSS or voice manifest, update the release markers and run `python3 tools/media-integrity.py` (when audio changes), then `python3 tools/release-integrity.py` before `bash tools/check.sh`. Update all version-bound relative imports as part of the version bump.
+
+Nach Änderungen an JS/CSS oder Audio-Manifesten: Versionsmarkierungen aktualisieren, bei Audio-Änderungen `python3 tools/media-integrity.py` ausführen und dann `python3 tools/release-integrity.py` vor `bash tools/check.sh`. Alle versionsgebundenen relativen Importe mit aktualisieren.

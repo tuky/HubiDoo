@@ -1,4 +1,4 @@
-import {BOARD_EDITION,BOARD,LAND,location,locationKey,hintAnimal,hintKey,useColor} from './board.mjs';
+import {BOARD_EDITION,BOARD,LAND,location,locationKey,hintAnimal,hintKey,useColor} from './board.mjs?hubidoo-release=v0.5.1';
 export const FIGURES = [
  {id:'green',name:'Grüner Hase',kind:'hare',pos:0,icon:'🐰',color:'#67c995'},
  {id:'red',name:'Rote Maus',kind:'mouse',pos:3,icon:'🐭',color:'#ff827f'},

@@ -2,6 +2,11 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.5.1
+
+- EN: Version-bound JavaScript imports and audio fetches prevent older service workers from serving incompatible expansion modules. Release-scoped SHA-256 integrity verification of scripts, styles and audio manifests. 84 tests.
+- DE: Versionsgebundene JavaScript-Importe und Audio-Abrufe verhindern inkompatible Erweiterungsmodule aus älteren Offline-Caches. SHA-256-Prüfung der Skripte, Stile und Audio-Manifeste vor Aktivierung. 84 Tests.
+
 ## 0.5.0
 
 - EN: Three optional, combinable expansions: wandering wall swaps preserving solvability, a second hunt for Hubi’s twin with a fresh timer, and once-per-figure magical powers. Physical swap confirmation and reverse instructions after undo. Four new scenes and 81 original expansion speech clips in DE/EN/ES. Classic mode remains unchanged. 82 tests.

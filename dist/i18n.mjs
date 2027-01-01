@@ -1,5 +1,5 @@
 // Independent, hand-translated app and narration vocabularies. No original-game text or recordings.
-import {BOARD,LAND,positionLabel,location,coordinates} from './board.mjs';
+import {BOARD,LAND,positionLabel,location,coordinates} from './board.mjs?hubidoo-release=v0.5.1';
 export const LANGUAGES=Object.freeze([{id:'de',label:'Deutsch',locale:'de-DE'},{id:'en',label:'English',locale:'en-US'},{id:'es',label:'Español',locale:'es-ES'}].map(Object.freeze));
 export const languageLocale=lang=>LANGUAGES.find(l=>l.id===lang)?.locale||'de-DE';
 const rows=[

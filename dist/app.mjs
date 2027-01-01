@@ -1,10 +1,10 @@
-import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit,powerDirections} from './engine.mjs';
-import {play,stop} from './audio.mjs';
-import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs';
-import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.5.0';
-import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.5.0';
-import {SCENES,sceneFor,createCinematics} from './cinematics.mjs';
-import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs';
+import {FIGURES,TYPES,key,newGame,act,correction,normalizeOptions,chaseLimit,powerDirections} from './engine.mjs?hubidoo-release=v0.5.1';
+import {play,stop} from './audio.mjs?hubidoo-release=v0.5.1';
+import {BOARD,BOARD_EDITION,LAND,location,locationKey} from './board.mjs?hubidoo-release=v0.5.1';
+import {LANGUAGES,translate,speechText,playerName,posLabel,landLabel,phaseLabel} from './i18n.mjs?hubidoo-release=v0.5.1';
+import {APP_RELEASE,attachUpdateControl} from './updates.mjs?hubidoo-release=v0.5.1';
+import {SCENES,sceneFor,createCinematics} from './cinematics.mjs?hubidoo-release=v0.5.1';
+import {freshHistory,restoreHistory,recordAction,undoAction,replayFrames,errorReport} from './history.mjs?hubidoo-release=v0.5.1';
 
 const store='spukkompass-v1',historyStore='hubidoo-history-v1',swapStore='hubidoo-wall-swap-v1';
 const screen=document.querySelector('#screen');

@@ -1,7 +1,9 @@
 // Gesture-unlocked Web Audio, cached decoded clips and cancellable playback.
 // Resolves after the complete announcement finishes or is cancelled.
-import {decorateAudio} from './voice-roles.mjs';
-import {LANGUAGES,speechText} from './i18n.mjs';
+import {decorateAudio} from './voice-roles.mjs?hubidoo-release=v0.5.1';
+import {LANGUAGES,speechText} from './i18n.mjs?hubidoo-release=v0.5.1';
+import {APP_RELEASE} from './updates.mjs?hubidoo-release=v0.5.1';
+const revision=path=>path+'?hubidoo-release='+APP_RELEASE;
 let ctx,serial=0,sources=[],buffers=new Map(),finish=null,manifests=new Map();
 const report=mode=>window.dispatchEvent(new CustomEvent('spuk-audio',{detail:mode}));
 export function unlock(){
@@ -12,7 +14,7 @@ function cached(map,key,load){
  if(!map.has(key)){const promise=load();map.set(key,promise);promise.catch(()=>{if(map.get(key)===promise)map.delete(key)})}
  return map.get(key);
 }
-const manifest=dir=>cached(manifests,dir,()=>fetch('./'+dir+'/manifest.json').then(r=>{if(!r.ok)throw Error('Missing audio manifest');return r.json()}));
+const manifest=dir=>cached(manifests,dir,()=>fetch(revision('./'+dir+'/manifest.json')).then(r=>{if(!r.ok)throw Error('Missing audio manifest');return r.json()}));
 async function get(k,lang){
  if(!/^[a-zA-Z0-9-]+$/.test(k))throw Error('Invalid audio key');
  const dir=lang==='de'?'audio':'audio-locales';
@@ -20,7 +22,7 @@ async function get(k,lang){
  const entry=lang==='de'?m[k]:m[lang]?.[k];
  if(!entry||!/^[-a-zA-Z0-9_.]+\.mp3$/.test(entry.file))throw Error('Missing audio clip');
  const path='./'+dir+'/'+entry.file;
- const buffer=await cached(buffers,path,()=>fetch(path).then(r=>{if(!r.ok)throw Error('Missing audio clip');return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)));
+ const buffer=await cached(buffers,path,()=>fetch(revision(path)).then(r=>{if(!r.ok)throw Error('Missing audio clip');return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)));
  const offset=Number(entry.start??0),length=Math.min(buffer.duration-offset,Number(entry.duration??buffer.duration));
  if(!Number.isFinite(offset)||offset<0||!Number.isFinite(length)||length<=0)throw Error('Invalid audio segment');
  return {buffer,offset,length,effect:k.startsWith('fx-')};

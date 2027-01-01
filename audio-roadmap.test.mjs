@@ -16,7 +16,7 @@ globalThis.window={
  speechSynthesis:{cancel(){},getVoices(){return []},speak(u){utterances.push(u);setTimeout(()=>u.onend(),0)}}
 };
 globalThis.fetch=async path=>{
- requests.push(path);
+ requests.push(path);path=path.split('?')[0];
  if(path.endsWith('manifest.json')){const json=JSON.parse(await fs.readFile(new URL('./dist/'+path.slice(2),import.meta.url)));return {ok:true,json:async()=>json}}
  return {ok:true,arrayBuffer:async()=>new ArrayBuffer(16)}
 };

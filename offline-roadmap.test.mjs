@@ -6,7 +6,7 @@ import {webcrypto,createHash} from 'node:crypto';
 import {APP_RELEASE,getWorkerRelease,registerWorker,waitForRelease} from './dist/updates.mjs';
 const source=await fs.readFile(new URL('./dist/sw.js',import.meta.url),'utf8');
 
-function harness(pathname='/HubiDoo/',{staleEntry=false,priorMedia={}}={}){
+function harness(pathname='/HubiDoo/',{staleEntry=false,staleCore=false,priorMedia={}}={}){
  const handlers={},added=new Map(),deleted=[],opened=[],requests=[];
  const scope='https://example.github.io'+pathname;
  let online=true,activated=false,claimed=false;
@@ -25,6 +25,7 @@ function harness(pathname='/HubiDoo/',{staleEntry=false,priorMedia={}}={}){
    if(!online)throw Error('offline');
    const path=url.pathname.slice(pathname.length)||'index.html';
    if((path==='index.html'||path==='app.mjs')&&(staleEntry||url.searchParams.get('hubidoo-release')!==APP_RELEASE))return new Response('v0.4.0 stale content');
+   if(staleCore&&path==='engine.mjs')return new Response('stale engine');
    const bytes=await fs.readFile(new URL('./dist/'+path,import.meta.url));return new Response(bytes);
   }
  };
@@ -87,5 +88,27 @@ test('old offline media reused only if its bytes match the new release SHA-256 m
  for(const [file,sha] of Object.entries(manifest)){
   const content=await fs.readFile(new URL('./dist/'+file,import.meta.url));
   assert.equal(createHash('sha256').update(content).digest('hex'),sha,file);
+ }
+});
+
+test('a stale transitive engine module cannot activate a new offline release',async()=>{
+ const h=harness('/HubiDoo/',{staleCore:true});await assert.rejects(h.dispatch('install'),/Shell integrity mismatch: .*engine.mjs/);
+ assert.equal(h.activated,false);assert.deepEqual(h.deleted,[]);
+});
+test('all relative static module imports and audio fetches are release-bound',async()=>{
+ const names=['app.mjs','audio.mjs','engine.mjs','i18n.mjs'];
+ for(const name of names){
+  const body=await fs.readFile(new URL('./dist/'+name,import.meta.url),'utf8');
+  for(const [,path] of body.matchAll(/from '\.(\/[^']+)'/g)){
+   assert.ok(path.endsWith('?hubidoo-release='+APP_RELEASE),name+' '+path);
+  }
+ }
+ const audio=await fs.readFile(new URL('./dist/audio.mjs',import.meta.url),'utf8');
+ assert.match(audio,/fetch\(revision\(/);assert.ok(audio.includes("path+'?hubidoo-release='+APP_RELEASE"));
+ const shell=JSON.parse(await fs.readFile(new URL('./dist/release-integrity.json',import.meta.url)));
+ assert.equal(shell.release,APP_RELEASE);
+ for(const [path,digest] of Object.entries(shell.files)){
+  const bytes=await fs.readFile(new URL('./dist/'+path,import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),digest,path);
  }
 });
