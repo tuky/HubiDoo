@@ -1,6 +1,6 @@
 // One complete, release-scoped offline snapshot. Never cache stale HTTP-cache
 // copies under a newer release name or delete another site's shared-origin data.
-const RELEASE='v0.4.4';
+const RELEASE='v0.4.5';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='hubidoo:'+ROOT.pathname+':';
 const CACHE=PREFIX+RELEASE;

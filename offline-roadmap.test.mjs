@@ -44,6 +44,7 @@ test('offline install precaches a single fresh version of shell, German roles an
  h.goOffline();
  const get=path=>h.dispatch('fetch',{method:'GET',url:h.scope+path,mode:'navigate'});
  const home=await (await get('')).text();assert.ok(home.includes(APP_RELEASE));assert.ok(!home.includes('v0.4.0'));
+ assert.match(home,/id="source-link" href="https:\/\/github\.com\/tuky\/HubiDoo" target="_blank" rel="noopener noreferrer">GitHub<\/a>/);
  const app=await (await get('app.mjs?hubidoo-release='+APP_RELEASE)).text();assert.ok(app.includes('attachUpdateControl'));
  assert.ok((await (await get('update.html?hubidoo-release='+APP_RELEASE)).text()).includes('Update installieren'));
 });

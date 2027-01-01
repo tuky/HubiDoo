@@ -2,6 +2,11 @@
 
 [English README](README.md) · [Deutsche README](README.de.md)
 
+## 0.4.5
+
+- EN: Direct link to the public source repository below the compass; descriptive page title and metadata for discoverability. 64 tests.
+- DE: GitHub-Link unter dem Kompass, aussagekräftiger Seitentitel und Beschreibung für die Auffindbarkeit. 64 Tests.
+
 ## 0.4.4
 
 - EN: Opening a magic door grants the opening figure an additional move, including a door discovered and opened in the same action. Already open doors still follow the ordinary known-passage rule. 64 tests.

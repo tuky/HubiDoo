@@ -9,7 +9,7 @@
 **[▶ Play HubiDoo now](https://tuky.github.io/HubiDoo/)** — free, no account or installation required.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.4-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.5-informational.svg)](CHANGELOG.md)
 [![PWA](https://img.shields.io/badge/PWA-offline--capable-6750a4.svg)](#quick-start)
 
 HubiDoo is an unofficial, free and open-source **talking magic compass replacement** for Ravensburger's physical cooperative board game **Schnappt Hubi! (Catch Hubi!)**. It turns a phone, tablet or computer into a digital game master that generates new haunted-house layouts, tracks players and guides the game with spoken clues.
